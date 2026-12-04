@@ -127,25 +127,25 @@ export default function AdminDashboardPage() {
   );
 
   return (
-    <div className="min-h-screen bg-[#F9F7F7] p-4 sm:p-6 lg:p-8">
+    <div className="min-h-screen bg-ui-page p-4 sm:p-6 lg:p-8">
       <div className="mx-auto max-w-7xl space-y-7">
         {/* Header & Date Range Filter */}
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
           <div>
-            <p className="mb-1 text-sm font-semibold uppercase tracking-[0.15em] text-[#3F72AF]">
+            <p className="mb-1 text-sm font-semibold uppercase tracking-[0.15em] text-ui-brand">
               System Administration / Analytics
             </p>
-            <h1 className="text-2xl font-bold text-[#112D4E] sm:text-3xl">
+            <h1 className="text-2xl font-bold text-ui-primary sm:text-3xl">
               Bank Performance & Metrics
             </h1>
-            <p className="mt-1 text-sm text-[#6B7280]">
+            <p className="mt-1 text-sm text-ui-muted">
               Real-time authoritative MongoDB financial aggregations and user volume.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center gap-1.5 rounded-xl border border-[#DBE2EF] bg-white px-3 py-2 text-xs text-[#112D4E]">
-              <CalendarDays size={14} className="text-[#3F72AF]" />
+            <div className="flex items-center gap-1.5 rounded-xl border border-ui-border bg-ui-card px-3 py-2 text-xs text-ui-primary">
+              <CalendarDays size={14} className="text-ui-brand" />
               <input
                 type="date"
                 value={startDate}
@@ -153,7 +153,7 @@ export default function AdminDashboardPage() {
                 className="outline-none"
                 aria-label="Start Date Filter"
               />
-              <span className="text-gray-400">to</span>
+              <span className="text-ui-ink-subtle">to</span>
               <input
                 type="date"
                 value={endDate}
@@ -169,7 +169,7 @@ export default function AdminDashboardPage() {
                   setStartDate("");
                   setEndDate("");
                 }}
-                className="rounded-xl border border-gray-200 bg-white px-3 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-50"
+                className="rounded-xl border border-ui-border bg-ui-card px-3 py-2 text-xs font-semibold text-ui-secondary hover:bg-ui-subtle"
               >
                 Clear
               </button>
@@ -179,8 +179,8 @@ export default function AdminDashboardPage() {
 
         {/* Error notification */}
         {error && (
-          <div className="flex items-center gap-2.5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
-            <CircleAlert size={18} className="shrink-0 text-red-600" />
+          <div className="flex items-center gap-2.5 rounded-xl border border-ui-error-border bg-ui-error-bg p-4 text-sm text-ui-error-fg">
+            <CircleAlert size={18} className="shrink-0 text-ui-error-fg" />
             <span>{error}</span>
           </div>
         )}
@@ -192,28 +192,28 @@ export default function AdminDashboardPage() {
               title="Registered Customers"
               value={overview.totalCustomers.toLocaleString()}
               icon={<Users size={21} />}
-              color="bg-blue-50 text-blue-600"
+              color="bg-ui-info-bg text-ui-info-fg"
               subtitle="Active bank clients"
             />
             <StatCard
               title="Total Accounts"
               value={overview.totalAccounts.toLocaleString()}
               icon={<Wallet size={21} />}
-              color="bg-indigo-50 text-indigo-600"
+              color="bg-ui-indigo-bg text-ui-indigo-fg"
               subtitle="Customer bank accounts"
             />
             <StatCard
               title="Total Bank Balance"
               value={formatCurrency(overview.totalBankBalance)}
               icon={<Landmark size={21} />}
-              color="bg-emerald-50 text-emerald-600"
+              color="bg-ui-success-bg text-ui-success-fg"
               subtitle="Cumulative client deposits"
             />
             <StatCard
               title="Total Transactions"
               value={overview.totalTransactions.toLocaleString()}
               icon={<ArrowLeftRight size={21} />}
-              color="bg-violet-50 text-violet-600"
+              color="bg-ui-purple-bg text-ui-purple-fg"
               subtitle="Completed operations"
             />
           </div>
@@ -221,37 +221,37 @@ export default function AdminDashboardPage() {
 
         {/* Operational Statistics */}
         <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div className="flex items-center gap-4 rounded-2xl border border-[#DBE2EF] bg-white p-5 shadow-sm">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-purple-600">
+          <div className="flex items-center gap-4 rounded-2xl border border-ui-border bg-ui-card p-5 shadow-sm">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-ui-purple-bg text-ui-purple-fg">
               <Users size={22} />
             </div>
             <div>
-              <p className="text-sm text-[#6B7280]">Staff Members</p>
-              <h3 className="mt-1 text-xl font-bold text-[#112D4E]">
+              <p className="text-sm text-ui-muted">Staff Members</p>
+              <h3 className="mt-1 text-xl font-bold text-ui-primary">
                 {overview.totalStaff.toLocaleString()}
               </h3>
             </div>
           </div>
 
-          <div className="flex items-center gap-4 rounded-2xl border border-[#DBE2EF] bg-white p-5 shadow-sm">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+          <div className="flex items-center gap-4 rounded-2xl border border-ui-border bg-ui-card p-5 shadow-sm">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-ui-warning-bg text-ui-warning-fg">
               <FileText size={22} />
             </div>
             <div>
-              <p className="text-sm text-[#6B7280]">Pending Loans</p>
-              <h3 className="mt-1 text-xl font-bold text-[#112D4E]">
+              <p className="text-sm text-ui-muted">Pending Loans</p>
+              <h3 className="mt-1 text-xl font-bold text-ui-primary">
                 {overview.pendingLoans.toLocaleString()}
               </h3>
             </div>
           </div>
 
-          <div className="flex items-center gap-4 rounded-2xl border border-[#DBE2EF] bg-white p-5 shadow-sm">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+          <div className="flex items-center gap-4 rounded-2xl border border-ui-border bg-ui-card p-5 shadow-sm">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-ui-success-bg text-ui-success-fg">
               <ShieldCheck size={22} />
             </div>
             <div>
-              <p className="text-sm text-[#6B7280]">Active Loans</p>
-              <h3 className="mt-1 text-xl font-bold text-[#112D4E]">
+              <p className="text-sm text-ui-muted">Active Loans</p>
+              <h3 className="mt-1 text-xl font-bold text-ui-primary">
                 {overview.activeLoans.toLocaleString()}
               </h3>
             </div>
@@ -261,24 +261,24 @@ export default function AdminDashboardPage() {
         {/* Analytics Charts & Distributions */}
         <section className="grid grid-cols-1 gap-5 xl:grid-cols-3">
           {/* Monthly Cash Flow Chart */}
-          <div className="rounded-2xl border border-[#DBE2EF] bg-white p-5 shadow-sm xl:col-span-2">
+          <div className="rounded-2xl border border-ui-border bg-ui-card p-5 shadow-sm xl:col-span-2">
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
               <div>
-                <h2 className="text-lg font-bold text-[#112D4E]">
+                <h2 className="text-lg font-bold text-ui-primary">
                   Monthly Deposits & Withdrawals
                 </h2>
-                <p className="mt-1 text-sm text-[#6B7280]">
+                <p className="mt-1 text-sm text-ui-muted">
                   Real MongoDB monthly aggregation totals
                 </p>
               </div>
 
               <div className="flex items-center gap-4 text-xs">
-                <span className="flex items-center gap-2 text-[#6B7280]">
+                <span className="flex items-center gap-2 text-ui-muted">
                   <span className="h-2.5 w-2.5 rounded-full bg-[#3F72AF]" />
                   Deposits
                 </span>
-                <span className="flex items-center gap-2 text-[#6B7280]">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#DBE2EF]" />
+                <span className="flex items-center gap-2 text-ui-muted">
+                  <span className="h-2.5 w-2.5 rounded-full bg-ui-chart-bar" />
                   Withdrawals
                 </span>
               </div>
@@ -286,22 +286,22 @@ export default function AdminDashboardPage() {
 
             <div className="mt-8">
               {isLoading ? (
-                <div className="flex h-64 items-center justify-center text-xs text-gray-500">
-                  <Loader2 size={20} className="mr-2 animate-spin text-[#3F72AF]" />
+                <div className="flex h-64 items-center justify-center text-xs text-ui-muted">
+                  <Loader2 size={20} className="mr-2 animate-spin text-ui-brand" />
                   Loading aggregation charts...
                 </div>
               ) : monthlyActivity.length === 0 ? (
-                <div className="flex h-64 flex-col items-center justify-center text-xs text-gray-400">
-                  <FileText size={28} className="mb-2 text-gray-300" />
+                <div className="flex h-64 flex-col items-center justify-center text-xs text-ui-ink-subtle">
+                  <FileText size={28} className="mb-2 text-ui-ink-subtle" />
                   No completed deposit or withdrawal activity in this range.
                 </div>
               ) : (
-                <div className="relative flex h-64 items-end justify-around border-b border-l border-[#DBE2EF] px-2 sm:px-5">
+                <div className="relative flex h-64 items-end justify-around border-b border-l border-ui-border px-2 sm:px-5">
                   <div className="pointer-events-none absolute inset-0 flex flex-col justify-between">
                     {[1, 2, 3, 4].map((line) => (
                       <div
                         key={line}
-                        className="border-t border-dashed border-[#E5E7EB]"
+                        className="border-t border-dashed border-ui-grid"
                       />
                     ))}
                   </div>
@@ -328,13 +328,13 @@ export default function AdminDashboardPage() {
                             title={`Deposits: ${formatCurrency(item.deposits)}`}
                           />
                           <div
-                            className="w-5 rounded-t-md bg-[#DBE2EF] transition-all hover:opacity-80 sm:w-8"
+                            className="w-5 rounded-t-md bg-ui-chart-bar transition-all hover:opacity-80 sm:w-8"
                             style={{ height: `${withdrawalHeight}%` }}
                             title={`Withdrawals: ${formatCurrency(item.withdrawals)}`}
                           />
                         </div>
 
-                        <span className="absolute -bottom-7 text-xs text-[#6B7280]">
+                        <span className="absolute -bottom-7 text-xs text-ui-muted">
                           {item.month}
                         </span>
                       </div>
@@ -344,16 +344,16 @@ export default function AdminDashboardPage() {
               )}
             </div>
 
-            <div className="mt-12 grid grid-cols-2 gap-4 border-t border-[#DBE2EF] pt-5">
+            <div className="mt-12 grid grid-cols-2 gap-4 border-t border-ui-border pt-5">
               <div>
-                <p className="text-xs text-[#6B7280]">Total Completed Deposits</p>
-                <p className="mt-1 text-lg font-bold text-[#112D4E]">
+                <p className="text-xs text-ui-muted">Total Completed Deposits</p>
+                <p className="mt-1 text-lg font-bold text-ui-primary">
                   {formatCurrency(overview.totalDeposits)}
                 </p>
               </div>
               <div>
-                <p className="text-xs text-[#6B7280]">Total Completed Withdrawals</p>
-                <p className="mt-1 text-lg font-bold text-[#112D4E]">
+                <p className="text-xs text-ui-muted">Total Completed Withdrawals</p>
+                <p className="mt-1 text-lg font-bold text-ui-primary">
                   {formatCurrency(overview.totalWithdrawals)}
                 </p>
               </div>
@@ -361,11 +361,11 @@ export default function AdminDashboardPage() {
           </div>
 
           {/* Account Distribution Summary */}
-          <div className="rounded-2xl border border-[#DBE2EF] bg-white p-5 shadow-sm">
-            <h2 className="text-lg font-bold text-[#112D4E]">
+          <div className="rounded-2xl border border-ui-border bg-ui-card p-5 shadow-sm">
+            <h2 className="text-lg font-bold text-ui-primary">
               Account Distribution
             </h2>
-            <p className="mt-1 text-sm text-[#6B7280]">
+            <p className="mt-1 text-sm text-ui-muted">
               Breakdown by account type
             </p>
 
@@ -378,14 +378,14 @@ export default function AdminDashboardPage() {
                   return (
                     <div key={acc.type}>
                       <div className="mb-2 flex justify-between text-sm">
-                        <span className="font-semibold text-[#112D4E]">
+                        <span className="font-semibold text-ui-primary">
                           {acc.type}
                         </span>
-                        <span className="text-xs text-[#6B7280]">
+                        <span className="text-xs text-ui-muted">
                           {acc.count} ({pct}%) · {formatCurrency(acc.totalBalance)}
                         </span>
                       </div>
-                      <div className="h-2.5 overflow-hidden rounded-full bg-[#F3F4F6]">
+                      <div className="h-2.5 overflow-hidden rounded-full bg-ui-track">
                         <div
                           className="h-full rounded-full bg-[#3F72AF]"
                           style={{ width: `${pct}%` }}
@@ -395,18 +395,18 @@ export default function AdminDashboardPage() {
                   );
                 })
               ) : (
-                <p className="py-8 text-center text-xs text-gray-400">
+                <p className="py-8 text-center text-xs text-ui-ink-subtle">
                   No accounts configured in the system.
                 </p>
               )}
             </div>
 
-            <div className="mt-9 rounded-xl bg-[#F9F7F7] p-4">
-              <p className="text-xs text-[#6B7280]">Total Bank Activity</p>
-              <p className="mt-1 text-2xl font-bold text-[#112D4E]">
+            <div className="mt-9 rounded-xl bg-ui-subtle p-4">
+              <p className="text-xs text-ui-muted">Total Bank Activity</p>
+              <p className="mt-1 text-2xl font-bold text-ui-primary">
                 {overview.totalTransactions.toLocaleString()}
               </p>
-              <p className="mt-1 text-xs text-[#3F72AF]">
+              <p className="mt-1 text-xs text-ui-brand">
                 Across all active accounts
               </p>
             </div>
@@ -414,13 +414,13 @@ export default function AdminDashboardPage() {
         </section>
 
         {/* Recent Transactions Table */}
-        <section className="overflow-hidden rounded-2xl border border-[#DBE2EF] bg-white shadow-sm">
-          <div className="flex flex-col justify-between gap-3 border-b border-[#DBE2EF] p-5 sm:flex-row sm:items-center">
+        <section className="overflow-hidden rounded-2xl border border-ui-border bg-ui-card shadow-sm">
+          <div className="flex flex-col justify-between gap-3 border-b border-ui-border p-5 sm:flex-row sm:items-center">
             <div>
-              <h2 className="text-lg font-bold text-[#112D4E]">
+              <h2 className="text-lg font-bold text-ui-primary">
                 Recent Transactions
               </h2>
-              <p className="mt-1 text-sm text-[#6B7280]">
+              <p className="mt-1 text-sm text-ui-muted">
                 Latest operations across bank accounts
               </p>
             </div>
@@ -428,8 +428,8 @@ export default function AdminDashboardPage() {
 
           <div className="overflow-x-auto">
             <table className="w-full min-w-[750px] text-left">
-              <thead className="bg-[#F9FAFB]">
-                <tr className="text-xs uppercase tracking-wider text-[#6B7280]">
+              <thead className="bg-ui-subtle">
+                <tr className="text-xs uppercase tracking-wider text-ui-muted">
                   <th className="px-5 py-4 font-semibold">Transaction ID</th>
                   <th className="px-5 py-4 font-semibold">Account</th>
                   <th className="px-5 py-4 font-semibold">Type</th>
@@ -439,39 +439,39 @@ export default function AdminDashboardPage() {
                 </tr>
               </thead>
 
-              <tbody className="divide-y divide-[#F1F5F9]">
+              <tbody className="divide-y divide-ui-border-subtle">
                 {isLoading ? (
                   <tr>
-                    <td colSpan={6} className="px-5 py-8 text-center text-xs text-gray-500">
-                      <Loader2 size={16} className="mx-auto animate-spin text-[#3F72AF]" />
+                    <td colSpan={6} className="px-5 py-8 text-center text-xs text-ui-muted">
+                      <Loader2 size={16} className="mx-auto animate-spin text-ui-brand" />
                     </td>
                   </tr>
                 ) : data?.recentTransactions && data.recentTransactions.length > 0 ? (
                   data.recentTransactions.map((tx) => (
-                    <tr key={tx.id} className="transition hover:bg-[#F9FAFB]">
-                      <td className="px-5 py-4 text-sm font-semibold text-[#3F72AF]">
+                    <tr key={tx.id} className="transition hover:bg-ui-subtle">
+                      <td className="px-5 py-4 text-sm font-semibold text-ui-brand">
                         {tx.id}
                       </td>
-                      <td className="px-5 py-4 text-sm font-medium text-[#112D4E]">
+                      <td className="px-5 py-4 text-sm font-medium text-ui-primary">
                         {tx.accountNumber}
                       </td>
-                      <td className="px-5 py-4 text-sm text-[#4B5563]">
+                      <td className="px-5 py-4 text-sm text-ui-secondary">
                         {tx.type}
                       </td>
-                      <td className="px-5 py-4 text-sm font-semibold text-[#112D4E]">
+                      <td className="px-5 py-4 text-sm font-semibold text-ui-primary">
                         {formatCurrency(tx.amount)}
                       </td>
-                      <td className="px-5 py-4 text-sm text-[#6B7280]">
+                      <td className="px-5 py-4 text-sm text-ui-muted">
                         {tx.date}
                       </td>
                       <td className="px-5 py-4">
                         <span
                           className={`rounded-full px-3 py-1 text-xs font-semibold ${
                             tx.status === "Completed"
-                              ? "bg-emerald-50 text-emerald-700"
+                              ? "bg-ui-success-bg text-ui-success-fg"
                               : tx.status === "Pending"
-                              ? "bg-amber-50 text-amber-700"
-                              : "bg-rose-50 text-rose-700"
+                              ? "bg-ui-warning-bg text-ui-warning-fg"
+                              : "bg-ui-error-bg text-ui-error-fg"
                           }`}
                         >
                           {tx.status}
@@ -481,7 +481,7 @@ export default function AdminDashboardPage() {
                   ))
                 ) : (
                   <tr>
-                    <td colSpan={6} className="px-5 py-8 text-center text-xs text-gray-400">
+                    <td colSpan={6} className="px-5 py-8 text-center text-xs text-ui-ink-subtle">
                       No transaction records found.
                     </td>
                   </tr>
@@ -509,16 +509,16 @@ function StatCard({
   subtitle: string;
 }) {
   return (
-    <div className="rounded-2xl border border-[#DBE2EF] bg-white p-5 shadow-sm transition hover:shadow-md">
+    <div className="rounded-2xl border border-ui-border bg-ui-card p-5 shadow-sm transition hover:shadow-md">
       <div className="flex items-start justify-between">
         <div className={`flex h-11 w-11 items-center justify-center rounded-xl ${color}`}>
           {icon}
         </div>
       </div>
 
-      <p className="mt-5 text-sm text-[#6B7280]">{title}</p>
-      <h3 className="mt-1 text-2xl font-bold text-[#112D4E]">{value}</h3>
-      <p className="mt-2 text-xs text-[#9CA3AF]">{subtitle}</p>
+      <p className="mt-5 text-sm text-ui-muted">{title}</p>
+      <h3 className="mt-1 text-2xl font-bold text-ui-primary">{value}</h3>
+      <p className="mt-2 text-xs text-ui-ink-subtle">{subtitle}</p>
     </div>
   );
 }

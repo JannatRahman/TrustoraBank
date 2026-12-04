@@ -45,12 +45,12 @@ type ItemRecord = {
 };
 
 const statusStyles: Record<TransactionStatus, string> = {
-  Completed: "bg-green-50 text-green-700",
-  Approved: "bg-green-50 text-green-700",
-  Pending: "bg-amber-50 text-amber-700",
-  Failed: "bg-red-50 text-red-700",
-  Rejected: "bg-red-50 text-red-700",
-  Flagged: "bg-orange-50 text-orange-700",
+  Completed: "bg-ui-success-bg text-ui-success-fg",
+  Approved: "bg-ui-success-bg text-ui-success-fg",
+  Pending: "bg-ui-warning-bg text-ui-warning-fg",
+  Failed: "bg-ui-error-bg text-ui-error-fg",
+  Rejected: "bg-ui-error-bg text-ui-error-fg",
+  Flagged: "bg-ui-orange-bg text-ui-orange-fg",
 };
 
 const typeIcons: Record<TransactionType, ReactNode> = {
@@ -60,9 +60,9 @@ const typeIcons: Record<TransactionType, ReactNode> = {
 };
 
 const typeStyles: Record<TransactionType, string> = {
-  Deposit: "bg-green-50 text-green-700",
-  Withdrawal: "bg-red-50 text-red-600",
-  Transfer: "bg-blue-50 text-[#3F72AF]",
+  Deposit: "bg-ui-success-bg text-ui-success-fg",
+  Withdrawal: "bg-ui-error-bg text-ui-error-fg",
+  Transfer: "bg-ui-info-bg text-ui-info-fg",
 };
 
 export default function TransactionManagementPage() {
@@ -303,19 +303,19 @@ export default function TransactionManagementPage() {
     `${currency} ${amount.toLocaleString("en-BD")}`;
 
   return (
-    <div className="min-h-screen bg-[#F9F7F7] px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-ui-page px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl space-y-7">
         {/* HEADER */}
         <div>
-          <p className="text-sm font-medium text-[#3F72AF]">
+          <p className="text-sm font-medium text-ui-brand">
             BANKING STAFF / TRANSACTIONS & REQUESTS
           </p>
 
-          <h1 className="mt-2 text-2xl font-bold text-[#112D4E] sm:text-3xl">
+          <h1 className="mt-2 text-2xl font-bold text-ui-primary sm:text-3xl">
             Transaction & Request Management
           </h1>
 
-          <p className="mt-2 text-sm text-gray-500">
+          <p className="mt-2 text-sm text-ui-muted">
             Review and authorize customer deposit and withdrawal requests, monitor transaction activity, and audit records.
           </p>
         </div>
@@ -326,57 +326,57 @@ export default function TransactionManagementPage() {
             title="Total Operations"
             value={items.length.toString()}
             icon={<Wallet size={21} />}
-            iconBg="bg-blue-50"
-            iconColor="text-[#3F72AF]"
+            iconBg="bg-ui-info-bg"
+            iconColor="text-ui-brand"
           />
 
           <StatCard
             title="Pending Review"
             value={pendingCount.toString()}
             icon={<Clock size={21} />}
-            iconBg="bg-amber-50"
-            iconColor="text-amber-600"
+            iconBg="bg-ui-warning-bg"
+            iconColor="text-ui-warning-fg"
           />
 
           <StatCard
             title="Completed / Approved"
             value={completedCount.toString()}
             icon={<CheckCircle2 size={21} />}
-            iconBg="bg-green-50"
-            iconColor="text-green-600"
+            iconBg="bg-ui-success-bg"
+            iconColor="text-ui-success-fg"
           />
 
           <StatCard
             title="Flagged"
             value={flaggedCount.toString()}
             icon={<AlertTriangle size={21} />}
-            iconBg="bg-orange-50"
-            iconColor="text-orange-600"
+            iconBg="bg-ui-orange-bg"
+            iconColor="text-ui-orange-fg"
           />
         </div>
 
         {/* TRANSACTION VOLUME */}
-        <div className="rounded-2xl border border-[#DBE2EF] bg-white p-5 shadow-sm">
-          <p className="text-sm text-gray-500">Total Volume Processed</p>
+        <div className="rounded-2xl border border-ui-border bg-ui-card p-5 shadow-sm">
+          <p className="text-sm text-ui-muted">Total Volume Processed</p>
 
-          <h2 className="mt-2 text-2xl font-bold text-[#112D4E]">
+          <h2 className="mt-2 text-2xl font-bold text-ui-primary">
             {formatAmount(totalVolume, "BDT")}
           </h2>
 
-          <p className="mt-1 text-xs text-gray-400">
+          <p className="mt-1 text-xs text-ui-ink-subtle">
             Combined value of real deposit/withdrawal requests and transaction activity.
           </p>
         </div>
 
         {/* TABLE SECTION */}
-        <section className="overflow-hidden rounded-2xl border border-[#DBE2EF] bg-white shadow-sm">
+        <section className="overflow-hidden rounded-2xl border border-ui-border bg-ui-card shadow-sm">
           {/* FILTERS */}
-          <div className="space-y-4 border-b border-gray-100 p-5 sm:p-6">
+          <div className="space-y-4 border-b border-ui-border-subtle p-5 sm:p-6">
             <div>
-              <h2 className="font-bold text-[#112D4E]">
+              <h2 className="font-bold text-ui-primary">
                 All Requests & Transactions
               </h2>
-              <p className="mt-1 text-xs text-gray-500">
+              <p className="mt-1 text-xs text-ui-muted">
                 Filter by transaction type, approval status, or date.
               </p>
             </div>
@@ -385,7 +385,7 @@ export default function TransactionManagementPage() {
               <div className="relative">
                 <Search
                   size={18}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-ui-ink-subtle"
                 />
 
                 <input
@@ -393,14 +393,14 @@ export default function TransactionManagementPage() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search ID or account..."
-                  className="w-full rounded-xl border border-[#DBE2EF] py-2.5 pl-10 pr-4 text-sm text-[#112D4E] outline-none focus:border-[#3F72AF]"
+                  className="w-full rounded-xl border bg-ui-input border-ui-input-border py-2.5 pl-10 pr-4 text-sm text-ui-primary outline-none focus:border-ui-input-focus"
                 />
               </div>
 
               <select
                 value={typeFilter}
                 onChange={(e) => setTypeFilter(e.target.value)}
-                className="w-full rounded-xl border border-[#DBE2EF] bg-white px-3 py-2.5 text-sm text-[#112D4E] outline-none focus:border-[#3F72AF]"
+                className="w-full rounded-xl border border-ui-input-border bg-ui-input px-3 py-2.5 text-sm text-ui-primary outline-none focus:border-ui-input-focus"
               >
                 <option value="All">All Operation Types</option>
                 <option value="Deposit">Deposit</option>
@@ -411,7 +411,7 @@ export default function TransactionManagementPage() {
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="w-full rounded-xl border border-[#DBE2EF] bg-white px-3 py-2.5 text-sm text-[#112D4E] outline-none focus:border-[#3F72AF]"
+                className="w-full rounded-xl border border-ui-input-border bg-ui-input px-3 py-2.5 text-sm text-ui-primary outline-none focus:border-ui-input-focus"
               >
                 <option value="All">All Statuses</option>
                 <option value="Pending">Pending Review</option>
@@ -423,14 +423,14 @@ export default function TransactionManagementPage() {
               <div className="relative">
                 <CalendarDays
                   size={17}
-                  className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                  className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ui-ink-subtle"
                 />
 
                 <input
                   type="date"
                   value={dateFilter}
                   onChange={(e) => setDateFilter(e.target.value)}
-                  className="w-full rounded-xl border border-[#DBE2EF] py-2.5 pl-10 pr-4 text-sm text-[#112D4E] outline-none focus:border-[#3F72AF]"
+                  className="w-full rounded-xl border bg-ui-input border-ui-input-border py-2.5 pl-10 pr-4 text-sm text-ui-primary outline-none focus:border-ui-input-focus"
                   aria-label="Filter transactions by date"
                 />
               </div>
@@ -445,7 +445,7 @@ export default function TransactionManagementPage() {
                   setStatusFilter("All");
                   setDateFilter("");
                 }}
-                className="text-xs font-semibold text-[#3F72AF] hover:text-[#112D4E]"
+                className="text-xs font-semibold text-ui-brand hover:text-ui-primary"
               >
                 Clear all filters
               </button>
@@ -455,8 +455,8 @@ export default function TransactionManagementPage() {
           {/* TABLE */}
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1000px] text-left">
-              <thead className="bg-[#F9F7F7]">
-                <tr className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+              <thead className="bg-ui-subtle">
+                <tr className="text-xs font-semibold uppercase tracking-wide text-ui-muted">
                   <th className="px-6 py-4">ID</th>
                   <th className="px-6 py-4">Customer / Account</th>
                   <th className="px-6 py-4">Type</th>
@@ -467,33 +467,33 @@ export default function TransactionManagementPage() {
                 </tr>
               </thead>
 
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-ui-border-subtle">
                 {isLoading ? (
                   <tr>
-                    <td colSpan={7} className="px-6 py-12 text-center text-gray-500">
+                    <td colSpan={7} className="px-6 py-12 text-center text-ui-muted">
                       <div className="flex items-center justify-center gap-2">
-                        <Loader2 className="animate-spin text-[#3F72AF]" size={20} />
+                        <Loader2 className="animate-spin text-ui-brand" size={20} />
                         <span>Loading records from MongoDB...</span>
                       </div>
                     </td>
                   </tr>
                 ) : (
                   filteredItems.map((item) => (
-                    <tr key={item.id} className="transition hover:bg-[#F9F7F7]/70">
+                    <tr key={item.id} className="transition hover:bg-ui-subtle">
                       <td className="px-6 py-4">
-                        <p className="text-sm font-semibold text-[#112D4E]">
+                        <p className="text-sm font-semibold text-ui-primary">
                           {item.id}
                         </p>
-                        <p className="mt-1 text-xs text-gray-400">
+                        <p className="mt-1 text-xs text-ui-ink-subtle">
                           {item.isRequest ? "Bank Request" : "Direct Transaction"}
                         </p>
                       </td>
 
                       <td className="px-6 py-4">
-                        <p className="text-sm font-semibold text-[#112D4E]">
+                        <p className="text-sm font-semibold text-ui-primary">
                           {item.customer}
                         </p>
-                        <p className="mt-1 text-xs text-gray-500">
+                        <p className="mt-1 text-xs text-ui-muted">
                           {item.accountNumber}
                         </p>
                       </td>
@@ -507,11 +507,11 @@ export default function TransactionManagementPage() {
                         </span>
                       </td>
 
-                      <td className="px-6 py-4 text-sm font-semibold text-[#112D4E]">
+                      <td className="px-6 py-4 text-sm font-semibold text-ui-primary">
                         {formatAmount(item.amount, item.currency)}
                       </td>
 
-                      <td className="px-6 py-4 text-sm text-gray-600">
+                      <td className="px-6 py-4 text-sm text-ui-secondary">
                         {item.date}
                       </td>
 
@@ -533,7 +533,7 @@ export default function TransactionManagementPage() {
                             setShowRejectInput(false);
                             setRejectReason("");
                           }}
-                          className="inline-flex items-center gap-2 rounded-lg border border-[#DBE2EF] px-3 py-2 text-xs font-semibold text-[#3F72AF] transition hover:bg-[#DBE2EF]/40"
+                          className="inline-flex items-center gap-2 rounded-lg border border-ui-border px-3 py-2 text-xs font-semibold text-ui-brand transition hover:bg-ui-elevated"
                         >
                           <Eye size={15} />
                           {item.status === "Pending" ? "Review & Action" : "View"}
@@ -545,8 +545,8 @@ export default function TransactionManagementPage() {
 
                 {!isLoading && filteredItems.length === 0 && (
                   <tr>
-                    <td colSpan={7} className="px-6 py-12 text-center text-sm text-gray-500">
-                      <FileText size={28} className="mx-auto mb-2 text-gray-300" />
+                    <td colSpan={7} className="px-6 py-12 text-center text-sm text-ui-muted">
+                      <FileText size={28} className="mx-auto mb-2 text-ui-ink-subtle" />
                       No transactions or requests found matching your filters.
                     </td>
                   </tr>
@@ -555,14 +555,14 @@ export default function TransactionManagementPage() {
             </table>
           </div>
 
-          <div className="border-t border-gray-100 px-6 py-4">
-            <p className="text-xs text-gray-500">
+          <div className="border-t border-ui-border-subtle px-6 py-4">
+            <p className="text-xs text-ui-muted">
               Showing {filteredItems.length} of {items.length} records
             </p>
           </div>
         </section>
 
-        <p className="text-xs text-gray-400">
+        <p className="text-xs text-ui-ink-subtle">
           Trustora Bank · Banking Staff Operations · Real Database Integration
         </p>
       </div>
@@ -570,20 +570,20 @@ export default function TransactionManagementPage() {
       {/* REVIEW & DETAIL MODAL */}
       {selectedItem && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#112D4E]/50 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-ui-backdrop p-4"
           onClick={() => setSelectedItem(null)}
         >
           <div
-            className="my-auto w-full max-w-xl rounded-2xl bg-white p-6 shadow-xl sm:p-8"
+            className="my-auto w-full max-w-xl rounded-2xl bg-ui-card p-6 shadow-xl sm:p-8"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-[#3F72AF]">
+                <p className="text-xs font-semibold uppercase tracking-wide text-ui-brand">
                   {selectedItem.isRequest ? "Bank Request Review" : "Transaction Details"}
                 </p>
 
-                <h3 className="mt-1 text-xl font-bold text-[#112D4E]">
+                <h3 className="mt-1 text-xl font-bold text-ui-primary">
                   {selectedItem.id}
                 </h3>
               </div>
@@ -591,7 +591,7 @@ export default function TransactionManagementPage() {
               <button
                 type="button"
                 onClick={() => setSelectedItem(null)}
-                className="rounded-lg p-2 text-gray-400 hover:bg-gray-100"
+                className="rounded-lg p-2 text-ui-ink-subtle hover:bg-ui-elevated"
               >
                 <X size={18} />
               </button>
@@ -599,14 +599,14 @@ export default function TransactionManagementPage() {
 
             {/* Error or Success alerts */}
             {reviewSuccess && (
-              <div className="mt-4 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">
-                <CheckCircle2 size={18} className="text-emerald-600 shrink-0" />
+              <div className="mt-4 flex items-center gap-2 rounded-xl border border-ui-success-border bg-ui-success-bg p-3 text-sm text-ui-success-fg">
+                <CheckCircle2 size={18} className="text-ui-success-fg shrink-0" />
                 <span>{reviewSuccess}</span>
               </div>
             )}
             {reviewError && (
-              <div className="mt-4 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800">
-                <XCircle size={18} className="text-red-600 shrink-0" />
+              <div className="mt-4 flex items-center gap-2 rounded-xl border border-ui-error-border bg-ui-error-bg p-3 text-sm text-ui-error-fg">
+                <XCircle size={18} className="text-ui-error-fg shrink-0" />
                 <span>{reviewError}</span>
               </div>
             )}
@@ -635,7 +635,7 @@ export default function TransactionManagementPage() {
               <div className="mt-6 space-y-3">
                 {showRejectInput && (
                   <div>
-                    <label className="mb-1 block text-xs font-semibold text-[#112D4E]">
+                    <label className="mb-1 block text-xs font-semibold text-ui-primary">
                       Reason for Rejection
                     </label>
                     <textarea
@@ -644,7 +644,7 @@ export default function TransactionManagementPage() {
                       value={rejectReason}
                       onChange={(e) => setRejectReason(e.target.value)}
                       placeholder="Specify reason for rejecting this request..."
-                      className="w-full rounded-xl border border-[#DBE2EF] p-3 text-sm text-[#112D4E] outline-none focus:border-red-500"
+                      className="w-full rounded-xl border bg-ui-input border-ui-input-border p-3 text-sm text-ui-primary outline-none focus:border-red-500"
                     />
                   </div>
                 )}
@@ -682,7 +682,7 @@ export default function TransactionManagementPage() {
                         type="button"
                         onClick={() => setShowRejectInput(false)}
                         disabled={isSubmittingReview}
-                        className="flex-1 rounded-xl border border-gray-200 px-4 py-3 text-sm font-semibold text-gray-600 hover:bg-gray-50"
+                        className="flex-1 rounded-xl border border-ui-border px-4 py-3 text-sm font-semibold text-ui-secondary hover:bg-ui-subtle"
                       >
                         Cancel
                       </button>
@@ -713,7 +713,7 @@ export default function TransactionManagementPage() {
                   selectedItem.status === "Completed" ||
                   selectedItem.status === "Failed"
                 }
-                className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl border border-orange-200 px-4 py-3 text-sm font-semibold text-orange-700 transition hover:bg-orange-50 disabled:cursor-not-allowed disabled:opacity-40"
+                className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl border border-ui-orange-border px-4 py-3 text-sm font-semibold text-ui-orange-fg transition hover:bg-ui-orange-bg disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <Flag size={17} />
                 {selectedItem.status === "Flagged"
@@ -725,7 +725,7 @@ export default function TransactionManagementPage() {
             <button
               type="button"
               onClick={() => setSelectedItem(null)}
-              className="mt-3 w-full rounded-xl border border-gray-200 px-4 py-3 text-sm font-semibold text-gray-600 hover:bg-gray-50"
+              className="mt-3 w-full rounded-xl border border-ui-border px-4 py-3 text-sm font-semibold text-ui-secondary hover:bg-ui-subtle"
             >
               Close
             </button>
@@ -750,11 +750,11 @@ function StatCard({
   iconColor: string;
 }) {
   return (
-    <div className="rounded-2xl border border-[#DBE2EF] bg-white p-5 shadow-sm">
+    <div className="rounded-2xl border border-ui-border bg-ui-card p-5 shadow-sm">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-sm text-gray-500">{title}</p>
-          <p className="mt-2 text-2xl font-bold text-[#112D4E]">{value}</p>
+          <p className="text-sm text-ui-muted">{title}</p>
+          <p className="mt-2 text-2xl font-bold text-ui-primary">{value}</p>
         </div>
 
         <div className={`rounded-xl p-3 ${iconBg} ${iconColor}`}>{icon}</div>
@@ -765,9 +765,9 @@ function StatCard({
 
 function DetailRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-start justify-between gap-4 border-b border-gray-100 pb-3">
-      <p className="text-xs text-gray-500">{label}</p>
-      <p className="break-all text-right text-sm font-medium text-[#112D4E]">
+    <div className="flex items-start justify-between gap-4 border-b border-ui-border-subtle pb-3">
+      <p className="text-xs text-ui-muted">{label}</p>
+      <p className="break-all text-right text-sm font-medium text-ui-primary">
         {value}
       </p>
     </div>

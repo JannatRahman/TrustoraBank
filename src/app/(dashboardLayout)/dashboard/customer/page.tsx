@@ -147,18 +147,18 @@ export default function CustomerDashboardPage() {
     .reduce((sum, t) => sum + t.amount, 0);
 
   return (
-    <div className="min-h-screen bg-[#F9F7F7] p-4 sm:p-6 lg:p-8">
+    <div className="min-h-screen bg-ui-page p-4 sm:p-6 lg:p-8">
       <div className="mx-auto max-w-7xl space-y-7">
         {/* Header */}
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <p className="mb-1 text-sm font-semibold uppercase tracking-[0.15em] text-[#3F72AF]">
+            <p className="mb-1 text-sm font-semibold uppercase tracking-[0.15em] text-ui-brand">
               Customer Portal / Overview
             </p>
-            <h1 className="text-2xl font-bold text-[#112D4E] sm:text-3xl">
+            <h1 className="text-2xl font-bold text-ui-primary sm:text-3xl">
               Financial Overview
             </h1>
-            <p className="mt-1 text-sm text-[#6B7280]">
+            <p className="mt-1 text-sm text-ui-muted">
               Real-time summary of your verified accounts and latest cash flow.
             </p>
           </div>
@@ -166,14 +166,14 @@ export default function CustomerDashboardPage() {
           <div className="flex items-center gap-2">
             <Link
               href="/dashboard/customer/deposits"
-              className="flex items-center gap-1.5 rounded-xl bg-[#112D4E] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#1D4168]"
+              className="flex items-center gap-1.5 rounded-xl bg-ui-btn px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-ui-btn-hover"
             >
               <ArrowDownLeft size={16} />
               Deposit
             </Link>
             <Link
               href="/dashboard/customer/withdrawals"
-              className="flex items-center gap-1.5 rounded-xl border border-[#DBE2EF] bg-white px-4 py-2.5 text-xs font-semibold text-[#112D4E] transition hover:bg-gray-50"
+              className="flex items-center gap-1.5 rounded-xl border border-ui-border bg-ui-card px-4 py-2.5 text-xs font-semibold text-ui-primary transition hover:bg-ui-subtle"
             >
               <ArrowUpRight size={16} />
               Withdraw
@@ -183,8 +183,8 @@ export default function CustomerDashboardPage() {
 
         {/* Error Notification */}
         {error && (
-          <div className="flex items-center gap-2.5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
-            <AlertCircle size={18} className="shrink-0 text-red-600" />
+          <div className="flex items-center gap-2.5 rounded-xl border border-ui-error-border bg-ui-error-bg p-4 text-sm text-ui-error-fg">
+            <AlertCircle size={18} className="shrink-0 text-ui-error-fg" />
             <span>{error}</span>
           </div>
         )}
@@ -196,38 +196,38 @@ export default function CustomerDashboardPage() {
             value={formatCurrency(totalBalance)}
             subtitle="Across all active accounts"
             icon={<Wallet size={20} />}
-            color="bg-blue-50 text-[#3F72AF]"
+            color="bg-ui-info-bg text-ui-info-fg"
           />
           <StatCard
             title="Total Inflow"
             value={formatCurrency(completedDeposits)}
             subtitle="Completed deposits"
             icon={<ArrowDownLeft size={20} />}
-            color="bg-emerald-50 text-emerald-600"
+            color="bg-ui-success-bg text-ui-success-fg"
           />
           <StatCard
             title="Total Outflow"
             value={formatCurrency(completedWithdrawals)}
             subtitle="Completed withdrawals"
             icon={<ArrowUpRight size={20} />}
-            color="bg-rose-50 text-rose-600"
+            color="bg-ui-error-bg text-ui-error-fg"
           />
           <StatCard
             title="Active Accounts"
             value={accounts.length.toString()}
             subtitle="Customer bank accounts"
             icon={<CreditCard size={20} />}
-            color="bg-purple-50 text-purple-600"
+            color="bg-ui-purple-bg text-ui-purple-fg"
           />
         </section>
 
         {/* Accounts Cards */}
         <section className="space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="font-bold text-[#112D4E]">Your Bank Accounts</h2>
+            <h2 className="font-bold text-ui-primary">Your Bank Accounts</h2>
             <Link
               href="/dashboard/customer/accounts"
-              className="text-xs font-semibold text-[#3F72AF] hover:underline"
+              className="text-xs font-semibold text-ui-brand hover:underline"
             >
               Manage Accounts
             </Link>
@@ -235,34 +235,34 @@ export default function CustomerDashboardPage() {
 
           <div className="grid gap-4 sm:grid-cols-3">
             {isLoading ? (
-              <div className="col-span-3 flex items-center justify-center py-8 text-xs text-gray-500">
-                <Loader2 size={18} className="mr-2 animate-spin text-[#3F72AF]" />
+              <div className="col-span-3 flex items-center justify-center py-8 text-xs text-ui-muted">
+                <Loader2 size={18} className="mr-2 animate-spin text-ui-brand" />
                 Loading your accounts...
               </div>
             ) : accounts.length > 0 ? (
               accounts.map((acc) => (
                 <div
                   key={acc.id}
-                  className="rounded-2xl border border-[#DBE2EF] bg-white p-5 shadow-sm transition hover:shadow-md"
+                  className="rounded-2xl border border-ui-border bg-ui-card p-5 shadow-sm transition hover:shadow-md"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-[#3F72AF]">
+                    <span className="text-xs font-semibold text-ui-brand">
                       {acc.type}
                     </span>
-                    <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-medium text-emerald-800">
+                    <span className="rounded-full bg-ui-success-bg px-2.5 py-0.5 text-xs font-medium text-ui-success-fg">
                       {acc.status}
                     </span>
                   </div>
-                  <p className="mt-3 text-lg font-bold text-[#112D4E]">
+                  <p className="mt-3 text-lg font-bold text-ui-primary">
                     {acc.accountNumber}
                   </p>
-                  <p className="mt-1 text-base font-semibold text-[#3F72AF]">
+                  <p className="mt-1 text-base font-semibold text-ui-brand">
                     {formatCurrency(acc.balance)}
                   </p>
                 </div>
               ))
             ) : (
-              <div className="col-span-3 rounded-2xl border border-dashed border-[#DBE2EF] bg-white p-8 text-center text-xs text-gray-500">
+              <div className="col-span-3 rounded-2xl border border-dashed border-ui-border bg-ui-card p-8 text-center text-xs text-ui-muted">
                 No bank accounts associated with your customer profile.
               </div>
             )}
@@ -270,17 +270,17 @@ export default function CustomerDashboardPage() {
         </section>
 
         {/* Recent Transactions Table */}
-        <section className="overflow-hidden rounded-2xl border border-[#DBE2EF] bg-white shadow-sm">
-          <div className="flex items-center justify-between border-b border-[#DBE2EF] p-5 sm:p-6">
+        <section className="overflow-hidden rounded-2xl border border-ui-border bg-ui-card shadow-sm">
+          <div className="flex items-center justify-between border-b border-ui-border p-5 sm:p-6">
             <div>
-              <h2 className="font-bold text-[#112D4E]">Recent Transactions</h2>
-              <p className="mt-0.5 text-xs text-[#9CA3AF]">
+              <h2 className="font-bold text-ui-primary">Recent Transactions</h2>
+              <p className="mt-0.5 text-xs text-ui-ink-subtle">
                 Your recent banking transactions
               </p>
             </div>
             <Link
               href="/dashboard/customer/transactions"
-              className="text-xs font-semibold text-[#3F72AF] hover:underline"
+              className="text-xs font-semibold text-ui-brand hover:underline"
             >
               View Full Statement
             </Link>
@@ -288,8 +288,8 @@ export default function CustomerDashboardPage() {
 
           <div className="overflow-x-auto">
             <table className="w-full min-w-[700px] text-left">
-              <thead className="bg-[#F9FAFB]">
-                <tr className="text-xs uppercase tracking-wider text-[#6B7280]">
+              <thead className="bg-ui-subtle">
+                <tr className="text-xs uppercase tracking-wider text-ui-muted">
                   <th className="px-6 py-4 font-semibold">Transaction ID</th>
                   <th className="px-6 py-4 font-semibold">Account</th>
                   <th className="px-6 py-4 font-semibold">Type</th>
@@ -298,48 +298,48 @@ export default function CustomerDashboardPage() {
                   <th className="px-6 py-4 font-semibold">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F1F5F9]">
+              <tbody className="divide-y divide-ui-border-subtle">
                 {isLoading ? (
                   <tr>
-                    <td colSpan={6} className="px-6 py-8 text-center text-xs text-gray-500">
-                      <Loader2 size={18} className="mx-auto animate-spin text-[#3F72AF]" />
+                    <td colSpan={6} className="px-6 py-8 text-center text-xs text-ui-muted">
+                      <Loader2 size={18} className="mx-auto animate-spin text-ui-brand" />
                     </td>
                   </tr>
                 ) : transactions.length > 0 ? (
                   transactions.slice(0, 8).map((tx) => (
-                    <tr key={tx.id} className="transition hover:bg-gray-50/70">
-                      <td className="px-6 py-4 text-sm font-semibold text-[#3F72AF]">
+                    <tr key={tx.id} className="transition hover:bg-ui-subtle">
+                      <td className="px-6 py-4 text-sm font-semibold text-ui-brand">
                         {tx.id}
                       </td>
-                      <td className="px-6 py-4 text-sm font-medium text-[#112D4E]">
+                      <td className="px-6 py-4 text-sm font-medium text-ui-primary">
                         {tx.accountNumber}
                       </td>
-                      <td className="px-6 py-4 text-sm text-[#4B5563]">
+                      <td className="px-6 py-4 text-sm text-ui-secondary">
                         {tx.type}
                       </td>
                       <td
                         className={`px-6 py-4 text-sm font-bold ${
                           tx.type === "Deposit"
-                            ? "text-emerald-600"
+                            ? "text-ui-success-fg"
                             : tx.type === "Withdrawal"
-                            ? "text-rose-600"
-                            : "text-[#112D4E]"
+                            ? "text-ui-error-fg"
+                            : "text-ui-primary"
                         }`}
                       >
                         {tx.type === "Withdrawal" ? "- " : "+ "}
                         {formatCurrency(tx.amount)}
                       </td>
-                      <td className="px-6 py-4 text-sm text-[#6B7280]">
+                      <td className="px-6 py-4 text-sm text-ui-muted">
                         {tx.date}
                       </td>
                       <td className="px-6 py-4">
                         <span
                           className={`rounded-full px-3 py-1 text-xs font-semibold ${
                             tx.status === "Completed"
-                              ? "bg-emerald-50 text-emerald-700"
+                              ? "bg-ui-success-bg text-ui-success-fg"
                               : tx.status === "Pending"
-                              ? "bg-amber-50 text-amber-700"
-                              : "bg-red-50 text-red-700"
+                              ? "bg-ui-warning-bg text-ui-warning-fg"
+                              : "bg-ui-error-bg text-ui-error-fg"
                           }`}
                         >
                           {tx.status}
@@ -349,8 +349,8 @@ export default function CustomerDashboardPage() {
                   ))
                 ) : (
                   <tr>
-                    <td colSpan={6} className="px-6 py-8 text-center text-xs text-gray-400">
-                      <FileText size={24} className="mx-auto mb-1 text-gray-300" />
+                    <td colSpan={6} className="px-6 py-8 text-center text-xs text-ui-ink-subtle">
+                      <FileText size={24} className="mx-auto mb-1 text-ui-ink-subtle" />
                       No recent transaction records found.
                     </td>
                   </tr>
@@ -378,12 +378,12 @@ function StatCard({
   color: string;
 }) {
   return (
-    <div className="rounded-2xl border border-[#DBE2EF] bg-white p-5 shadow-sm">
+    <div className="rounded-2xl border border-ui-border bg-ui-card p-5 shadow-sm">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-sm text-[#6B7280]">{title}</p>
-          <h3 className="mt-1 text-2xl font-bold text-[#112D4E]">{value}</h3>
-          <p className="mt-1 text-xs text-[#9CA3AF]">{subtitle}</p>
+          <p className="text-sm text-ui-muted">{title}</p>
+          <h3 className="mt-1 text-2xl font-bold text-ui-primary">{value}</h3>
+          <p className="mt-1 text-xs text-ui-ink-subtle">{subtitle}</p>
         </div>
         <div className={`rounded-xl p-3 ${color}`}>{icon}</div>
       </div>

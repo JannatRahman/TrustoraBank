@@ -219,18 +219,18 @@ export default function CustomerDepositRequestsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F9F7F7] p-4 sm:p-6 lg:p-8">
+    <div className="min-h-screen bg-ui-page p-4 sm:p-6 lg:p-8">
       <div className="mx-auto max-w-7xl space-y-7">
         {/* Header */}
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <p className="mb-1 text-sm font-semibold uppercase tracking-[0.15em] text-[#3F72AF]">
+            <p className="mb-1 text-sm font-semibold uppercase tracking-[0.15em] text-ui-brand">
               Customer Portal / Deposits
             </p>
-            <h1 className="text-2xl font-bold text-[#112D4E] sm:text-3xl">
+            <h1 className="text-2xl font-bold text-ui-primary sm:text-3xl">
               Deposit Requests
             </h1>
-            <p className="mt-2 text-sm text-[#6B7280]">
+            <p className="mt-2 text-sm text-ui-muted">
               Submit and track requests to deposit money into your accounts.
             </p>
           </div>
@@ -242,7 +242,7 @@ export default function CustomerDepositRequestsPage() {
               setError("");
               setSuccessMessage("");
             }}
-            className="flex items-center justify-center gap-2 rounded-xl bg-[#112D4E] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#1D4168]"
+            className="flex items-center justify-center gap-2 rounded-xl bg-ui-btn px-5 py-3 text-sm font-semibold text-white transition hover:bg-ui-btn-hover"
           >
             <Plus size={18} />
             New Deposit Request
@@ -251,18 +251,18 @@ export default function CustomerDepositRequestsPage() {
 
         {/* Success Message */}
         {successMessage && (
-          <div className="flex items-start justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+          <div className="flex items-start justify-between gap-3 rounded-xl border border-ui-success-border bg-ui-success-bg p-4">
             <div className="flex items-start gap-3">
               <CheckCircle2
                 size={20}
-                className="mt-0.5 shrink-0 text-emerald-600"
+                className="mt-0.5 shrink-0 text-ui-success-fg"
               />
-              <p className="text-sm text-emerald-800">{successMessage}</p>
+              <p className="text-sm text-ui-success-fg">{successMessage}</p>
             </div>
             <button
               type="button"
               onClick={() => setSuccessMessage("")}
-              className="text-emerald-700"
+              className="text-ui-success-fg"
               aria-label="Dismiss message"
             >
               <X size={18} />
@@ -307,46 +307,46 @@ export default function CustomerDepositRequestsPage() {
         {/* Account Overview */}
         <section>
           <div className="mb-4">
-            <h2 className="font-bold text-[#112D4E]">Deposit Accounts</h2>
-            <p className="mt-1 text-sm text-[#6B7280]">
+            <h2 className="font-bold text-ui-primary">Deposit Accounts</h2>
+            <p className="mt-1 text-sm text-ui-muted">
               Your accounts available for deposit requests.
             </p>
           </div>
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {isLoadingAccounts ? (
-              <div className="col-span-3 flex items-center justify-center gap-2 rounded-2xl border border-[#DBE2EF] bg-white p-8 text-sm text-[#6B7280]">
-                <Loader2 size={18} className="animate-spin text-[#3F72AF]" />
+              <div className="col-span-3 flex items-center justify-center gap-2 rounded-2xl border border-ui-border bg-ui-card p-8 text-sm text-ui-muted">
+                <Loader2 size={18} className="animate-spin text-ui-brand" />
                 Loading your accounts...
               </div>
             ) : userAccounts.length > 0 ? (
               userAccounts.map((account) => (
                 <div
                   key={account.accountNumber}
-                  className={`rounded-2xl border bg-white p-5 shadow-sm ${
+                  className={`rounded-2xl border bg-ui-card p-5 shadow-sm ${
                     account.accountNumber === selectedAccountNumber
-                      ? "border-[#3F72AF] ring-1 ring-[#3F72AF]/20"
-                      : "border-[#DBE2EF]"
+                      ? "border-ui-input-focus ring-1 ring-ui-input-focus/20"
+                      : "border-ui-border"
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <div className="rounded-xl bg-blue-50 p-3 text-[#3F72AF]">
+                    <div className="rounded-xl bg-ui-info-bg p-3 text-ui-info-fg">
                       <Wallet size={21} />
                     </div>
-                    <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+                    <span className="rounded-full bg-ui-success-bg px-3 py-1 text-xs font-semibold text-ui-success-fg">
                       {account.status || "Active"}
                     </span>
                   </div>
-                  <p className="mt-4 text-sm font-semibold text-[#112D4E]">
+                  <p className="mt-4 text-sm font-semibold text-ui-primary">
                     {account.type} Account
                   </p>
-                  <p className="mt-1 text-xs text-[#9CA3AF]">
+                  <p className="mt-1 text-xs text-ui-ink-subtle">
                     {account.accountNumber}
                   </p>
-                  <p className="mt-4 text-xs text-[#6B7280]">
+                  <p className="mt-4 text-xs text-ui-muted">
                     Current Balance
                   </p>
-                  <h3 className="mt-1 text-xl font-bold text-[#112D4E]">
+                  <h3 className="mt-1 text-xl font-bold text-ui-primary">
                     {formatCurrency(account.balance)}
                   </h3>
                   <button
@@ -356,14 +356,14 @@ export default function CustomerDepositRequestsPage() {
                       setShowForm(true);
                       setError("");
                     }}
-                    className="mt-4 w-full rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm font-semibold text-[#3F72AF] transition hover:bg-blue-50"
+                    className="mt-4 w-full rounded-lg border border-ui-border px-3 py-2 text-sm font-semibold text-ui-info-fg transition hover:bg-ui-elevated"
                   >
                     Deposit to this account
                   </button>
                 </div>
               ))
             ) : (
-              <div className="col-span-3 rounded-2xl border border-amber-200 bg-amber-50 p-6 text-center text-sm text-amber-800">
+              <div className="col-span-3 rounded-2xl border border-ui-warning-border bg-ui-warning-bg p-6 text-center text-sm text-ui-warning-fg">
                 No active bank accounts found. Contact bank staff or administrator to open your bank account.
               </div>
             )}
@@ -371,13 +371,13 @@ export default function CustomerDepositRequestsPage() {
         </section>
 
         {/* Requests Table */}
-        <section className="overflow-hidden rounded-2xl border border-[#DBE2EF] bg-white shadow-sm">
-          <div className="flex flex-col justify-between gap-4 border-b border-[#DBE2EF] p-5 sm:flex-row sm:items-center sm:px-6">
+        <section className="overflow-hidden rounded-2xl border border-ui-border bg-ui-card shadow-sm">
+          <div className="flex flex-col justify-between gap-4 border-b border-ui-border p-5 sm:flex-row sm:items-center sm:px-6">
             <div>
-              <h2 className="font-bold text-[#112D4E]">
+              <h2 className="font-bold text-ui-primary">
                 Deposit Request History
               </h2>
-              <p className="mt-1 text-xs text-[#9CA3AF]">
+              <p className="mt-1 text-xs text-ui-ink-subtle">
                 Review the status of your submitted requests.
               </p>
             </div>
@@ -388,13 +388,13 @@ export default function CustomerDepositRequestsPage() {
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Search request..."
-                className="rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E] outline-none focus:border-[#3F72AF]"
+                className="rounded-lg border bg-ui-input border-ui-input-border px-3 py-2 text-sm text-ui-primary outline-none focus:border-ui-input-focus"
               />
 
               <select
                 value={filter}
                 onChange={(event) => setFilter(event.target.value)}
-                className="rounded-lg border border-[#DBE2EF] bg-white px-3 py-2 text-sm text-[#112D4E] outline-none focus:border-[#3F72AF]"
+                className="rounded-lg border border-ui-input-border bg-ui-input px-3 py-2 text-sm text-ui-primary outline-none focus:border-ui-input-focus"
               >
                 <option value="All">All Status</option>
                 <option value="Pending">Pending</option>
@@ -406,8 +406,8 @@ export default function CustomerDepositRequestsPage() {
 
           <div className="overflow-x-auto">
             <table className="w-full min-w-[760px] text-left">
-              <thead className="bg-[#F9F7F7]">
-                <tr className="text-xs uppercase tracking-wide text-[#6B7280]">
+              <thead className="bg-ui-subtle">
+                <tr className="text-xs uppercase tracking-wide text-ui-muted">
                   <th className="px-6 py-4 font-semibold">Request ID</th>
                   <th className="px-6 py-4 font-semibold">Account</th>
                   <th className="px-6 py-4 font-semibold">Request Date</th>
@@ -417,40 +417,40 @@ export default function CustomerDepositRequestsPage() {
                 </tr>
               </thead>
 
-              <tbody className="divide-y divide-[#F1F5F9]">
+              <tbody className="divide-y divide-ui-border-subtle">
                 {isLoadingRequests ? (
                   <tr>
                     <td colSpan={6} className="px-6 py-12 text-center">
-                      <Loader2 size={28} className="mx-auto animate-spin text-[#3F72AF]" />
-                      <p className="mt-3 text-sm font-semibold text-[#112D4E]">Loading deposit requests...</p>
+                      <Loader2 size={28} className="mx-auto animate-spin text-ui-brand" />
+                      <p className="mt-3 text-sm font-semibold text-ui-primary">Loading deposit requests...</p>
                     </td>
                   </tr>
                 ) : filteredRequests.length > 0 ? (
                   filteredRequests.map((request) => (
                     <tr
                       key={request.id}
-                      className="transition hover:bg-[#F9FAFB]"
+                      className="transition hover:bg-ui-subtle"
                     >
                       <td className="px-6 py-4">
-                        <span className="text-sm font-semibold text-[#3F72AF]">
+                        <span className="text-sm font-semibold text-ui-brand">
                           {request.id}
                         </span>
                       </td>
                       <td className="px-6 py-4">
-                        <p className="text-sm font-semibold text-[#112D4E]">
+                        <p className="text-sm font-semibold text-ui-primary">
                           {request.accountType}
                         </p>
-                        <p className="mt-1 text-xs text-[#9CA3AF]">
+                        <p className="mt-1 text-xs text-ui-ink-subtle">
                           {request.accountNumber}
                         </p>
                       </td>
-                      <td className="px-6 py-4 text-sm text-[#6B7280]">
+                      <td className="px-6 py-4 text-sm text-ui-muted">
                         {request.date}
                       </td>
-                      <td className="px-6 py-4 text-sm font-bold text-[#112D4E]">
+                      <td className="px-6 py-4 text-sm font-bold text-ui-primary">
                         {formatCurrency(request.amount)}
                       </td>
-                      <td className="max-w-[180px] px-6 py-4 text-sm text-[#6B7280]">
+                      <td className="max-w-[180px] px-6 py-4 text-sm text-ui-muted">
                         <span className="line-clamp-2">
                           {request.description}
                         </span>
@@ -465,12 +465,12 @@ export default function CustomerDepositRequestsPage() {
                     <td colSpan={6} className="px-6 py-12 text-center">
                       <FileText
                         size={30}
-                        className="mx-auto text-[#9CA3AF]"
+                        className="mx-auto text-ui-ink-subtle"
                       />
-                      <p className="mt-3 text-sm font-semibold text-[#112D4E]">
+                      <p className="mt-3 text-sm font-semibold text-ui-primary">
                         No deposit requests found
                       </p>
-                      <p className="mt-1 text-xs text-[#9CA3AF]">
+                      <p className="mt-1 text-xs text-ui-ink-subtle">
                         Try changing your search or status filter.
                       </p>
                     </td>
@@ -482,16 +482,16 @@ export default function CustomerDepositRequestsPage() {
         </section>
 
         {/* Important Notice */}
-        <div className="flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50 p-4">
+        <div className="flex items-start gap-3 rounded-xl border border-ui-info-border bg-ui-info-bg p-4">
           <AlertCircle
             size={20}
-            className="mt-0.5 shrink-0 text-[#3F72AF]"
+            className="mt-0.5 shrink-0 text-ui-brand"
           />
           <div>
-            <h3 className="text-sm font-semibold text-[#112D4E]">
+            <h3 className="text-sm font-semibold text-ui-primary">
               Important Information
             </h3>
-            <p className="mt-1 text-sm leading-relaxed text-[#6B7280]">
+            <p className="mt-1 text-sm leading-relaxed text-ui-muted">
               Submitting a deposit request does not immediately increase your
               account balance. The deposit will be reflected only after bank
               staff or an administrator reviews and approves the request.
@@ -499,25 +499,25 @@ export default function CustomerDepositRequestsPage() {
           </div>
         </div>
 
-        <p className="pb-3 text-center text-xs text-[#9CA3AF]">
+        <p className="pb-3 text-center text-xs text-ui-ink-subtle">
           Trustora Bank · Customer Portal · All deposit requests are recorded securely in the financial ledger.
         </p>
       </div>
 
       {/* New Deposit Modal */}
       {showForm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#112D4E]/50 p-4">
-          <div className="my-auto w-full max-w-lg rounded-2xl bg-white shadow-2xl">
-            <div className="flex items-center justify-between border-b border-[#DBE2EF] p-5 sm:p-6">
+        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-ui-backdrop p-4">
+          <div className="my-auto w-full max-w-lg rounded-2xl bg-ui-card shadow-2xl">
+            <div className="flex items-center justify-between border-b border-ui-border p-5 sm:p-6">
               <div className="flex items-center gap-3">
-                <div className="rounded-xl bg-blue-50 p-3 text-[#3F72AF]">
+                <div className="rounded-xl bg-ui-info-bg p-3 text-ui-info-fg">
                   <ArrowDownLeft size={22} />
                 </div>
                 <div>
-                  <h2 className="font-bold text-[#112D4E]">
+                  <h2 className="font-bold text-ui-primary">
                     New Deposit Request
                   </h2>
-                  <p className="mt-1 text-xs text-[#9CA3AF]">
+                  <p className="mt-1 text-xs text-ui-ink-subtle">
                     Enter your deposit details
                   </p>
                 </div>
@@ -526,7 +526,7 @@ export default function CustomerDepositRequestsPage() {
               <button
                 type="button"
                 onClick={() => setShowForm(false)}
-                className="rounded-lg p-2 text-[#6B7280] transition hover:bg-gray-100"
+                className="rounded-lg p-2 text-ui-muted transition hover:bg-ui-elevated"
                 aria-label="Close modal"
               >
                 <X size={20} />
@@ -535,23 +535,23 @@ export default function CustomerDepositRequestsPage() {
 
             <form onSubmit={handleSubmit} className="space-y-5 p-5 sm:p-6">
               <div>
-                <label className="mb-2 block text-sm font-semibold text-[#112D4E]">
+                <label className="mb-2 block text-sm font-semibold text-ui-primary">
                   Select Account
                 </label>
                 {isLoadingAccounts ? (
-                  <div className="flex items-center gap-2 rounded-xl border border-[#DBE2EF] bg-gray-50 px-4 py-3 text-xs text-gray-500">
-                    <Loader2 size={15} className="animate-spin text-[#3F72AF]" />
+                  <div className="flex items-center gap-2 rounded-xl border border-ui-border bg-ui-subtle px-4 py-3 text-xs text-ui-muted">
+                    <Loader2 size={15} className="animate-spin text-ui-brand" />
                     Loading accounts...
                   </div>
                 ) : userAccounts.length === 0 ? (
-                  <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">
+                  <div className="rounded-xl border border-ui-warning-border bg-ui-warning-bg p-3 text-xs text-ui-warning-fg">
                     No active bank accounts found. You need an active bank account to request a deposit.
                   </div>
                 ) : (
                   <select
                     value={selectedAccountNumber}
                     onChange={(event) => setSelectedAccountNumber(event.target.value)}
-                    className="w-full rounded-xl border border-[#DBE2EF] bg-white px-4 py-3 text-sm text-[#112D4E] outline-none focus:border-[#3F72AF] focus:ring-2 focus:ring-blue-100"
+                    className="w-full rounded-xl border border-ui-input-border bg-ui-input px-4 py-3 text-sm text-ui-primary outline-none focus:border-ui-input-focus focus:ring-2 focus:ring-ui-input-focus/20"
                   >
                     {userAccounts.map((account) => (
                       <option key={account.accountNumber} value={account.accountNumber}>
@@ -561,18 +561,18 @@ export default function CustomerDepositRequestsPage() {
                   </select>
                 )}
                 {selectedAccount && (
-                  <p className="mt-2 text-xs text-[#9CA3AF]">
+                  <p className="mt-2 text-xs text-ui-ink-subtle">
                     Available balance: {formatCurrency(selectedAccount.balance)}
                   </p>
                 )}
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-semibold text-[#112D4E]">
+                <label className="mb-2 block text-sm font-semibold text-ui-primary">
                   Deposit Amount
                 </label>
                 <div className="relative">
-                  <span className="absolute left-3 top-1/2 -translate-y-1/2 font-semibold text-[#3F72AF]">
+                  <span className="absolute left-3 top-1/2 -translate-y-1/2 font-semibold text-ui-brand">
                     ৳
                   </span>
                   <input
@@ -585,18 +585,18 @@ export default function CustomerDepositRequestsPage() {
                       setError("");
                     }}
                     placeholder="Enter amount"
-                    className="w-full rounded-xl border border-[#DBE2EF] py-3 pl-9 pr-4 text-sm text-[#112D4E] outline-none focus:border-[#3F72AF] focus:ring-2 focus:ring-blue-100"
+                    className="w-full rounded-xl border bg-ui-input border-ui-input-border py-3 pl-9 pr-4 text-sm text-ui-primary outline-none focus:border-ui-input-focus focus:ring-2 focus:ring-ui-input-focus/20"
                   />
                 </div>
-                <p className="mt-2 text-xs text-[#9CA3AF]">
+                <p className="mt-2 text-xs text-ui-ink-subtle">
                   Minimum ৳100 · Maximum ৳10,000,000
                 </p>
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-semibold text-[#112D4E]">
+                <label className="mb-2 block text-sm font-semibold text-ui-primary">
                   Description
-                  <span className="ml-1 font-normal text-[#9CA3AF]">
+                  <span className="ml-1 font-normal text-ui-ink-subtle">
                     (Optional)
                   </span>
                 </label>
@@ -609,25 +609,25 @@ export default function CustomerDepositRequestsPage() {
                     setError("");
                   }}
                   placeholder="Describe the purpose of this deposit..."
-                  className="w-full resize-none rounded-xl border border-[#DBE2EF] px-4 py-3 text-sm text-[#112D4E] outline-none focus:border-[#3F72AF] focus:ring-2 focus:ring-blue-100"
+                  className="w-full resize-none rounded-xl border bg-ui-input border-ui-input-border px-4 py-3 text-sm text-ui-primary outline-none focus:border-ui-input-focus focus:ring-2 focus:ring-ui-input-focus/20"
                 />
-                <p className="mt-1 text-right text-xs text-[#9CA3AF]">
+                <p className="mt-1 text-right text-xs text-ui-ink-subtle">
                   {description.length}/100
                 </p>
               </div>
 
-              <div className="rounded-xl bg-[#F9F7F7] p-4">
+              <div className="rounded-xl bg-ui-subtle p-4">
                 <div className="flex items-center justify-between gap-3">
-                  <span className="text-sm text-[#6B7280]">
+                  <span className="text-sm text-ui-muted">
                     Request date
                   </span>
-                  <span className="flex items-center gap-2 text-sm font-semibold text-[#112D4E]">
+                  <span className="flex items-center gap-2 text-sm font-semibold text-ui-primary">
                     <CalendarDays size={15} />
                     {new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })}
                   </span>
                 </div>
                 <div className="mt-3 flex items-center justify-between gap-3">
-                  <span className="text-sm text-[#6B7280]">
+                  <span className="text-sm text-ui-muted">
                     Request status
                   </span>
                   <StatusBadge status="Pending" />
@@ -635,7 +635,7 @@ export default function CustomerDepositRequestsPage() {
               </div>
 
               {error && (
-                <p className="flex items-center gap-2 text-sm text-red-500">
+                <p className="flex items-center gap-2 text-sm text-ui-error-fg">
                   <AlertCircle size={16} />
                   {error}
                 </p>
@@ -645,14 +645,14 @@ export default function CustomerDepositRequestsPage() {
                 <button
                   type="button"
                   onClick={() => setShowForm(false)}
-                  className="flex-1 rounded-xl border border-[#DBE2EF] px-4 py-3 text-sm font-semibold text-[#6B7280] transition hover:bg-gray-50"
+                  className="flex-1 rounded-xl border border-ui-border px-4 py-3 text-sm font-semibold text-ui-muted transition hover:bg-ui-subtle"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting || userAccounts.length === 0}
-                  className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#112D4E] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#1D4168] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-ui-btn px-4 py-3 text-sm font-semibold text-white transition hover:bg-ui-btn-hover disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {isSubmitting ? (
                     <>
@@ -686,29 +686,29 @@ function SummaryCard({
   color: "blue" | "amber" | "green" | "purple";
 }) {
   const colors = {
-    blue: "bg-blue-50 text-[#3F72AF]",
-    amber: "bg-amber-50 text-amber-600",
-    green: "bg-emerald-50 text-emerald-600",
-    purple: "bg-purple-50 text-purple-600",
+    blue: "bg-ui-info-bg text-ui-info-fg",
+    amber: "bg-ui-warning-bg text-ui-warning-fg",
+    green: "bg-ui-success-bg text-ui-success-fg",
+    purple: "bg-ui-purple-bg text-ui-purple-fg",
   };
 
   return (
-    <div className="rounded-2xl border border-[#DBE2EF] bg-white p-5 shadow-sm">
+    <div className="rounded-2xl border border-ui-border bg-ui-card p-5 shadow-sm">
       <div className={`inline-flex rounded-xl p-3 ${colors[color]}`}>
         {icon}
       </div>
-      <p className="mt-4 text-sm text-[#6B7280]">{label}</p>
-      <h3 className="mt-1 text-2xl font-bold text-[#112D4E]">{value}</h3>
-      <p className="mt-2 text-xs text-[#9CA3AF]">{description}</p>
+      <p className="mt-4 text-sm text-ui-muted">{label}</p>
+      <h3 className="mt-1 text-2xl font-bold text-ui-primary">{value}</h3>
+      <p className="mt-2 text-xs text-ui-ink-subtle">{description}</p>
     </div>
   );
 }
 
 function StatusBadge({ status }: { status: DepositStatus }) {
   const styles = {
-    Pending: "bg-amber-50 text-amber-700",
-    Approved: "bg-emerald-50 text-emerald-700",
-    Rejected: "bg-red-50 text-red-700",
+    Pending: "bg-ui-warning-bg text-ui-warning-fg",
+    Approved: "bg-ui-success-bg text-ui-success-fg",
+    Rejected: "bg-ui-error-bg text-ui-error-fg",
   };
 
   return (

@@ -32,9 +32,9 @@ type Customer = {
 };
 
 const statusStyles: Record<CustomerStatus, string> = {
-  Verified: "bg-green-50 text-green-700",
-  Pending: "bg-amber-50 text-amber-700",
-  Incomplete: "bg-red-50 text-red-700",
+  Verified: "bg-ui-success-bg text-ui-success-fg",
+  Pending: "bg-ui-warning-bg text-ui-warning-fg",
+  Incomplete: "bg-ui-error-bg text-ui-error-fg",
 };
 
 export default function ManageCustomersPage() {
@@ -116,19 +116,19 @@ export default function ManageCustomersPage() {
   ).length;
 
   return (
-    <div className="min-h-screen bg-[#F9F7F7] px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-ui-page px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl space-y-7">
 
         {/* Header */}
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <p className="text-sm font-medium text-[#3F72AF]">
+            <p className="text-sm font-medium text-ui-brand">
               BANKING STAFF / CUSTOMERS
             </p>
-            <h1 className="mt-2 text-2xl font-bold text-[#112D4E] sm:text-3xl">
+            <h1 className="mt-2 text-2xl font-bold text-ui-primary sm:text-3xl">
               Customer Management
             </h1>
-            <p className="mt-2 text-sm text-gray-500">
+            <p className="mt-2 text-sm text-ui-muted">
               Manage real customer information, view bank accounts, and review KYC verification status.
             </p>
           </div>
@@ -138,7 +138,7 @@ export default function ManageCustomersPage() {
               onClick={fetchCustomers}
               disabled={isLoading}
               title="Refresh customer list"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-ui-border bg-ui-card px-4 py-3 text-sm font-semibold text-ui-secondary transition hover:bg-ui-subtle disabled:opacity-50"
             >
               <RefreshCw size={16} className={isLoading ? "animate-spin" : ""} />
               Refresh
@@ -146,7 +146,7 @@ export default function ManageCustomersPage() {
 
             <Link
               href="/dashboard/bankStaff/customers/new"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#172554] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#112D4E]"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-ui-btn-navy px-5 py-3 text-sm font-semibold text-white transition hover:bg-ui-btn-navy-hover"
             >
               <Plus size={18} />
               Register Customer
@@ -155,7 +155,7 @@ export default function ManageCustomersPage() {
         </div>
 
         {error && (
-          <div className="flex items-center gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 text-red-700">
+          <div className="flex items-center gap-3 rounded-2xl border border-ui-error-border bg-ui-error-bg p-4 text-ui-error-fg">
             <AlertCircle size={20} className="shrink-0" />
             <p className="text-sm font-medium">{error}</p>
           </div>
@@ -193,13 +193,13 @@ export default function ManageCustomersPage() {
         </div>
 
         {/* Customer Table */}
-        <div className="overflow-hidden rounded-2xl border border-[#DBE2EF] bg-white shadow-sm">
-          <div className="flex flex-col gap-4 border-b border-gray-100 p-5 lg:flex-row lg:items-center lg:justify-between">
+        <div className="overflow-hidden rounded-2xl border border-ui-border bg-ui-card shadow-sm">
+          <div className="flex flex-col gap-4 border-b border-ui-border-subtle p-5 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <h2 className="text-lg font-bold text-[#112D4E]">
+              <h2 className="text-lg font-bold text-ui-primary">
                 All Customers
               </h2>
-              <p className="mt-1 text-sm text-gray-500">
+              <p className="mt-1 text-sm text-ui-muted">
                 Search and review live customer records from the database.
               </p>
             </div>
@@ -208,14 +208,14 @@ export default function ManageCustomersPage() {
               <div className="relative">
                 <Search
                   size={18}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-ui-ink-subtle"
                 />
                 <input
                   type="text"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search name, email, phone..."
-                  className="w-full rounded-xl border border-gray-200 py-2.5 pl-10 pr-4 text-sm outline-none transition focus:border-[#3F72AF] sm:w-64"
+                  className="w-full rounded-xl border bg-ui-input text-ui-primary placeholder:text-ui-placeholder border-ui-border py-2.5 pl-10 pr-4 text-sm outline-none transition focus:border-ui-input-focus sm:w-64"
                 />
               </div>
 
@@ -223,7 +223,7 @@ export default function ManageCustomersPage() {
                 <select
                   value={status}
                   onChange={(e) => setStatus(e.target.value)}
-                  className="w-full appearance-none rounded-xl border border-gray-200 bg-white py-2.5 pl-4 pr-10 text-sm text-gray-600 outline-none focus:border-[#3F72AF] sm:w-40"
+                  className="w-full appearance-none rounded-xl border border-ui-border bg-ui-input py-2.5 pl-4 pr-10 text-sm text-ui-secondary outline-none focus:border-ui-input-focus sm:w-40"
                 >
                   <option value="All">All Status</option>
                   <option value="Verified">Verified</option>
@@ -232,7 +232,7 @@ export default function ManageCustomersPage() {
                 </select>
                 <ChevronDown
                   size={16}
-                  className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"
+                  className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-ui-ink-subtle"
                 />
               </div>
             </div>
@@ -240,13 +240,13 @@ export default function ManageCustomersPage() {
 
           <div className="overflow-x-auto">
             {isLoading ? (
-              <div className="flex items-center justify-center py-16 text-gray-500">
-                <Loader2 size={28} className="animate-spin text-[#3F72AF]" />
+              <div className="flex items-center justify-center py-16 text-ui-muted">
+                <Loader2 size={28} className="animate-spin text-ui-brand" />
                 <span className="ml-3 text-sm font-medium">Loading registered customers...</span>
               </div>
             ) : (
               <table className="w-full min-w-[850px] text-left">
-                <thead className="bg-[#F9F7F7] text-xs uppercase tracking-wider text-gray-500">
+                <thead className="bg-ui-subtle text-xs uppercase tracking-wider text-ui-muted">
                   <tr>
                     <th className="px-5 py-4 font-semibold">Customer</th>
                     <th className="px-5 py-4 font-semibold">Customer ID</th>
@@ -258,40 +258,40 @@ export default function ManageCustomersPage() {
                   </tr>
                 </thead>
 
-                <tbody className="divide-y divide-gray-100">
+                <tbody className="divide-y divide-ui-border-subtle">
                   {filteredCustomers.map((customer) => (
                     <tr
                       key={customer.id}
-                      className="transition hover:bg-[#F9F7F7]/70"
+                      className="transition hover:bg-ui-subtle"
                     >
                       <td className="px-5 py-4">
-                        <p className="font-semibold text-[#112D4E]">
+                        <p className="font-semibold text-ui-primary">
                           {customer.name}
                         </p>
-                        <p className="mt-1 text-xs text-gray-500">
+                        <p className="mt-1 text-xs text-ui-muted">
                           {customer.email}
                         </p>
                       </td>
 
-                      <td className="px-5 py-4 text-xs font-mono text-gray-600">
+                      <td className="px-5 py-4 text-xs font-mono text-ui-secondary">
                         {customer.id.length > 12 ? `${customer.id.slice(0, 10)}...` : customer.id}
                       </td>
 
-                      <td className="px-5 py-4 text-sm text-gray-600">
+                      <td className="px-5 py-4 text-sm text-ui-secondary">
                         {customer.phone}
                       </td>
 
-                      <td className="px-5 py-4 text-sm font-medium text-gray-700">
+                      <td className="px-5 py-4 text-sm font-medium text-ui-secondary">
                         {customer.account}
                       </td>
 
-                      <td className="px-5 py-4 text-sm text-gray-600">
+                      <td className="px-5 py-4 text-sm text-ui-secondary">
                         {customer.date}
                       </td>
 
                       <td className="px-5 py-4">
                         <span
-                          className={`rounded-full px-3 py-1.5 text-xs font-semibold ${statusStyles[customer.status] || "bg-gray-100 text-gray-700"}`}
+                          className={`rounded-full px-3 py-1.5 text-xs font-semibold ${statusStyles[customer.status] || "bg-ui-subtle text-ui-secondary"}`}
                         >
                           {customer.status}
                         </span>
@@ -301,7 +301,7 @@ export default function ManageCustomersPage() {
                         <Link
                           href={`/dashboard/bankStaff/customers?view=${encodeURIComponent(customer.email)}`}
                           title="View customer"
-                          className="inline-flex rounded-lg border border-gray-200 p-2 text-[#3F72AF] transition hover:bg-[#DBE2EF]/50"
+                          className="inline-flex rounded-lg border border-ui-border p-2 text-ui-info-fg transition hover:bg-ui-elevated"
                         >
                           <Eye size={17} />
                         </Link>
@@ -313,7 +313,7 @@ export default function ManageCustomersPage() {
                     <tr>
                       <td
                         colSpan={7}
-                        className="px-5 py-12 text-center text-sm text-gray-500"
+                        className="px-5 py-12 text-center text-sm text-ui-muted"
                       >
                         No customers found. Try another search or filter.
                       </td>
@@ -324,7 +324,7 @@ export default function ManageCustomersPage() {
             )}
           </div>
 
-          <div className="border-t border-gray-100 px-5 py-4 text-sm text-gray-500">
+          <div className="border-t border-ui-border-subtle px-5 py-4 text-sm text-ui-muted">
             Showing {filteredCustomers.length} of {customers.length} customers
           </div>
         </div>
@@ -345,16 +345,16 @@ function StatCard({
   description: string;
 }) {
   return (
-    <div className="rounded-2xl border border-[#DBE2EF] bg-white p-5 shadow-sm">
+    <div className="rounded-2xl border border-ui-border bg-ui-card p-5 shadow-sm">
       <div className="flex items-center justify-between">
-        <p className="text-sm font-medium text-gray-500">{title}</p>
-        <div className="rounded-xl bg-[#DBE2EF]/50 p-2.5 text-[#3F72AF]">
+        <p className="text-sm font-medium text-ui-muted">{title}</p>
+        <div className="rounded-xl bg-ui-info-bg p-2.5 text-ui-info-fg">
           {icon}
         </div>
       </div>
 
-      <h3 className="mt-4 text-3xl font-bold text-[#112D4E]">{value}</h3>
-      <p className="mt-1 text-xs text-gray-400">{description}</p>
+      <h3 className="mt-4 text-3xl font-bold text-ui-primary">{value}</h3>
+      <p className="mt-1 text-xs text-ui-ink-subtle">{description}</p>
     </div>
   );
 }

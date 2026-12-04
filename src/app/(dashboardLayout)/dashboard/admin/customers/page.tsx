@@ -206,36 +206,36 @@ export default function AdminCustomersPage() {
       label: "Total Customers",
       value: customers.length.toLocaleString(),
       icon: Users,
-      color: "bg-blue-50 text-blue-600",
+      color: "bg-ui-info-bg text-ui-info-fg",
     },
     {
       label: "Active Accounts",
       value: activeCount.toString(),
       icon: UserCheck,
-      color: "bg-emerald-50 text-emerald-600",
+      color: "bg-ui-success-bg text-ui-success-fg",
     },
     {
       label: "Inactive Accounts",
       value: inactiveCount.toString(),
       icon: UserX,
-      color: "bg-amber-50 text-amber-600",
+      color: "bg-ui-warning-bg text-ui-warning-fg",
     },
     {
       label: "Blocked Accounts",
       value: blockedCount.toString(),
       icon: ShieldAlert,
-      color: "bg-rose-50 text-rose-600",
+      color: "bg-ui-error-bg text-ui-error-fg",
     },
   ];
 
   const getStatusStyle = (status: CustomerStatus) => {
     switch (status) {
       case "Active":
-        return "bg-emerald-50 text-emerald-700";
+        return "bg-ui-success-bg text-ui-success-fg";
       case "Inactive":
-        return "bg-amber-50 text-amber-700";
+        return "bg-ui-warning-bg text-ui-warning-fg";
       case "Blocked":
-        return "bg-rose-50 text-rose-700";
+        return "bg-ui-error-bg text-ui-error-fg";
     }
   };
 
@@ -251,25 +251,25 @@ export default function AdminCustomersPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F9F7F7] p-4 sm:p-6 lg:p-8">
+    <div className="min-h-screen bg-ui-page p-4 sm:p-6 lg:p-8">
       <div className="mx-auto max-w-[1600px] space-y-7">
 
         {/* Header */}
         <div>
-          <p className="mb-1 text-sm font-semibold uppercase tracking-[0.15em] text-[#3F72AF]">
+          <p className="mb-1 text-sm font-semibold uppercase tracking-[0.15em] text-ui-brand">
             Administration / Customers
           </p>
-          <h1 className="text-2xl font-bold text-[#112D4E] sm:text-3xl">
+          <h1 className="text-2xl font-bold text-ui-primary sm:text-3xl">
             Customer Management
           </h1>
-          <p className="mt-2 text-sm text-[#6B7280]">
+          <p className="mt-2 text-sm text-ui-muted">
             Manage customer accounts, access, and transaction history.
           </p>
         </div>
 
         {/* Notice */}
         {notice && (
-          <div className="flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
+          <div className="flex items-center gap-3 rounded-xl border border-ui-success-border bg-ui-success-bg px-4 py-3 text-sm text-ui-success-fg">
             <CheckCircle2 size={18} />
             {notice}
           </div>
@@ -283,15 +283,15 @@ export default function AdminCustomersPage() {
             return (
               <div
                 key={stat.label}
-                className="rounded-2xl border border-[#DBE2EF] bg-white p-5 shadow-sm"
+                className="rounded-2xl border border-ui-border bg-ui-card p-5 shadow-sm"
               >
                 <div
                   className={`flex h-11 w-11 items-center justify-center rounded-xl ${stat.color}`}
                 >
                   <Icon size={21} />
                 </div>
-                <p className="mt-4 text-sm text-[#6B7280]">{stat.label}</p>
-                <h2 className="mt-1 text-2xl font-bold text-[#112D4E]">
+                <p className="mt-4 text-sm text-ui-muted">{stat.label}</p>
+                <h2 className="mt-1 text-2xl font-bold text-ui-primary">
                   {stat.value}
                 </h2>
               </div>
@@ -300,14 +300,14 @@ export default function AdminCustomersPage() {
         </section>
 
         {/* Customer Table */}
-        <section className="overflow-hidden rounded-2xl border border-[#DBE2EF] bg-white shadow-sm">
-          <div className="border-b border-[#DBE2EF] p-5">
+        <section className="overflow-hidden rounded-2xl border border-ui-border bg-ui-card shadow-sm">
+          <div className="border-b border-ui-border p-5">
             <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
               <div>
-                <h2 className="text-lg font-bold text-[#112D4E]">
+                <h2 className="text-lg font-bold text-ui-primary">
                   All Customers
                 </h2>
-                <p className="mt-1 text-sm text-[#6B7280]">
+                <p className="mt-1 text-sm text-ui-muted">
                   Search and manage registered bank customers.
                 </p>
               </div>
@@ -316,14 +316,14 @@ export default function AdminCustomersPage() {
                 <div className="relative">
                   <Search
                     size={18}
-                    className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 text-ui-ink-subtle"
                   />
                   <input
                     type="text"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Search customers..."
-                    className="h-11 w-full rounded-xl border border-[#DBE2EF] bg-white pl-10 pr-4 text-sm text-[#112D4E] outline-none transition placeholder:text-[#9CA3AF] focus:border-[#3F72AF] focus:ring-2 focus:ring-[#3F72AF]/10 sm:w-64"
+                    className="h-11 w-full rounded-xl border border-ui-input-border bg-ui-input pl-10 pr-4 text-sm text-ui-primary outline-none transition placeholder:text-ui-placeholder focus:border-ui-input-focus focus:ring-2 focus:ring-[#3F72AF]/10 sm:w-64"
                   />
                 </div>
 
@@ -332,7 +332,7 @@ export default function AdminCustomersPage() {
                   onChange={(e) =>
                     setFilterStatus(e.target.value as FilterStatus)
                   }
-                  className="h-11 rounded-xl border border-[#DBE2EF] bg-white px-4 text-sm text-[#4B5563] outline-none focus:border-[#3F72AF]"
+                  className="h-11 rounded-xl border border-ui-input-border bg-ui-input px-4 text-sm text-ui-secondary outline-none focus:border-ui-input-focus"
                 >
                   <option value="All">All Statuses</option>
                   <option value="Active">Active</option>
@@ -346,8 +346,8 @@ export default function AdminCustomersPage() {
           {/* Table */}
           <div className="overflow-x-auto">
             <table className="w-full min-w-[950px] text-left">
-              <thead className="bg-[#F9FAFB]">
-                <tr className="text-xs uppercase tracking-wider text-[#6B7280]">
+              <thead className="bg-ui-subtle">
+                <tr className="text-xs uppercase tracking-wider text-ui-muted">
                   <th className="px-5 py-4 font-semibold">Customer</th>
                   <th className="px-5 py-4 font-semibold">Customer ID</th>
                   <th className="px-5 py-4 font-semibold">Account</th>
@@ -358,49 +358,49 @@ export default function AdminCustomersPage() {
                 </tr>
               </thead>
 
-              <tbody className="divide-y divide-[#F1F5F9]">
+              <tbody className="divide-y divide-ui-border-subtle">
                 {filteredCustomers.map((customer) => (
                   <tr
                     key={customer.id}
-                    className="transition hover:bg-[#F9FAFB]"
+                    className="transition hover:bg-ui-subtle"
                   >
                     <td className="px-5 py-4">
                       <div className="flex items-center gap-3">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#DBE2EF] text-sm font-bold text-[#112D4E]">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ui-elevated text-sm font-bold text-ui-primary">
                           {customer.name
                             .split(" ")
                             .map((part) => part[0])
                             .join("")}
                         </div>
                         <div>
-                          <p className="text-sm font-semibold text-[#112D4E]">
+                          <p className="text-sm font-semibold text-ui-primary">
                             {customer.name}
                           </p>
-                          <p className="mt-0.5 text-xs text-[#6B7280]">
+                          <p className="mt-0.5 text-xs text-ui-muted">
                             {customer.email}
                           </p>
                         </div>
                       </div>
                     </td>
 
-                    <td className="px-5 py-4 text-sm font-medium text-[#3F72AF]">
+                    <td className="px-5 py-4 text-sm font-medium text-ui-brand">
                       {customer.id}
                     </td>
 
                     <td className="px-5 py-4">
-                      <p className="text-sm font-medium text-[#112D4E]">
+                      <p className="text-sm font-medium text-ui-primary">
                         {customer.accountNumber}
                       </p>
-                      <p className="mt-0.5 text-xs text-[#6B7280]">
+                      <p className="mt-0.5 text-xs text-ui-muted">
                         {customer.accountType}
                       </p>
                     </td>
 
-                    <td className="px-5 py-4 text-sm font-semibold text-[#112D4E]">
+                    <td className="px-5 py-4 text-sm font-semibold text-ui-primary">
                       {customer.balance}
                     </td>
 
-                    <td className="px-5 py-4 text-sm text-[#6B7280]">
+                    <td className="px-5 py-4 text-sm text-ui-muted">
                       {customer.dateJoined}
                     </td>
 
@@ -416,7 +416,7 @@ export default function AdminCustomersPage() {
                       <button
                         type="button"
                         onClick={() => setSelectedCustomer(customer)}
-                        className="flex items-center gap-2 rounded-lg border border-[#DBE2EF] px-3 py-2 text-xs font-semibold text-[#3F72AF] transition hover:bg-[#DBE2EF]/40"
+                        className="flex items-center gap-2 rounded-lg border border-ui-border px-3 py-2 text-xs font-semibold text-ui-brand transition hover:bg-ui-elevated"
                       >
                         <Eye size={15} />
                         View Details
@@ -430,12 +430,12 @@ export default function AdminCustomersPage() {
                     <td colSpan={7} className="px-5 py-12 text-center">
                       <Users
                         size={30}
-                        className="mx-auto mb-3 text-[#9CA3AF]"
+                        className="mx-auto mb-3 text-ui-ink-subtle"
                       />
-                      <p className="font-semibold text-[#112D4E]">
+                      <p className="font-semibold text-ui-primary">
                         No customers found
                       </p>
-                      <p className="mt-1 text-sm text-[#6B7280]">
+                      <p className="mt-1 text-sm text-ui-muted">
                         Try changing your search or filter.
                       </p>
                     </td>
@@ -445,7 +445,7 @@ export default function AdminCustomersPage() {
             </table>
           </div>
 
-          <div className="border-t border-[#DBE2EF] px-5 py-4 text-xs text-[#9CA3AF]">
+          <div className="border-t border-ui-border px-5 py-4 text-xs text-ui-ink-subtle">
             Showing {filteredCustomers.length} of {customers.length} illustrative customers
           </div>
         </section>
@@ -453,16 +453,16 @@ export default function AdminCustomersPage() {
 
       {/* Customer Details Modal */}
       {selectedCustomer && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#112D4E]/50 p-3 backdrop-blur-sm sm:p-6">
-          <div className="flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ui-backdrop p-3 backdrop-blur-sm sm:p-6">
+          <div className="flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-ui-card shadow-2xl">
 
             {/* Modal Header */}
-            <div className="flex items-center justify-between border-b border-[#DBE2EF] p-5">
+            <div className="flex items-center justify-between border-b border-ui-border p-5">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#3F72AF]">
+                <p className="text-xs font-semibold uppercase tracking-wider text-ui-brand">
                   Customer Information
                 </p>
-                <h2 className="mt-1 text-xl font-bold text-[#112D4E]">
+                <h2 className="mt-1 text-xl font-bold text-ui-primary">
                   Customer Details
                 </h2>
               </div>
@@ -471,7 +471,7 @@ export default function AdminCustomersPage() {
                 type="button"
                 onClick={() => setSelectedCustomer(null)}
                 aria-label="Close customer details"
-                className="rounded-lg p-2 text-[#6B7280] transition hover:bg-[#F3F4F6]"
+                className="rounded-lg p-2 text-ui-muted transition hover:bg-ui-elevated"
               >
                 <X size={20} />
               </button>
@@ -480,9 +480,9 @@ export default function AdminCustomersPage() {
             {/* Modal Body */}
             <div className="overflow-y-auto p-5">
               {/* Customer Profile */}
-              <div className="flex flex-col gap-4 rounded-xl bg-[#F9F7F7] p-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col gap-4 rounded-xl bg-ui-subtle p-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#DBE2EF] text-lg font-bold text-[#112D4E]">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-full bg-ui-elevated text-lg font-bold text-ui-primary">
                     {selectedCustomer.name
                       .split(" ")
                       .map((part) => part[0])
@@ -490,10 +490,10 @@ export default function AdminCustomersPage() {
                   </div>
 
                   <div>
-                    <h3 className="font-bold text-[#112D4E]">
+                    <h3 className="font-bold text-ui-primary">
                       {selectedCustomer.name}
                     </h3>
-                    <p className="mt-1 text-xs text-[#6B7280]">
+                    <p className="mt-1 text-xs text-ui-muted">
                       {selectedCustomer.id}
                     </p>
                     <span
@@ -505,8 +505,8 @@ export default function AdminCustomersPage() {
                 </div>
 
                 <div>
-                  <p className="text-xs text-[#6B7280]">Account Balance</p>
-                  <p className="mt-1 text-xl font-bold text-[#112D4E]">
+                  <p className="text-xs text-ui-muted">Account Balance</p>
+                  <p className="mt-1 text-xl font-bold text-ui-primary">
                     {selectedCustomer.balance}
                   </p>
                 </div>
@@ -514,7 +514,7 @@ export default function AdminCustomersPage() {
 
               {/* Information */}
               <div className="mt-6">
-                <h3 className="mb-4 font-bold text-[#112D4E]">
+                <h3 className="mb-4 font-bold text-ui-primary">
                   Personal Information
                 </h3>
 
@@ -544,7 +544,7 @@ export default function AdminCustomersPage() {
 
               {/* Account Information */}
               <div className="mt-7">
-                <h3 className="mb-4 font-bold text-[#112D4E]">
+                <h3 className="mb-4 font-bold text-ui-primary">
                   Bank Account Information
                 </h3>
 
@@ -565,15 +565,15 @@ export default function AdminCustomersPage() {
               {/* Transaction History */}
               <div className="mt-7">
                 <div className="mb-4 flex items-center justify-between">
-                  <h3 className="font-bold text-[#112D4E]">
+                  <h3 className="font-bold text-ui-primary">
                     Transaction History
                   </h3>
-                  <span className="text-xs text-[#6B7280]">
+                  <span className="text-xs text-ui-muted">
                     {selectedCustomer.transactions.length} transactions
                   </span>
                 </div>
 
-                <div className="overflow-hidden rounded-xl border border-[#DBE2EF]">
+                <div className="overflow-hidden rounded-xl border border-ui-border">
                   {selectedCustomer.transactions.map((transaction, index) => {
                     const Icon = getTransactionIcon(transaction.type);
 
@@ -582,35 +582,35 @@ export default function AdminCustomersPage() {
                         key={transaction.id}
                         className={`flex items-center justify-between gap-3 p-4 ${
                           index !== selectedCustomer.transactions.length - 1
-                            ? "border-b border-[#DBE2EF]"
+                            ? "border-b border-ui-border"
                             : ""
                         }`}
                       >
                         <div className="flex min-w-0 items-center gap-3">
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#DBE2EF]/50 text-[#3F72AF]">
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ui-info-bg text-ui-info-fg">
                             <Icon size={19} />
                           </div>
                           <div className="min-w-0">
-                            <p className="text-sm font-semibold text-[#112D4E]">
+                            <p className="text-sm font-semibold text-ui-primary">
                               {transaction.type}
                             </p>
-                            <p className="mt-1 text-xs text-[#6B7280]">
+                            <p className="mt-1 text-xs text-ui-muted">
                               {transaction.id} · {transaction.date}
                             </p>
                           </div>
                         </div>
 
                         <div className="shrink-0 text-right">
-                          <p className="text-sm font-bold text-[#112D4E]">
+                          <p className="text-sm font-bold text-ui-primary">
                             {transaction.amount}
                           </p>
                           <p
                             className={`mt-1 text-xs ${
                               transaction.status === "Completed"
-                                ? "text-emerald-600"
+                                ? "text-ui-success-fg"
                                 : transaction.status === "Pending"
-                                  ? "text-amber-600"
-                                  : "text-rose-600"
+                                  ? "text-ui-warning-fg"
+                                  : "text-ui-error-fg"
                             }`}
                           >
                             {transaction.status}
@@ -624,8 +624,8 @@ export default function AdminCustomersPage() {
             </div>
 
             {/* Admin Actions */}
-            <div className="border-t border-[#DBE2EF] bg-[#F9FAFB] p-5">
-              <div className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
+            <div className="border-t border-ui-border bg-ui-subtle p-5">
+              <div className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ui-muted">
                 <ShieldAlert size={15} />
                 Administrative Actions
               </div>
@@ -653,7 +653,7 @@ export default function AdminCustomersPage() {
                           : "Active"
                       )
                     }
-                    className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#DBE2EF] bg-white px-4 py-3 text-sm font-semibold text-[#112D4E] transition hover:bg-[#DBE2EF]/40"
+                    className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-ui-border bg-ui-card px-4 py-3 text-sm font-semibold text-ui-primary transition hover:bg-ui-elevated"
                   >
                     {selectedCustomer.status === "Active" ? (
                       <>
@@ -681,7 +681,7 @@ export default function AdminCustomersPage() {
                 </div>
               )}
 
-              <div className="mt-4 flex items-start gap-2 rounded-lg bg-amber-50 p-3 text-xs leading-relaxed text-amber-800">
+              <div className="mt-4 flex items-start gap-2 rounded-lg bg-ui-warning-bg p-3 text-xs leading-relaxed text-ui-warning-fg">
                 <AlertTriangle size={15} className="mt-0.5 shrink-0" />
                 These actions only update the local demo interface. Actual account restrictions must be enforced by the backend.
               </div>
@@ -704,12 +704,12 @@ function InfoItem({
 }) {
   return (
     <div className="flex items-start gap-3">
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#DBE2EF]/50 text-[#3F72AF]">
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-ui-info-bg text-ui-info-fg">
         <Icon size={17} />
       </div>
       <div className="min-w-0">
-        <p className="text-xs text-[#6B7280]">{label}</p>
-        <p className="mt-1 break-words text-sm font-medium text-[#112D4E]">
+        <p className="text-xs text-ui-muted">{label}</p>
+        <p className="mt-1 break-words text-sm font-medium text-ui-primary">
           {value}
         </p>
       </div>

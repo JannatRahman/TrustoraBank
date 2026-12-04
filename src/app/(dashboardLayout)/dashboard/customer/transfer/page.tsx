@@ -207,17 +207,17 @@ export default function CustomerFundTransferPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F9F7F7] p-4 sm:p-6 lg:p-8">
+    <div className="min-h-screen bg-ui-page p-4 sm:p-6 lg:p-8">
       <div className="mx-auto max-w-7xl space-y-7">
         {/* Header */}
         <div>
-          <p className="mb-1 text-sm font-semibold uppercase tracking-[0.15em] text-[#3F72AF]">
+          <p className="mb-1 text-sm font-semibold uppercase tracking-[0.15em] text-ui-brand">
             Customer Portal / Fund Transfer
           </p>
-          <h1 className="text-2xl font-bold text-[#112D4E] sm:text-3xl">
+          <h1 className="text-2xl font-bold text-ui-primary sm:text-3xl">
             Fund Transfer
           </h1>
-          <p className="mt-2 text-sm text-[#6B7280]">
+          <p className="mt-2 text-sm text-ui-muted">
             Transfer money securely to another Trustora Bank account.
           </p>
         </div>
@@ -252,17 +252,17 @@ export default function CustomerFundTransferPage() {
 
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1.5fr_0.8fr]">
           {/* Transfer Form */}
-          <section className="rounded-2xl border border-[#DBE2EF] bg-white shadow-sm">
-            <div className="border-b border-[#DBE2EF] p-5 sm:p-6">
+          <section className="rounded-2xl border border-ui-border bg-ui-card shadow-sm">
+            <div className="border-b border-ui-border p-5 sm:p-6">
               <div className="flex items-center gap-3">
-                <div className="rounded-xl bg-blue-50 p-3 text-[#3F72AF]">
+                <div className="rounded-xl bg-ui-info-bg p-3 text-ui-info-fg">
                   <ArrowLeftRight size={22} />
                 </div>
                 <div>
-                  <h2 className="font-bold text-[#112D4E]">
+                  <h2 className="font-bold text-ui-primary">
                     Transfer Details
                   </h2>
-                  <p className="mt-1 text-xs text-[#9CA3AF]">
+                  <p className="mt-1 text-xs text-ui-ink-subtle">
                     Complete the information below
                   </p>
                 </div>
@@ -272,14 +272,14 @@ export default function CustomerFundTransferPage() {
             <div className="space-y-6 p-5 sm:p-6">
               {/* Sender Account */}
               <div>
-                <label className="mb-2 block text-sm font-semibold text-[#112D4E]">
+                <label className="mb-2 block text-sm font-semibold text-ui-primary">
                   From Account
                 </label>
 
                 <div className="relative">
                   <Wallet
                     size={18}
-                    className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#3F72AF]"
+                    className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ui-brand"
                   />
                   <select
                     value={selectedAccountId}
@@ -291,7 +291,7 @@ export default function CustomerFundTransferPage() {
                         amount: "",
                       }));
                     }}
-                    className="w-full appearance-none rounded-xl border border-[#DBE2EF] bg-white py-3 pl-10 pr-10 text-sm text-[#112D4E] outline-none transition focus:border-[#3F72AF] focus:ring-2 focus:ring-blue-100"
+                    className="w-full appearance-none rounded-xl border border-ui-input-border bg-ui-input py-3 pl-10 pr-10 text-sm text-ui-primary outline-none transition focus:border-ui-input-focus focus:ring-2 focus:ring-ui-input-focus/20"
                   >
                     {accounts.map((account) => (
                       <option
@@ -305,18 +305,18 @@ export default function CustomerFundTransferPage() {
                   </select>
                   <ChevronDown
                     size={16}
-                    className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#6B7280]"
+                    className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-ui-muted"
                   />
                 </div>
 
                 <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span className="text-[#9CA3AF]">
+                  <span className="text-ui-ink-subtle">
                     Available balance:{" "}
-                    <strong className="text-[#112D4E]">
+                    <strong className="text-ui-primary">
                       {formatCurrency(selectedAccount.balance)}
                     </strong>
                   </span>
-                  <span className="flex items-center gap-1 text-emerald-600">
+                  <span className="flex items-center gap-1 text-ui-success-fg">
                     <CheckCircle2 size={13} />
                     {selectedAccount.status}
                   </span>
@@ -329,13 +329,13 @@ export default function CustomerFundTransferPage() {
 
               {/* Recipient */}
               <div>
-                <label className="mb-2 block text-sm font-semibold text-[#112D4E]">
+                <label className="mb-2 block text-sm font-semibold text-ui-primary">
                   Recipient Account Number
                 </label>
                 <div className="relative">
                   <Hash
                     size={18}
-                    className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#3F72AF]"
+                    className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ui-brand"
                   />
                   <input
                     type="text"
@@ -350,28 +350,28 @@ export default function CustomerFundTransferPage() {
                       }));
                     }}
                     placeholder="TRS-0000-0000"
-                    className={`w-full rounded-xl border bg-white py-3 pl-10 pr-4 text-sm text-[#112D4E] outline-none transition placeholder:text-[#9CA3AF] focus:ring-2 focus:ring-blue-100 ${
+                    className={`w-full rounded-xl border bg-ui-input py-3 pl-10 pr-4 text-sm text-ui-primary outline-none transition placeholder:text-ui-placeholder focus:ring-2 focus:ring-ui-input-focus/20 ${
                       errors.recipient
                         ? "border-red-400 focus:border-red-400"
-                        : "border-[#DBE2EF] focus:border-[#3F72AF]"
+                        : "border-ui-input-border focus:border-ui-input-focus"
                     }`}
                   />
                 </div>
                 {errors.recipient && (
                   <ErrorMessage message={errors.recipient} />
                 )}
-                <p className="mt-2 text-xs text-[#9CA3AF]">
+                <p className="mt-2 text-xs text-ui-ink-subtle">
                   Enter the recipient's Trustora Bank account number.
                 </p>
               </div>
 
               {/* Amount */}
               <div>
-                <label className="mb-2 block text-sm font-semibold text-[#112D4E]">
+                <label className="mb-2 block text-sm font-semibold text-ui-primary">
                   Transfer Amount
                 </label>
                 <div className="relative">
-                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-semibold text-[#3F72AF]">
+                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-semibold text-ui-brand">
                     ৳
                   </span>
                   <input
@@ -387,15 +387,15 @@ export default function CustomerFundTransferPage() {
                       }));
                     }}
                     placeholder="Enter amount"
-                    className={`w-full rounded-xl border bg-white py-3 pl-9 pr-4 text-sm text-[#112D4E] outline-none transition placeholder:text-[#9CA3AF] focus:ring-2 focus:ring-blue-100 ${
+                    className={`w-full rounded-xl border bg-ui-input py-3 pl-9 pr-4 text-sm text-ui-primary outline-none transition placeholder:text-ui-placeholder focus:ring-2 focus:ring-ui-input-focus/20 ${
                       errors.amount
                         ? "border-red-400 focus:border-red-400"
-                        : "border-[#DBE2EF] focus:border-[#3F72AF]"
+                        : "border-ui-input-border focus:border-ui-input-focus"
                     }`}
                   />
                 </div>
                 {errors.amount && <ErrorMessage message={errors.amount} />}
-                <div className="mt-2 flex flex-wrap justify-between gap-2 text-xs text-[#9CA3AF]">
+                <div className="mt-2 flex flex-wrap justify-between gap-2 text-xs text-ui-ink-subtle">
                   <span>Minimum: ৳100</span>
                   <span>Maximum: ৳200,000 per transfer</span>
                 </div>
@@ -403,16 +403,16 @@ export default function CustomerFundTransferPage() {
 
               {/* Description */}
               <div>
-                <label className="mb-2 block text-sm font-semibold text-[#112D4E]">
+                <label className="mb-2 block text-sm font-semibold text-ui-primary">
                   Description
-                  <span className="ml-1 font-normal text-[#9CA3AF]">
+                  <span className="ml-1 font-normal text-ui-ink-subtle">
                     (Optional)
                   </span>
                 </label>
                 <div className="relative">
                   <FileText
                     size={18}
-                    className="pointer-events-none absolute left-3 top-3 text-[#3F72AF]"
+                    className="pointer-events-none absolute left-3 top-3 text-ui-brand"
                   />
                   <textarea
                     rows={3}
@@ -426,12 +426,12 @@ export default function CustomerFundTransferPage() {
                       }));
                     }}
                     placeholder="e.g. Monthly payment, personal transfer..."
-                    className="w-full resize-none rounded-xl border border-[#DBE2EF] bg-white py-3 pl-10 pr-4 text-sm text-[#112D4E] outline-none transition placeholder:text-[#9CA3AF] focus:border-[#3F72AF] focus:ring-2 focus:ring-blue-100"
+                    className="w-full resize-none rounded-xl border border-ui-input-border bg-ui-input py-3 pl-10 pr-4 text-sm text-ui-primary outline-none transition placeholder:text-ui-placeholder focus:border-ui-input-focus focus:ring-2 focus:ring-ui-input-focus/20"
                   />
                 </div>
-                <div className="mt-1 flex justify-between text-xs text-[#9CA3AF]">
+                <div className="mt-1 flex justify-between text-xs text-ui-ink-subtle">
                   {errors.description ? (
-                    <span className="text-red-500">
+                    <span className="text-ui-error-fg">
                       {errors.description}
                     </span>
                   ) : (
@@ -443,13 +443,13 @@ export default function CustomerFundTransferPage() {
 
               {/* PIN */}
               <div>
-                <label className="mb-2 block text-sm font-semibold text-[#112D4E]">
+                <label className="mb-2 block text-sm font-semibold text-ui-primary">
                   Transaction PIN
                 </label>
                 <div className="relative">
                   <Lock
                     size={18}
-                    className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#3F72AF]"
+                    className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ui-brand"
                   />
                   <input
                     type={showPin ? "text" : "password"}
@@ -466,52 +466,52 @@ export default function CustomerFundTransferPage() {
                       }));
                     }}
                     placeholder="Enter your 4–6 digit PIN"
-                    className={`w-full rounded-xl border bg-white py-3 pl-10 pr-12 text-sm tracking-widest text-[#112D4E] outline-none transition placeholder:tracking-normal placeholder:text-[#9CA3AF] focus:ring-2 focus:ring-blue-100 ${
+                    className={`w-full rounded-xl border bg-ui-input py-3 pl-10 pr-12 text-sm tracking-widest text-ui-primary outline-none transition placeholder:tracking-normal placeholder:text-ui-placeholder focus:ring-2 focus:ring-ui-input-focus/20 ${
                       errors.pin
                         ? "border-red-400 focus:border-red-400"
-                        : "border-[#DBE2EF] focus:border-[#3F72AF]"
+                        : "border-ui-input-border focus:border-ui-input-focus"
                     }`}
                   />
                   <button
                     type="button"
                     onClick={() => setShowPin(!showPin)}
                     aria-label={showPin ? "Hide PIN" : "Show PIN"}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B7280] hover:text-[#112D4E]"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-ui-muted hover:text-ui-primary"
                   >
                     {showPin ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
                 </div>
                 {errors.pin && <ErrorMessage message={errors.pin} />}
-                <p className="mt-2 flex items-center gap-1.5 text-xs text-[#9CA3AF]">
-                  <ShieldCheck size={14} className="text-emerald-600" />
+                <p className="mt-2 flex items-center gap-1.5 text-xs text-ui-ink-subtle">
+                  <ShieldCheck size={14} className="text-ui-success-fg" />
                   Your PIN is used to authorize transfers.
                 </p>
               </div>
 
               {/* Transfer Summary */}
-              <div className="rounded-xl border border-[#DBE2EF] bg-[#F9F7F7] p-4">
-                <h3 className="mb-4 text-sm font-bold text-[#112D4E]">
+              <div className="rounded-xl border border-ui-border bg-ui-subtle p-4">
+                <h3 className="mb-4 text-sm font-bold text-ui-primary">
                   Transfer Summary
                 </h3>
                 <div className="space-y-3 text-sm">
                   <div className="flex justify-between gap-3">
-                    <span className="text-[#6B7280]">Transfer amount</span>
-                    <span className="font-semibold text-[#112D4E]">
+                    <span className="text-ui-muted">Transfer amount</span>
+                    <span className="font-semibold text-ui-primary">
                       {formatCurrency(transferAmount || 0)}
                     </span>
                   </div>
                   <div className="flex justify-between gap-3">
-                    <span className="text-[#6B7280]">Transfer fee</span>
-                    <span className="font-semibold text-[#112D4E]">
+                    <span className="text-ui-muted">Transfer fee</span>
+                    <span className="font-semibold text-ui-primary">
                       {formatCurrency(transferFee)}
                     </span>
                   </div>
-                  <div className="border-t border-[#DBE2EF] pt-3">
+                  <div className="border-t border-ui-border pt-3">
                     <div className="flex justify-between gap-3">
-                      <span className="font-semibold text-[#112D4E]">
+                      <span className="font-semibold text-ui-primary">
                         Total deduction
                       </span>
-                      <span className="text-lg font-bold text-[#112D4E]">
+                      <span className="text-lg font-bold text-ui-primary">
                         {formatCurrency(totalDeduction || 0)}
                       </span>
                     </div>
@@ -522,7 +522,7 @@ export default function CustomerFundTransferPage() {
               <button
                 type="button"
                 onClick={handleReviewTransfer}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#112D4E] px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-[#1D4168]"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-ui-btn px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-ui-btn-hover"
               >
                 Review Transfer
                 <ArrowRight size={17} />
@@ -532,12 +532,12 @@ export default function CustomerFundTransferPage() {
 
           {/* Side Information */}
           <div className="space-y-5">
-            <section className="rounded-2xl border border-[#DBE2EF] bg-white p-5 shadow-sm">
+            <section className="rounded-2xl border border-ui-border bg-ui-card p-5 shadow-sm">
               <div className="flex items-center gap-3">
-                <div className="rounded-xl bg-emerald-50 p-3 text-emerald-600">
+                <div className="rounded-xl bg-ui-success-bg p-3 text-ui-success-fg">
                   <ShieldCheck size={22} />
                 </div>
-                <h2 className="font-bold text-[#112D4E]">
+                <h2 className="font-bold text-ui-primary">
                   Transfer Guidelines
                 </h2>
               </div>
@@ -553,9 +553,9 @@ export default function CustomerFundTransferPage() {
                   <div key={index} className="flex gap-3">
                     <CheckCircle2
                       size={17}
-                      className="mt-0.5 shrink-0 text-emerald-600"
+                      className="mt-0.5 shrink-0 text-ui-success-fg"
                     />
-                    <p className="text-sm leading-relaxed text-[#6B7280]">
+                    <p className="text-sm leading-relaxed text-ui-muted">
                       {item}
                     </p>
                   </div>
@@ -563,8 +563,8 @@ export default function CustomerFundTransferPage() {
               </div>
             </section>
 
-            <section className="rounded-2xl border border-[#DBE2EF] bg-white p-5 shadow-sm">
-              <h2 className="font-bold text-[#112D4E]">
+            <section className="rounded-2xl border border-ui-border bg-ui-card p-5 shadow-sm">
+              <h2 className="font-bold text-ui-primary">
                 Transfer Information
               </h2>
 
@@ -594,23 +594,23 @@ export default function CustomerFundTransferPage() {
         </div>
 
         {/* Recent Transfers */}
-        <section className="overflow-hidden rounded-2xl border border-[#DBE2EF] bg-white shadow-sm">
-          <div className="flex flex-col justify-between gap-2 border-b border-[#DBE2EF] p-5 sm:flex-row sm:items-center sm:px-6">
+        <section className="overflow-hidden rounded-2xl border border-ui-border bg-ui-card shadow-sm">
+          <div className="flex flex-col justify-between gap-2 border-b border-ui-border p-5 sm:flex-row sm:items-center sm:px-6">
             <div>
-              <h2 className="font-bold text-[#112D4E]">Recent Transfers</h2>
-              <p className="mt-1 text-xs text-[#9CA3AF]">
+              <h2 className="font-bold text-ui-primary">Recent Transfers</h2>
+              <p className="mt-1 text-xs text-ui-ink-subtle">
                 Your recent outgoing fund transfers
               </p>
             </div>
-            <span className="text-xs text-[#9CA3AF]">
+            <span className="text-xs text-ui-ink-subtle">
               {transfers.length} records
             </span>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full min-w-[650px] text-left">
-              <thead className="bg-[#F9F7F7]">
-                <tr className="text-xs uppercase tracking-wide text-[#6B7280]">
+              <thead className="bg-ui-subtle">
+                <tr className="text-xs uppercase tracking-wide text-ui-muted">
                   <th className="px-6 py-4 font-semibold">Transaction ID</th>
                   <th className="px-6 py-4 font-semibold">Recipient</th>
                   <th className="px-6 py-4 font-semibold">Date</th>
@@ -618,26 +618,26 @@ export default function CustomerFundTransferPage() {
                   <th className="px-6 py-4 font-semibold">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F1F5F9]">
+              <tbody className="divide-y divide-ui-border-subtle">
                 {transfers.map((transfer) => (
-                  <tr key={transfer.id} className="transition hover:bg-[#F9FAFB]">
+                  <tr key={transfer.id} className="transition hover:bg-ui-subtle">
                     <td className="px-6 py-4">
-                      <span className="text-sm font-semibold text-[#3F72AF]">
+                      <span className="text-sm font-semibold text-ui-brand">
                         {transfer.id}
                       </span>
                     </td>
                     <td className="px-6 py-4">
-                      <p className="text-sm font-semibold text-[#112D4E]">
+                      <p className="text-sm font-semibold text-ui-primary">
                         {transfer.recipient}
                       </p>
-                      <p className="mt-1 text-xs text-[#9CA3AF]">
+                      <p className="mt-1 text-xs text-ui-ink-subtle">
                         {transfer.accountNumber}
                       </p>
                     </td>
-                    <td className="px-6 py-4 text-sm text-[#6B7280]">
+                    <td className="px-6 py-4 text-sm text-ui-muted">
                       {transfer.date}
                     </td>
-                    <td className="px-6 py-4 text-sm font-bold text-[#112D4E]">
+                    <td className="px-6 py-4 text-sm font-bold text-ui-primary">
                       {formatCurrency(transfer.amount)}
                     </td>
                     <td className="px-6 py-4">
@@ -650,27 +650,27 @@ export default function CustomerFundTransferPage() {
           </div>
         </section>
 
-        <p className="pb-3 text-center text-xs text-[#9CA3AF]">
+        <p className="pb-3 text-center text-xs text-ui-ink-subtle">
           Trustora Bank · Customer Portal · Illustrative demo data
         </p>
       </div>
 
       {/* Confirmation Modal */}
       {showConfirmation && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#112D4E]/50 p-4">
-          <div className="my-auto w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-blue-50 text-[#3F72AF]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-ui-backdrop p-4">
+          <div className="my-auto w-full max-w-md rounded-2xl bg-ui-card p-6 shadow-2xl">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-ui-info-bg text-ui-info-fg">
               <ArrowLeftRight size={26} />
             </div>
 
-            <h2 className="mt-4 text-center text-xl font-bold text-[#112D4E]">
+            <h2 className="mt-4 text-center text-xl font-bold text-ui-primary">
               Confirm Transfer
             </h2>
-            <p className="mt-2 text-center text-sm text-[#6B7280]">
+            <p className="mt-2 text-center text-sm text-ui-muted">
               Please review your transfer details before proceeding.
             </p>
 
-            <div className="mt-6 space-y-4 rounded-xl bg-[#F9F7F7] p-4">
+            <div className="mt-6 space-y-4 rounded-xl bg-ui-subtle p-4">
               <InfoRow
                 label="From Account"
                 value={selectedAccount.accountNumber}
@@ -684,7 +684,7 @@ export default function CustomerFundTransferPage() {
                 value={formatCurrency(transferAmount)}
               />
               <InfoRow label="Transfer Fee" value={formatCurrency(transferFee)} />
-              <div className="border-t border-[#DBE2EF] pt-3">
+              <div className="border-t border-ui-border pt-3">
                 <InfoRow
                   label="Total Deduction"
                   value={formatCurrency(totalDeduction)}
@@ -700,14 +700,14 @@ export default function CustomerFundTransferPage() {
               <button
                 type="button"
                 onClick={() => setShowConfirmation(false)}
-                className="flex-1 rounded-xl border border-[#DBE2EF] px-4 py-3 text-sm font-semibold text-[#6B7280] transition hover:bg-gray-50"
+                className="flex-1 rounded-xl border border-ui-border px-4 py-3 text-sm font-semibold text-ui-muted transition hover:bg-ui-subtle"
               >
                 Go Back
               </button>
               <button
                 type="button"
                 onClick={handleConfirmTransfer}
-                className="flex-1 rounded-xl bg-[#112D4E] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#1D4168]"
+                className="flex-1 rounded-xl bg-ui-btn px-4 py-3 text-sm font-semibold text-white transition hover:bg-ui-btn-hover"
               >
                 Confirm Transfer
               </button>
@@ -718,27 +718,27 @@ export default function CustomerFundTransferPage() {
 
       {/* Success Modal */}
       {showSuccess && successTransaction && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#112D4E]/50 p-4">
-          <div className="my-auto w-full max-w-md rounded-2xl bg-white p-6 text-center shadow-2xl">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-ui-backdrop p-4">
+          <div className="my-auto w-full max-w-md rounded-2xl bg-ui-card p-6 text-center shadow-2xl">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-ui-success-bg text-ui-success-fg">
               <CheckCircle2 size={34} />
             </div>
 
-            <h2 className="mt-4 text-xl font-bold text-[#112D4E]">
+            <h2 className="mt-4 text-xl font-bold text-ui-primary">
               Demo Transfer Successful!
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#6B7280]">
+            <p className="mt-2 text-sm leading-relaxed text-ui-muted">
               Your illustrative transfer has been added to the recent transfer
               list. No real money has been moved.
             </p>
 
-            <div className="mt-6 rounded-xl border border-[#DBE2EF] bg-[#F9F7F7] p-4 text-left">
-              <p className="text-xs text-[#9CA3AF]">Transfer Amount</p>
-              <p className="mt-1 text-2xl font-bold text-[#112D4E]">
+            <div className="mt-6 rounded-xl border border-ui-border bg-ui-subtle p-4 text-left">
+              <p className="text-xs text-ui-ink-subtle">Transfer Amount</p>
+              <p className="mt-1 text-2xl font-bold text-ui-primary">
                 {formatCurrency(successTransaction.amount)}
               </p>
 
-              <div className="mt-4 space-y-3 border-t border-[#DBE2EF] pt-4">
+              <div className="mt-4 space-y-3 border-t border-ui-border pt-4">
                 <InfoRow
                   label="Transaction ID"
                   value={successTransaction.id}
@@ -760,7 +760,7 @@ export default function CustomerFundTransferPage() {
               onClick={() => {
                 navigator.clipboard?.writeText(successTransaction.id);
               }}
-              className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-[#DBE2EF] px-4 py-3 text-sm font-semibold text-[#3F72AF] transition hover:bg-blue-50"
+              className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-ui-border px-4 py-3 text-sm font-semibold text-ui-info-fg transition hover:bg-ui-elevated"
             >
               <Copy size={16} />
               Copy Transaction ID
@@ -769,7 +769,7 @@ export default function CustomerFundTransferPage() {
             <button
               type="button"
               onClick={resetForm}
-              className="mt-3 w-full rounded-xl bg-[#112D4E] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#1D4168]"
+              className="mt-3 w-full rounded-xl bg-ui-btn px-4 py-3 text-sm font-semibold text-white transition hover:bg-ui-btn-hover"
             >
               Done
             </button>
@@ -794,26 +794,26 @@ function SummaryCard({
   color: "blue" | "purple" | "green";
 }) {
   const colorClasses = {
-    blue: "bg-blue-50 text-[#3F72AF]",
-    purple: "bg-purple-50 text-purple-600",
-    green: "bg-emerald-50 text-emerald-600",
+    blue: "bg-ui-info-bg text-ui-info-fg",
+    purple: "bg-ui-purple-bg text-ui-purple-fg",
+    green: "bg-ui-success-bg text-ui-success-fg",
   };
 
   return (
-    <div className="rounded-2xl border border-[#DBE2EF] bg-white p-5 shadow-sm">
+    <div className="rounded-2xl border border-ui-border bg-ui-card p-5 shadow-sm">
       <div className="flex items-center justify-between">
         <div className={`rounded-xl p-3 ${colorClasses[color]}`}>{icon}</div>
       </div>
-      <p className="mt-5 text-sm text-[#6B7280]">{label}</p>
-      <h3 className="mt-1 text-2xl font-bold text-[#112D4E]">{value}</h3>
-      <p className="mt-2 text-xs text-[#9CA3AF]">{description}</p>
+      <p className="mt-5 text-sm text-ui-muted">{label}</p>
+      <h3 className="mt-1 text-2xl font-bold text-ui-primary">{value}</h3>
+      <p className="mt-2 text-xs text-ui-ink-subtle">{description}</p>
     </div>
   );
 }
 
 function ErrorMessage({ message }: { message: string }) {
   return (
-    <p className="mt-2 flex items-center gap-1.5 text-xs text-red-500">
+    <p className="mt-2 flex items-center gap-1.5 text-xs text-ui-error-fg">
       <AlertCircle size={14} />
       {message}
     </p>
@@ -831,12 +831,12 @@ function InfoRow({
 }) {
   return (
     <div className="flex items-start justify-between gap-4">
-      <span className="text-xs text-[#6B7280]">{label}</span>
+      <span className="text-xs text-ui-muted">{label}</span>
       <span
         className={`break-all text-right text-xs ${
           strong
-            ? "text-sm font-bold text-[#112D4E]"
-            : "font-semibold text-[#112D4E]"
+            ? "text-sm font-bold text-ui-primary"
+            : "font-semibold text-ui-primary"
         }`}
       >
         {value}
@@ -851,9 +851,9 @@ function StatusBadge({
   status: "Completed" | "Pending" | "Failed";
 }) {
   const styles = {
-    Completed: "bg-emerald-50 text-emerald-700",
-    Pending: "bg-amber-50 text-amber-700",
-    Failed: "bg-red-50 text-red-700",
+    Completed: "bg-ui-success-bg text-ui-success-fg",
+    Pending: "bg-ui-warning-bg text-ui-warning-fg",
+    Failed: "bg-ui-error-bg text-ui-error-fg",
   };
 
   return (

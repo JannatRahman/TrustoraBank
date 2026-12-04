@@ -406,18 +406,18 @@ export default function CustomerLoansPage() {
     loan.repayments.find((repayment) => repayment.status === "Pending");
 
   return (
-    <div className="min-h-screen bg-[#F9F7F7] p-4 sm:p-6 lg:p-8">
+    <div className="min-h-screen bg-ui-page p-4 sm:p-6 lg:p-8">
       <div className="mx-auto max-w-7xl space-y-7">
         {/* Header */}
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <p className="mb-1 text-sm font-semibold uppercase tracking-[0.15em] text-[#3F72AF]">
+            <p className="mb-1 text-sm font-semibold uppercase tracking-[0.15em] text-ui-brand">
               Customer Portal / Loans
             </p>
-            <h1 className="text-2xl font-bold text-[#112D4E] sm:text-3xl">
+            <h1 className="text-2xl font-bold text-ui-primary sm:text-3xl">
               Loans & Financing
             </h1>
-            <p className="mt-2 text-sm text-[#6B7280]">
+            <p className="mt-2 text-sm text-ui-muted">
               Manage your loan applications, installments, and repayments.
             </p>
           </div>
@@ -425,7 +425,7 @@ export default function CustomerLoansPage() {
           <button
             type="button"
             onClick={() => setShowApplicationModal(true)}
-            className="flex items-center justify-center gap-2 rounded-xl bg-[#112D4E] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#1D4168]"
+            className="flex items-center justify-center gap-2 rounded-xl bg-ui-btn px-5 py-3 text-sm font-semibold text-white transition hover:bg-ui-btn-hover"
           >
             <Plus size={18} />
             Apply for a Loan
@@ -468,14 +468,14 @@ export default function CustomerLoansPage() {
         <section className="space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-lg font-bold text-[#112D4E]">
+              <h2 className="text-lg font-bold text-ui-primary">
                 Active Loans
               </h2>
-              <p className="mt-1 text-xs text-[#6B7280]">
+              <p className="mt-1 text-xs text-ui-muted">
                 Overview of your approved loan accounts
               </p>
             </div>
-            <span className="rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-[#3F72AF]">
+            <span className="rounded-full bg-ui-info-bg px-3 py-1.5 text-xs font-semibold text-ui-info-fg">
               {activeLoans.length} Active
             </span>
           </div>
@@ -496,18 +496,18 @@ export default function CustomerLoansPage() {
                 return (
                   <div
                     key={loan.id}
-                    className="rounded-2xl border border-[#DBE2EF] bg-white p-5 shadow-sm sm:p-6"
+                    className="rounded-2xl border border-ui-border bg-ui-card p-5 shadow-sm sm:p-6"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-3">
-                        <div className="rounded-xl bg-blue-50 p-3 text-[#3F72AF]">
+                        <div className="rounded-xl bg-ui-info-bg p-3 text-ui-info-fg">
                           {loanIcons[loan.type]}
                         </div>
                         <div>
-                          <h3 className="font-bold text-[#112D4E]">
+                          <h3 className="font-bold text-ui-primary">
                             {loan.type}
                           </h3>
-                          <p className="mt-1 text-xs text-[#9CA3AF]">
+                          <p className="mt-1 text-xs text-ui-ink-subtle">
                             {loan.id}
                           </p>
                         </div>
@@ -517,18 +517,18 @@ export default function CustomerLoansPage() {
 
                     <div className="mt-6 grid grid-cols-2 gap-4">
                       <div>
-                        <p className="text-xs text-[#9CA3AF]">
+                        <p className="text-xs text-ui-ink-subtle">
                           Original Amount
                         </p>
-                        <p className="mt-1 text-lg font-bold text-[#112D4E]">
+                        <p className="mt-1 text-lg font-bold text-ui-primary">
                           {formatCurrency(loan.amount)}
                         </p>
                       </div>
                       <div>
-                        <p className="text-xs text-[#9CA3AF]">
+                        <p className="text-xs text-ui-ink-subtle">
                           Remaining Balance
                         </p>
-                        <p className="mt-1 text-lg font-bold text-[#3F72AF]">
+                        <p className="mt-1 text-lg font-bold text-ui-brand">
                           {formatCurrency(loan.remainingBalance)}
                         </p>
                       </div>
@@ -536,40 +536,40 @@ export default function CustomerLoansPage() {
 
                     <div className="mt-5">
                       <div className="mb-2 flex justify-between text-xs">
-                        <span className="text-[#6B7280]">
+                        <span className="text-ui-muted">
                           Repayment progress
                         </span>
-                        <span className="font-bold text-[#112D4E]">
+                        <span className="font-bold text-ui-primary">
                           {progress.toFixed(0)}%
                         </span>
                       </div>
-                      <div className="h-2.5 overflow-hidden rounded-full bg-[#DBE2EF]">
+                      <div className="h-2.5 overflow-hidden rounded-full bg-ui-track">
                         <div
                           className="h-full rounded-full bg-[#3F72AF] transition-all"
                           style={{ width: `${progress}%` }}
                         />
                       </div>
-                      <div className="mt-2 flex justify-between text-xs text-[#9CA3AF]">
+                      <div className="mt-2 flex justify-between text-xs text-ui-ink-subtle">
                         <span>Paid: {formatCurrency(loan.paidAmount)}</span>
                         <span>{loan.duration} months</span>
                       </div>
                     </div>
 
-                    <div className="mt-5 rounded-xl bg-[#F9F7F7] p-4">
+                    <div className="mt-5 rounded-xl bg-ui-subtle p-4">
                       <div className="flex items-center justify-between gap-3">
                         <div>
-                          <p className="text-xs text-[#6B7280]">
+                          <p className="text-xs text-ui-muted">
                             Monthly installment
                           </p>
-                          <p className="mt-1 font-bold text-[#112D4E]">
+                          <p className="mt-1 font-bold text-ui-primary">
                             {formatCurrency(loan.monthlyInstallment)}
                           </p>
                         </div>
                         <div className="text-right">
-                          <p className="text-xs text-[#6B7280]">
+                          <p className="text-xs text-ui-muted">
                             Next due date
                           </p>
-                          <p className="mt-1 font-bold text-[#112D4E]">
+                          <p className="mt-1 font-bold text-ui-primary">
                             {upcoming
                               ? formatDate(upcoming.dueDate)
                               : "No pending installment"}
@@ -582,7 +582,7 @@ export default function CustomerLoansPage() {
                       <button
                         type="button"
                         onClick={() => setSelectedLoan(loan)}
-                        className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#DBE2EF] px-4 py-3 text-sm font-semibold text-[#3F72AF] transition hover:bg-blue-50"
+                        className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-ui-border px-4 py-3 text-sm font-semibold text-ui-info-fg transition hover:bg-ui-elevated"
                       >
                         <FileText size={16} />
                         View Details
@@ -592,7 +592,7 @@ export default function CustomerLoansPage() {
                         type="button"
                         disabled={!upcoming}
                         onClick={() => openPayment(loan)}
-                        className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#112D4E] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#1D4168] disabled:cursor-not-allowed disabled:opacity-40"
+                        className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-ui-btn px-4 py-3 text-sm font-semibold text-white transition hover:bg-ui-btn-hover disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         <CreditCard size={16} />
                         Pay Installment
@@ -608,17 +608,17 @@ export default function CustomerLoansPage() {
         </section>
 
         {/* Loan Applications and History */}
-        <section className="overflow-hidden rounded-2xl border border-[#DBE2EF] bg-white shadow-sm">
-          <div className="border-b border-[#DBE2EF] p-5 sm:p-6">
-            <h2 className="font-bold text-[#112D4E]">
+        <section className="overflow-hidden rounded-2xl border border-ui-border bg-ui-card shadow-sm">
+          <div className="border-b border-ui-border p-5 sm:p-6">
+            <h2 className="font-bold text-ui-primary">
               Loan Applications & History
             </h2>
-            <p className="mt-1 text-xs text-[#9CA3AF]">
+            <p className="mt-1 text-xs text-ui-ink-subtle">
               Track your submitted applications and their current status.
             </p>
           </div>
 
-          <div className="flex flex-col gap-4 border-b border-[#DBE2EF] p-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <div className="flex flex-col gap-4 border-b border-ui-border p-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <div className="flex flex-wrap gap-2">
               {(["All Loans", "Active", "Applications"] as const).map(
                 (tab) => (
@@ -628,8 +628,8 @@ export default function CustomerLoansPage() {
                     onClick={() => setActiveTab(tab)}
                     className={`rounded-lg px-4 py-2 text-xs font-semibold transition ${
                       activeTab === tab
-                        ? "bg-[#112D4E] text-white"
-                        : "bg-[#F9F7F7] text-[#6B7280] hover:bg-[#DBE2EF]"
+                        ? "bg-ui-btn text-white"
+                        : "bg-ui-subtle text-ui-muted hover:bg-ui-elevated"
                     }`}
                   >
                     {tab}
@@ -641,22 +641,22 @@ export default function CustomerLoansPage() {
             <div className="relative w-full sm:max-w-xs">
               <Search
                 size={16}
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]"
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-ui-ink-subtle"
               />
               <input
                 type="text"
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Search loan ID or type..."
-                className="w-full rounded-xl border border-[#DBE2EF] py-2.5 pl-9 pr-4 text-sm outline-none focus:border-[#3F72AF]"
+                className="w-full rounded-xl border bg-ui-input text-ui-primary placeholder:text-ui-placeholder border-ui-input-border py-2.5 pl-9 pr-4 text-sm outline-none focus:border-ui-input-focus"
               />
             </div>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full min-w-[800px] text-left">
-              <thead className="bg-[#F9F7F7]">
-                <tr className="text-xs uppercase tracking-wide text-[#6B7280]">
+              <thead className="bg-ui-subtle">
+                <tr className="text-xs uppercase tracking-wide text-ui-muted">
                   <th className="px-6 py-4 font-semibold">Loan</th>
                   <th className="px-6 py-4 font-semibold">Requested Amount</th>
                   <th className="px-6 py-4 font-semibold">Duration</th>
@@ -668,28 +668,28 @@ export default function CustomerLoansPage() {
                 </tr>
               </thead>
 
-              <tbody className="divide-y divide-[#F1F5F9]">
+              <tbody className="divide-y divide-ui-border-subtle">
                 {filteredLoans.length > 0 ? (
                   filteredLoans.map((loan) => (
                     <tr
                       key={loan.id}
-                      className="transition hover:bg-[#F9FAFB]"
+                      className="transition hover:bg-ui-subtle"
                     >
                       <td className="px-6 py-4">
-                        <p className="text-sm font-semibold text-[#112D4E]">
+                        <p className="text-sm font-semibold text-ui-primary">
                           {loan.type}
                         </p>
-                        <p className="mt-1 text-xs text-[#9CA3AF]">
+                        <p className="mt-1 text-xs text-ui-ink-subtle">
                           {loan.id}
                         </p>
                       </td>
-                      <td className="px-6 py-4 text-sm font-semibold text-[#112D4E]">
+                      <td className="px-6 py-4 text-sm font-semibold text-ui-primary">
                         {formatCurrency(loan.amount)}
                       </td>
-                      <td className="px-6 py-4 text-sm text-[#6B7280]">
+                      <td className="px-6 py-4 text-sm text-ui-muted">
                         {loan.duration} months
                       </td>
-                      <td className="px-6 py-4 text-sm text-[#6B7280]">
+                      <td className="px-6 py-4 text-sm text-ui-muted">
                         {formatDate(loan.applicationDate)}
                       </td>
                       <td className="px-6 py-4">
@@ -699,7 +699,7 @@ export default function CustomerLoansPage() {
                         <button
                           type="button"
                           onClick={() => setSelectedLoan(loan)}
-                          className="rounded-lg border border-[#DBE2EF] px-3 py-2 text-xs font-semibold text-[#3F72AF] transition hover:bg-blue-50"
+                          className="rounded-lg border border-ui-border px-3 py-2 text-xs font-semibold text-ui-info-fg transition hover:bg-ui-elevated"
                         >
                           View
                         </button>
@@ -711,12 +711,12 @@ export default function CustomerLoansPage() {
                     <td colSpan={6} className="px-6 py-12 text-center">
                       <FileText
                         size={32}
-                        className="mx-auto text-[#9CA3AF]"
+                        className="mx-auto text-ui-ink-subtle"
                       />
-                      <p className="mt-3 text-sm font-semibold text-[#112D4E]">
+                      <p className="mt-3 text-sm font-semibold text-ui-primary">
                         No matching loan records
                       </p>
-                      <p className="mt-1 text-xs text-[#9CA3AF]">
+                      <p className="mt-1 text-xs text-ui-ink-subtle">
                         Try a different search or tab.
                       </p>
                     </td>
@@ -727,9 +727,9 @@ export default function CustomerLoansPage() {
           </div>
         </section>
 
-        <div className="flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50 p-4">
-          <Info size={18} className="mt-0.5 shrink-0 text-[#3F72AF]" />
-          <p className="text-xs leading-5 text-[#4B5563]">
+        <div className="flex items-start gap-3 rounded-xl border border-ui-info-border bg-ui-info-bg p-4">
+          <Info size={18} className="mt-0.5 shrink-0 text-ui-brand" />
+          <p className="text-xs leading-5 text-ui-secondary">
             Loan applications, approval statuses, and repayment schedules on this page are connected to Trustora Bank&apos;s real-time financial ledger. All applications undergo official staff verification and administrative review.
           </p>
         </div>
@@ -749,12 +749,12 @@ export default function CustomerLoansPage() {
             <div>
               <FormLabel>Disbursement Bank Account</FormLabel>
               {loadingAccounts ? (
-                <div className="flex items-center gap-2 rounded-xl border border-[#DBE2EF] bg-gray-50 px-4 py-3 text-xs text-[#6B7280]">
-                  <Loader2 size={15} className="animate-spin text-[#3F72AF]" />
+                <div className="flex items-center gap-2 rounded-xl border border-ui-border bg-ui-subtle px-4 py-3 text-xs text-ui-muted">
+                  <Loader2 size={15} className="animate-spin text-ui-brand" />
                   Loading your accounts...
                 </div>
               ) : userAccounts.length === 0 ? (
-                <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">
+                <div className="rounded-xl border border-ui-warning-border bg-ui-warning-bg p-3 text-xs text-ui-warning-fg">
                   No active bank accounts found. You need an active bank account with Trustora Bank to receive loan disbursement.
                 </div>
               ) : (
@@ -885,16 +885,16 @@ export default function CustomerLoansPage() {
             </div>
 
             {formError && (
-              <p className="rounded-lg bg-red-50 p-3 text-xs font-medium text-red-600">
+              <p className="rounded-lg bg-ui-error-bg p-3 text-xs font-medium text-ui-error-fg">
                 {formError}
               </p>
             )}
 
-            <div className="rounded-xl bg-blue-50 p-3">
-              <p className="text-xs leading-5 text-[#4B5563]">
+            <div className="rounded-xl bg-ui-info-bg p-3">
+              <p className="text-xs leading-5 text-ui-secondary">
                 <ShieldCheck
                   size={15}
-                  className="mr-1 inline text-[#3F72AF]"
+                  className="mr-1 inline text-ui-brand"
                 />
                 Your application will be submitted to the Trustora Bank review board.
                 Actual approval is subject to staff verification and admin review.
@@ -905,14 +905,14 @@ export default function CustomerLoansPage() {
               <button
                 type="button"
                 onClick={() => setShowApplicationModal(false)}
-                className="flex-1 rounded-xl border border-[#DBE2EF] px-4 py-3 text-sm font-semibold text-[#6B7280] hover:bg-gray-50"
+                className="flex-1 rounded-xl border border-ui-border px-4 py-3 text-sm font-semibold text-ui-muted hover:bg-ui-subtle"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={isSubmitting || userAccounts.length === 0}
-                className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#112D4E] px-4 py-3 text-sm font-semibold text-white hover:bg-[#1D4168] disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-ui-btn px-4 py-3 text-sm font-semibold text-white hover:bg-ui-btn-hover disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isSubmitting ? (
                   <>
@@ -936,10 +936,10 @@ export default function CustomerLoansPage() {
           onClose={() => setSelectedLoan(null)}
         >
           <div className="space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#F9F7F7] p-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-ui-subtle p-4">
               <div>
-                <p className="text-xs text-[#6B7280]">Requested Amount</p>
-                <p className="mt-1 text-xl font-bold text-[#112D4E]">
+                <p className="text-xs text-ui-muted">Requested Amount</p>
+                <p className="mt-1 text-xl font-bold text-ui-primary">
                   {formatCurrency(selectedLoan.amount)}
                 </p>
               </div>
@@ -994,30 +994,30 @@ export default function CustomerLoansPage() {
             </div>
 
             <div>
-              <p className="mb-1 text-xs font-semibold text-[#6B7280]">
+              <p className="mb-1 text-xs font-semibold text-ui-muted">
                 Loan Purpose
               </p>
-              <p className="text-sm text-[#112D4E]">
+              <p className="text-sm text-ui-primary">
                 {selectedLoan.purpose}
               </p>
             </div>
 
             <div>
-              <p className="mb-1 text-xs font-semibold text-[#6B7280]">
+              <p className="mb-1 text-xs font-semibold text-ui-muted">
                 Description
               </p>
-              <p className="text-sm leading-6 text-[#4B5563]">
+              <p className="text-sm leading-6 text-ui-secondary">
                 {selectedLoan.description}
               </p>
             </div>
 
             {selectedLoan.status === "Approved" && (
               <>
-                <div className="border-t border-[#DBE2EF] pt-5">
-                  <h3 className="font-bold text-[#112D4E]">
+                <div className="border-t border-ui-border pt-5">
+                  <h3 className="font-bold text-ui-primary">
                     Repayment Schedule
                   </h3>
-                  <p className="mt-1 text-xs text-[#9CA3AF]">
+                  <p className="mt-1 text-xs text-ui-ink-subtle">
                     Installment dates and payment status
                   </p>
                 </div>
@@ -1027,23 +1027,23 @@ export default function CustomerLoansPage() {
                     selectedLoan.repayments.map((repayment) => (
                       <div
                         key={repayment.installment}
-                        className="flex items-center justify-between gap-3 rounded-xl border border-[#DBE2EF] p-3"
+                        className="flex items-center justify-between gap-3 rounded-xl border border-ui-border p-3"
                       >
                         <div>
-                          <p className="text-sm font-semibold text-[#112D4E]">
+                          <p className="text-sm font-semibold text-ui-primary">
                             Installment #{repayment.installment}
                           </p>
-                          <p className="mt-1 text-xs text-[#9CA3AF]">
+                          <p className="mt-1 text-xs text-ui-ink-subtle">
                             Due {formatDate(repayment.dueDate)}
                           </p>
                           {repayment.paidDate && (
-                            <p className="mt-1 text-xs text-emerald-600">
+                            <p className="mt-1 text-xs text-ui-success-fg">
                               Paid {formatDate(repayment.paidDate)}
                             </p>
                           )}
                         </div>
                         <div className="text-right">
-                          <p className="text-sm font-bold text-[#112D4E]">
+                          <p className="text-sm font-bold text-ui-primary">
                             {formatCurrency(repayment.amount)}
                           </p>
                           <RepaymentBadge status={repayment.status} />
@@ -1060,7 +1060,7 @@ export default function CustomerLoansPage() {
             <button
               type="button"
               onClick={() => setSelectedLoan(null)}
-              className="w-full rounded-xl bg-[#112D4E] px-4 py-3 text-sm font-semibold text-white hover:bg-[#1D4168]"
+              className="w-full rounded-xl bg-ui-btn px-4 py-3 text-sm font-semibold text-white hover:bg-ui-btn-hover"
             >
               Close Details
             </button>
@@ -1081,13 +1081,13 @@ export default function CustomerLoansPage() {
             if (!installment) {
               return (
                 <div className="space-y-4">
-                  <p className="text-sm text-[#6B7280]">
+                  <p className="text-sm text-ui-muted">
                     No pending installment is available for this loan.
                   </p>
                   <button
                     type="button"
                     onClick={() => setShowPaymentModal(false)}
-                    className="w-full rounded-xl bg-[#112D4E] px-4 py-3 text-sm font-semibold text-white"
+                    className="w-full rounded-xl bg-ui-btn px-4 py-3 text-sm font-semibold text-white"
                   >
                     Close
                   </button>
@@ -1097,38 +1097,38 @@ export default function CustomerLoansPage() {
 
             return (
               <div className="space-y-5">
-                <div className="rounded-xl bg-[#F9F7F7] p-4">
+                <div className="rounded-xl bg-ui-subtle p-4">
                   <div className="flex justify-between gap-3">
-                    <span className="text-xs text-[#6B7280]">Loan ID</span>
-                    <span className="text-xs font-semibold text-[#112D4E]">
+                    <span className="text-xs text-ui-muted">Loan ID</span>
+                    <span className="text-xs font-semibold text-ui-primary">
                       {paymentLoan.id}
                     </span>
                   </div>
                   <div className="mt-3 flex justify-between gap-3">
-                    <span className="text-xs text-[#6B7280]">
+                    <span className="text-xs text-ui-muted">
                       Installment
                     </span>
-                    <span className="text-xs font-semibold text-[#112D4E]">
+                    <span className="text-xs font-semibold text-ui-primary">
                       #{installment.installment}
                     </span>
                   </div>
                   <div className="mt-3 flex justify-between gap-3">
-                    <span className="text-xs text-[#6B7280]">Due Date</span>
-                    <span className="text-xs font-semibold text-[#112D4E]">
+                    <span className="text-xs text-ui-muted">Due Date</span>
+                    <span className="text-xs font-semibold text-ui-primary">
                       {formatDate(installment.dueDate)}
                     </span>
                   </div>
-                  <div className="mt-4 border-t border-[#DBE2EF] pt-4">
-                    <p className="text-xs text-[#6B7280]">
+                  <div className="mt-4 border-t border-ui-border pt-4">
+                    <p className="text-xs text-ui-muted">
                       Installment Amount
                     </p>
-                    <p className="mt-1 text-2xl font-bold text-[#112D4E]">
+                    <p className="mt-1 text-2xl font-bold text-ui-primary">
                       {formatCurrency(installment.amount)}
                     </p>
                   </div>
                 </div>
 
-                <p className="text-xs leading-5 text-[#6B7280]">
+                <p className="text-xs leading-5 text-ui-muted">
                   This is a local demo action only. It will update the
                   illustrative repayment history on this page, not transfer
                   real funds.
@@ -1138,14 +1138,14 @@ export default function CustomerLoansPage() {
                   <button
                     type="button"
                     onClick={() => setShowPaymentModal(false)}
-                    className="flex-1 rounded-xl border border-[#DBE2EF] px-4 py-3 text-sm font-semibold text-[#6B7280]"
+                    className="flex-1 rounded-xl border border-ui-border px-4 py-3 text-sm font-semibold text-ui-muted"
                   >
                     Cancel
                   </button>
                   <button
                     type="button"
                     onClick={confirmPayment}
-                    className="flex-1 rounded-xl bg-[#112D4E] px-4 py-3 text-sm font-semibold text-white hover:bg-[#1D4168]"
+                    className="flex-1 rounded-xl bg-ui-btn px-4 py-3 text-sm font-semibold text-white hover:bg-ui-btn-hover"
                   >
                     Confirm Demo Payment
                   </button>
@@ -1158,45 +1158,27 @@ export default function CustomerLoansPage() {
 
       {/* Success Message */}
       {showSuccess && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-[#112D4E]/40 p-4">
-          <div className="w-full max-w-sm rounded-2xl bg-white p-7 text-center shadow-2xl">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-ui-backdrop p-4">
+          <div className="w-full max-w-sm rounded-2xl bg-ui-card p-7 text-center shadow-2xl">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-ui-success-bg text-ui-success-fg">
               <CheckCircle2 size={30} />
             </div>
-            <h3 className="mt-4 text-lg font-bold text-[#112D4E]">
+            <h3 className="mt-4 text-lg font-bold text-ui-primary">
               Successful
             </h3>
-            <p className="mt-2 text-sm text-[#6B7280]">
+            <p className="mt-2 text-sm text-ui-muted">
               {successMessage}
             </p>
             <button
               type="button"
               onClick={() => setShowSuccess(false)}
-              className="mt-6 w-full rounded-xl bg-[#112D4E] px-4 py-3 text-sm font-semibold text-white"
+              className="mt-6 w-full rounded-xl bg-ui-btn px-4 py-3 text-sm font-semibold text-white"
             >
               Done
             </button>
           </div>
         </div>
       )}
-
-      <style jsx>{`
-        .form-input {
-          width: 100%;
-          border: 1px solid #dbe2ef;
-          border-radius: 0.75rem;
-          background: white;
-          padding: 0.75rem 1rem;
-          font-size: 0.875rem;
-          color: #112d4e;
-          outline: none;
-        }
-
-        .form-input:focus {
-          border-color: #3f72af;
-          box-shadow: 0 0 0 2px rgba(63, 114, 175, 0.12);
-        }
-      `}</style>
     </div>
   );
 }
@@ -1215,29 +1197,29 @@ function SummaryCard({
   color: "blue" | "green" | "amber" | "purple";
 }) {
   const colors = {
-    blue: "bg-blue-50 text-[#3F72AF]",
-    green: "bg-emerald-50 text-emerald-600",
-    amber: "bg-amber-50 text-amber-600",
-    purple: "bg-purple-50 text-purple-600",
+    blue: "bg-ui-info-bg text-ui-info-fg",
+    green: "bg-ui-success-bg text-ui-success-fg",
+    amber: "bg-ui-warning-bg text-ui-warning-fg",
+    purple: "bg-ui-purple-bg text-ui-purple-fg",
   };
 
   return (
-    <div className="rounded-2xl border border-[#DBE2EF] bg-white p-5 shadow-sm">
+    <div className="rounded-2xl border border-ui-border bg-ui-card p-5 shadow-sm">
       <div className={`inline-flex rounded-xl p-3 ${colors[color]}`}>
         {icon}
       </div>
-      <p className="mt-4 text-sm text-[#6B7280]">{label}</p>
-      <h3 className="mt-1 text-2xl font-bold text-[#112D4E]">{value}</h3>
-      <p className="mt-2 text-xs text-[#9CA3AF]">{description}</p>
+      <p className="mt-4 text-sm text-ui-muted">{label}</p>
+      <h3 className="mt-1 text-2xl font-bold text-ui-primary">{value}</h3>
+      <p className="mt-2 text-xs text-ui-ink-subtle">{description}</p>
     </div>
   );
 }
 
 function LoanStatusBadge({ status }: { status: LoanStatus }) {
   const styles = {
-    Pending: "bg-amber-50 text-amber-700",
-    Approved: "bg-emerald-50 text-emerald-700",
-    Rejected: "bg-red-50 text-red-700",
+    Pending: "bg-ui-warning-bg text-ui-warning-fg",
+    Approved: "bg-ui-success-bg text-ui-success-fg",
+    Rejected: "bg-ui-error-bg text-ui-error-fg",
   };
 
   return (
@@ -1258,9 +1240,9 @@ function LoanStatusBadge({ status }: { status: LoanStatus }) {
 
 function RepaymentBadge({ status }: { status: RepaymentStatus }) {
   const styles = {
-    Paid: "bg-emerald-50 text-emerald-700",
-    Pending: "bg-amber-50 text-amber-700",
-    Overdue: "bg-red-50 text-red-700",
+    Paid: "bg-ui-success-bg text-ui-success-fg",
+    Pending: "bg-ui-warning-bg text-ui-warning-fg",
+    Overdue: "bg-ui-error-bg text-ui-error-fg",
   };
 
   return (
@@ -1274,7 +1256,7 @@ function RepaymentBadge({ status }: { status: RepaymentStatus }) {
 
 function FormLabel({ children }: { children: React.ReactNode }) {
   return (
-    <label className="mb-2 block text-xs font-semibold text-[#4B5563]">
+    <label className="mb-2 block text-xs font-semibold text-ui-secondary">
       {children}
     </label>
   );
@@ -1292,18 +1274,18 @@ function Modal({
   children: React.ReactNode;
 }) {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#112D4E]/50 p-4">
-      <div className="my-auto max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl bg-white shadow-2xl">
-        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-[#DBE2EF] bg-white p-5">
+    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-ui-backdrop p-4">
+      <div className="my-auto max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl bg-ui-card shadow-2xl">
+        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-ui-border bg-ui-card p-5">
           <div>
-            <h2 className="font-bold text-[#112D4E]">{title}</h2>
-            <p className="mt-1 text-xs text-[#9CA3AF]">{subtitle}</p>
+            <h2 className="font-bold text-ui-primary">{title}</h2>
+            <p className="mt-1 text-xs text-ui-ink-subtle">{subtitle}</p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="rounded-lg p-2 text-[#6B7280] hover:bg-gray-100"
+            className="rounded-lg p-2 text-ui-muted hover:bg-ui-elevated"
           >
             <X size={19} />
           </button>
@@ -1322,9 +1304,9 @@ function DetailItem({
   value: string;
 }) {
   return (
-    <div className="rounded-xl bg-[#F9F7F7] p-3">
-      <p className="text-[11px] text-[#9CA3AF]">{label}</p>
-      <p className="mt-1 break-words text-sm font-semibold text-[#112D4E]">
+    <div className="rounded-xl bg-ui-subtle p-3">
+      <p className="text-[11px] text-ui-ink-subtle">{label}</p>
+      <p className="mt-1 break-words text-sm font-semibold text-ui-primary">
         {value}
       </p>
     </div>
@@ -1333,9 +1315,9 @@ function DetailItem({
 
 function EmptyState({ message }: { message: string }) {
   return (
-    <div className="rounded-2xl border border-dashed border-[#DBE2EF] bg-white px-5 py-12 text-center">
-      <Banknote size={32} className="mx-auto text-[#9CA3AF]" />
-      <p className="mt-3 text-sm font-semibold text-[#112D4E]">{message}</p>
+    <div className="rounded-2xl border border-dashed border-ui-border bg-ui-card px-5 py-12 text-center">
+      <Banknote size={32} className="mx-auto text-ui-ink-subtle" />
+      <p className="mt-3 text-sm font-semibold text-ui-primary">{message}</p>
     </div>
   );
 }

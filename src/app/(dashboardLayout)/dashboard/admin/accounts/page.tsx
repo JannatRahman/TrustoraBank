@@ -227,11 +227,11 @@ export default function AdminAccountsPage() {
   const getStatusStyle = (status: AccountStatus) => {
     switch (status) {
       case "Active":
-        return "bg-emerald-50 text-emerald-700";
+        return "bg-ui-success-bg text-ui-success-fg";
       case "Frozen":
-        return "bg-blue-50 text-blue-700";
+        return "bg-ui-info-bg text-ui-info-fg";
       case "Closed":
-        return "bg-rose-50 text-rose-700";
+        return "bg-ui-error-bg text-ui-error-fg";
     }
   };
 
@@ -243,49 +243,49 @@ export default function AdminAccountsPage() {
       label: "Total Accounts",
       value: accounts.length.toString(),
       icon: Wallet,
-      color: "bg-blue-50 text-blue-600",
+      color: "bg-ui-info-bg text-ui-info-fg",
     },
     {
       label: "Active Accounts",
       value: activeCount.toString(),
       icon: CheckCircle2,
-      color: "bg-emerald-50 text-emerald-600",
+      color: "bg-ui-success-bg text-ui-success-fg",
     },
     {
       label: "Frozen Accounts",
       value: frozenCount.toString(),
       icon: Snowflake,
-      color: "bg-indigo-50 text-indigo-600",
+      color: "bg-ui-indigo-bg text-ui-indigo-fg",
     },
     {
       label: "Total Account Balance",
       value: formatCurrency(totalBalance),
       icon: CircleDollarSign,
-      color: "bg-violet-50 text-violet-600",
+      color: "bg-ui-purple-bg text-ui-purple-fg",
     },
   ];
 
   return (
-    <div className="min-h-screen bg-[#F9F7F7] p-4 sm:p-6 lg:p-8">
+    <div className="min-h-screen bg-ui-page p-4 sm:p-6 lg:p-8">
       <div className="mx-auto max-w-[1600px] space-y-7">
 
         {/* Header */}
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <p className="mb-1 text-sm font-semibold uppercase tracking-[0.15em] text-[#3F72AF]">
+            <p className="mb-1 text-sm font-semibold uppercase tracking-[0.15em] text-ui-brand">
               Administration / Bank Accounts
             </p>
-            <h1 className="text-2xl font-bold text-[#112D4E] sm:text-3xl">
+            <h1 className="text-2xl font-bold text-ui-primary sm:text-3xl">
               Bank Account Management
             </h1>
-            <p className="mt-2 text-sm text-[#6B7280]">
+            <p className="mt-2 text-sm text-ui-muted">
               Manage accounts, restrictions, and transaction limits.
             </p>
           </div>
 
           <Link
             href="/dashboard/admin/accounts/new"
-            className="flex items-center justify-center gap-2 rounded-xl bg-[#112D4E] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1D4168]"
+            className="flex items-center justify-center gap-2 rounded-xl bg-ui-btn px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-ui-btn-hover"
           >
             <Plus size={18} />
             Create Bank Account
@@ -294,7 +294,7 @@ export default function AdminAccountsPage() {
 
         {/* Notice */}
         {notice && (
-          <div className="flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
+          <div className="flex items-center gap-3 rounded-xl border border-ui-success-border bg-ui-success-bg px-4 py-3 text-sm text-ui-success-fg">
             <CheckCircle2 size={18} />
             {notice}
           </div>
@@ -308,15 +308,15 @@ export default function AdminAccountsPage() {
             return (
               <div
                 key={stat.label}
-                className="rounded-2xl border border-[#DBE2EF] bg-white p-5 shadow-sm"
+                className="rounded-2xl border border-ui-border bg-ui-card p-5 shadow-sm"
               >
                 <div
                   className={`flex h-11 w-11 items-center justify-center rounded-xl ${stat.color}`}
                 >
                   <Icon size={21} />
                 </div>
-                <p className="mt-4 text-sm text-[#6B7280]">{stat.label}</p>
-                <h2 className="mt-1 text-2xl font-bold text-[#112D4E]">
+                <p className="mt-4 text-sm text-ui-muted">{stat.label}</p>
+                <h2 className="mt-1 text-2xl font-bold text-ui-primary">
                   {stat.value}
                 </h2>
               </div>
@@ -325,14 +325,14 @@ export default function AdminAccountsPage() {
         </section>
 
         {/* Account Table */}
-        <section className="overflow-hidden rounded-2xl border border-[#DBE2EF] bg-white shadow-sm">
-          <div className="border-b border-[#DBE2EF] p-5">
+        <section className="overflow-hidden rounded-2xl border border-ui-border bg-ui-card shadow-sm">
+          <div className="border-b border-ui-border p-5">
             <div className="flex flex-col justify-between gap-4 xl:flex-row xl:items-center">
               <div>
-                <h2 className="text-lg font-bold text-[#112D4E]">
+                <h2 className="text-lg font-bold text-ui-primary">
                   All Bank Accounts
                 </h2>
-                <p className="mt-1 text-sm text-[#6B7280]">
+                <p className="mt-1 text-sm text-ui-muted">
                   Search, filter, and manage customer accounts.
                 </p>
               </div>
@@ -341,14 +341,14 @@ export default function AdminAccountsPage() {
                 <div className="relative">
                   <Search
                     size={18}
-                    className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 text-ui-ink-subtle"
                   />
                   <input
                     type="text"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Search accounts..."
-                    className="h-11 w-full rounded-xl border border-[#DBE2EF] bg-white pl-10 pr-4 text-sm text-[#112D4E] outline-none placeholder:text-[#9CA3AF] focus:border-[#3F72AF] focus:ring-2 focus:ring-[#3F72AF]/10 sm:w-56"
+                    className="h-11 w-full rounded-xl border border-ui-input-border bg-ui-input pl-10 pr-4 text-sm text-ui-primary outline-none placeholder:text-ui-placeholder focus:border-ui-input-focus focus:ring-2 focus:ring-[#3F72AF]/10 sm:w-56"
                   />
                 </div>
 
@@ -357,7 +357,7 @@ export default function AdminAccountsPage() {
                   onChange={(e) =>
                     setFilterType(e.target.value as FilterType)
                   }
-                  className="h-11 rounded-xl border border-[#DBE2EF] bg-white px-3 text-sm text-[#4B5563] outline-none focus:border-[#3F72AF]"
+                  className="h-11 rounded-xl border border-ui-input-border bg-ui-input px-3 text-sm text-ui-secondary outline-none focus:border-ui-input-focus"
                 >
                   <option value="All">All Account Types</option>
                   <option value="Savings">Savings</option>
@@ -370,7 +370,7 @@ export default function AdminAccountsPage() {
                   onChange={(e) =>
                     setFilterStatus(e.target.value as FilterStatus)
                   }
-                  className="h-11 rounded-xl border border-[#DBE2EF] bg-white px-3 text-sm text-[#4B5563] outline-none focus:border-[#3F72AF]"
+                  className="h-11 rounded-xl border border-ui-input-border bg-ui-input px-3 text-sm text-ui-secondary outline-none focus:border-ui-input-focus"
                 >
                   <option value="All">All Statuses</option>
                   <option value="Active">Active</option>
@@ -383,8 +383,8 @@ export default function AdminAccountsPage() {
 
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1050px] text-left">
-              <thead className="bg-[#F9FAFB]">
-                <tr className="text-xs uppercase tracking-wider text-[#6B7280]">
+              <thead className="bg-ui-subtle">
+                <tr className="text-xs uppercase tracking-wider text-ui-muted">
                   <th className="px-5 py-4 font-semibold">Account</th>
                   <th className="px-5 py-4 font-semibold">Customer</th>
                   <th className="px-5 py-4 font-semibold">Account Type</th>
@@ -395,39 +395,39 @@ export default function AdminAccountsPage() {
                 </tr>
               </thead>
 
-              <tbody className="divide-y divide-[#F1F5F9]">
+              <tbody className="divide-y divide-ui-border-subtle">
                 {filteredAccounts.map((account) => (
                   <tr
                     key={account.id}
-                    className="transition hover:bg-[#F9FAFB]"
+                    className="transition hover:bg-ui-subtle"
                   >
                     <td className="px-5 py-4">
-                      <p className="text-sm font-semibold text-[#3F72AF]">
+                      <p className="text-sm font-semibold text-ui-brand">
                         {account.accountNumber}
                       </p>
-                      <p className="mt-1 text-xs text-[#9CA3AF]">
+                      <p className="mt-1 text-xs text-ui-ink-subtle">
                         {account.id}
                       </p>
                     </td>
 
                     <td className="px-5 py-4">
-                      <p className="text-sm font-semibold text-[#112D4E]">
+                      <p className="text-sm font-semibold text-ui-primary">
                         {account.customerName}
                       </p>
-                      <p className="mt-1 text-xs text-[#6B7280]">
+                      <p className="mt-1 text-xs text-ui-muted">
                         {account.customerId}
                       </p>
                     </td>
 
-                    <td className="px-5 py-4 text-sm text-[#4B5563]">
+                    <td className="px-5 py-4 text-sm text-ui-secondary">
                       {account.accountType}
                     </td>
 
-                    <td className="px-5 py-4 text-sm font-semibold text-[#112D4E]">
+                    <td className="px-5 py-4 text-sm font-semibold text-ui-primary">
                       {formatCurrency(account.balance)}
                     </td>
 
-                    <td className="px-5 py-4 text-sm text-[#4B5563]">
+                    <td className="px-5 py-4 text-sm text-ui-secondary">
                       {formatCurrency(account.dailyLimit)}
                     </td>
 
@@ -445,7 +445,7 @@ export default function AdminAccountsPage() {
                           type="button"
                           onClick={() => setSelectedAccount(account)}
                           aria-label="View account details"
-                          className="rounded-lg border border-[#DBE2EF] p-2 text-[#3F72AF] transition hover:bg-[#DBE2EF]/40"
+                          className="rounded-lg border border-ui-border p-2 text-ui-brand transition hover:bg-ui-elevated"
                         >
                           <Eye size={16} />
                         </button>
@@ -454,7 +454,7 @@ export default function AdminAccountsPage() {
                           type="button"
                           onClick={() => setEditForm({ ...account })}
                           aria-label="Edit account"
-                          className="rounded-lg border border-[#DBE2EF] p-2 text-[#3F72AF] transition hover:bg-[#DBE2EF]/40"
+                          className="rounded-lg border border-ui-border p-2 text-ui-brand transition hover:bg-ui-elevated"
                         >
                           <Pencil size={16} />
                         </button>
@@ -470,8 +470,8 @@ export default function AdminAccountsPage() {
                             }
                             className={`rounded-lg border p-2 transition ${
                               account.status === "Frozen"
-                                ? "border-emerald-200 text-emerald-600 hover:bg-emerald-50"
-                                : "border-blue-200 text-blue-600 hover:bg-blue-50"
+                                ? "border-ui-success-border text-ui-success-fg hover:bg-ui-success-bg"
+                                : "border-ui-info-border text-ui-info-fg hover:bg-ui-elevated"
                             }`}
                           >
                             {account.status === "Frozen" ? (
@@ -491,12 +491,12 @@ export default function AdminAccountsPage() {
                     <td colSpan={7} className="px-5 py-12 text-center">
                       <Wallet
                         size={30}
-                        className="mx-auto mb-3 text-[#9CA3AF]"
+                        className="mx-auto mb-3 text-ui-ink-subtle"
                       />
-                      <p className="font-semibold text-[#112D4E]">
+                      <p className="font-semibold text-ui-primary">
                         No accounts found
                       </p>
-                      <p className="mt-1 text-sm text-[#6B7280]">
+                      <p className="mt-1 text-sm text-ui-muted">
                         Try changing your search or filters.
                       </p>
                     </td>
@@ -506,21 +506,21 @@ export default function AdminAccountsPage() {
             </table>
           </div>
 
-          <div className="border-t border-[#DBE2EF] px-5 py-4 text-xs text-[#9CA3AF]">
+          <div className="border-t border-ui-border px-5 py-4 text-xs text-ui-ink-subtle">
             Showing {filteredAccounts.length} of {accounts.length} illustrative accounts
           </div>
         </section>
 
         {/* Account Details Modal */}
         {selectedAccount && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#112D4E]/50 p-3 backdrop-blur-sm sm:p-6">
-            <div className="w-full max-w-xl overflow-hidden rounded-2xl bg-white shadow-2xl">
-              <div className="flex items-center justify-between border-b border-[#DBE2EF] p-5">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-ui-backdrop p-3 backdrop-blur-sm sm:p-6">
+            <div className="w-full max-w-xl overflow-hidden rounded-2xl bg-ui-card shadow-2xl">
+              <div className="flex items-center justify-between border-b border-ui-border p-5">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#3F72AF]">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-ui-brand">
                     Account Information
                   </p>
-                  <h2 className="mt-1 text-xl font-bold text-[#112D4E]">
+                  <h2 className="mt-1 text-xl font-bold text-ui-primary">
                     Account Details
                   </h2>
                 </div>
@@ -528,20 +528,20 @@ export default function AdminAccountsPage() {
                   type="button"
                   onClick={() => setSelectedAccount(null)}
                   aria-label="Close account details"
-                  className="rounded-lg p-2 text-[#6B7280] hover:bg-[#F3F4F6]"
+                  className="rounded-lg p-2 text-ui-muted hover:bg-ui-elevated"
                 >
                   <X size={20} />
                 </button>
               </div>
 
               <div className="space-y-5 p-5">
-                <div className="rounded-xl bg-[#F9F7F7] p-4">
-                  <p className="text-xs text-[#6B7280]">Account Number</p>
-                  <p className="mt-1 text-lg font-bold text-[#112D4E]">
+                <div className="rounded-xl bg-ui-subtle p-4">
+                  <p className="text-xs text-ui-muted">Account Number</p>
+                  <p className="mt-1 text-lg font-bold text-ui-primary">
                     {selectedAccount.accountNumber}
                   </p>
                   <div className="mt-3 flex items-center justify-between">
-                    <span className="text-sm text-[#6B7280]">
+                    <span className="text-sm text-ui-muted">
                       {selectedAccount.accountType}
                     </span>
                     <span
@@ -614,7 +614,7 @@ export default function AdminAccountsPage() {
                   </button>
                 )}
 
-                <div className="flex items-start gap-2 rounded-lg bg-amber-50 p-3 text-xs leading-relaxed text-amber-800">
+                <div className="flex items-start gap-2 rounded-lg bg-ui-warning-bg p-3 text-xs leading-relaxed text-ui-warning-fg">
                   <AlertTriangle size={15} className="mt-0.5 shrink-0" />
                   Account actions are demo-only and do not affect real bank accounts.
                 </div>
@@ -625,14 +625,14 @@ export default function AdminAccountsPage() {
 
         {/* Edit Account Modal */}
         {editForm && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#112D4E]/50 p-3 backdrop-blur-sm sm:p-6">
-            <div className="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-2xl bg-white shadow-2xl">
-              <div className="flex items-center justify-between border-b border-[#DBE2EF] p-5">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-ui-backdrop p-3 backdrop-blur-sm sm:p-6">
+            <div className="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-2xl bg-ui-card shadow-2xl">
+              <div className="flex items-center justify-between border-b border-ui-border p-5">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#3F72AF]">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-ui-brand">
                     Account Administration
                   </p>
-                  <h2 className="mt-1 text-xl font-bold text-[#112D4E]">
+                  <h2 className="mt-1 text-xl font-bold text-ui-primary">
                     Update Account
                   </h2>
                 </div>
@@ -640,7 +640,7 @@ export default function AdminAccountsPage() {
                   type="button"
                   onClick={() => setEditForm(null)}
                   aria-label="Close edit account form"
-                  className="rounded-lg p-2 text-[#6B7280] hover:bg-[#F3F4F6]"
+                  className="rounded-lg p-2 text-ui-muted hover:bg-ui-elevated"
                 >
                   <X size={20} />
                 </button>
@@ -648,7 +648,7 @@ export default function AdminAccountsPage() {
 
               <div className="space-y-5 p-5">
                 <div>
-                  <label className="mb-2 block text-sm font-semibold text-[#112D4E]">
+                  <label className="mb-2 block text-sm font-semibold text-ui-primary">
                     Account Number
                   </label>
                   <input
@@ -659,12 +659,12 @@ export default function AdminAccountsPage() {
                         accountNumber: e.target.value,
                       })
                     }
-                    className="h-11 w-full rounded-xl border border-[#DBE2EF] px-4 text-sm outline-none focus:border-[#3F72AF]"
+                    className="h-11 w-full rounded-xl border bg-ui-input text-ui-primary placeholder:text-ui-placeholder border-ui-input-border px-4 text-sm outline-none focus:border-ui-input-focus"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-semibold text-[#112D4E]">
+                  <label className="mb-2 block text-sm font-semibold text-ui-primary">
                     Account Type
                   </label>
                   <select
@@ -675,7 +675,7 @@ export default function AdminAccountsPage() {
                         accountType: e.target.value as AccountType,
                       })
                     }
-                    className="h-11 w-full rounded-xl border border-[#DBE2EF] bg-white px-4 text-sm outline-none focus:border-[#3F72AF]"
+                    className="h-11 w-full rounded-xl border border-ui-input-border bg-ui-input px-4 text-sm outline-none focus:border-ui-input-focus"
                   >
                     <option value="Savings">Savings</option>
                     <option value="Current">Current</option>
@@ -684,7 +684,7 @@ export default function AdminAccountsPage() {
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-semibold text-[#112D4E]">
+                  <label className="mb-2 block text-sm font-semibold text-ui-primary">
                     Branch
                   </label>
                   <input
@@ -692,12 +692,12 @@ export default function AdminAccountsPage() {
                     onChange={(e) =>
                       setEditForm({ ...editForm, branch: e.target.value })
                     }
-                    className="h-11 w-full rounded-xl border border-[#DBE2EF] px-4 text-sm outline-none focus:border-[#3F72AF]"
+                    className="h-11 w-full rounded-xl border bg-ui-input text-ui-primary placeholder:text-ui-placeholder border-ui-input-border px-4 text-sm outline-none focus:border-ui-input-focus"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-semibold text-[#112D4E]">
+                  <label className="mb-2 block text-sm font-semibold text-ui-primary">
                     Daily Transaction Limit (BDT)
                   </label>
                   <input
@@ -710,9 +710,9 @@ export default function AdminAccountsPage() {
                         dailyLimit: Number(e.target.value),
                       })
                     }
-                    className="h-11 w-full rounded-xl border border-[#DBE2EF] px-4 text-sm outline-none focus:border-[#3F72AF]"
+                    className="h-11 w-full rounded-xl border bg-ui-input text-ui-primary placeholder:text-ui-placeholder border-ui-input-border px-4 text-sm outline-none focus:border-ui-input-focus"
                   />
-                  <p className="mt-2 text-xs text-[#9CA3AF]">
+                  <p className="mt-2 text-xs text-ui-ink-subtle">
                     Set the maximum allowed transaction amount per day.
                   </p>
                 </div>
@@ -721,14 +721,14 @@ export default function AdminAccountsPage() {
                   <button
                     type="button"
                     onClick={() => setEditForm(null)}
-                    className="flex-1 rounded-xl border border-[#DBE2EF] px-4 py-3 text-sm font-semibold text-[#4B5563] hover:bg-[#F9F7F7]"
+                    className="flex-1 rounded-xl border border-ui-border px-4 py-3 text-sm font-semibold text-ui-secondary hover:bg-ui-subtle"
                   >
                     Cancel
                   </button>
                   <button
                     type="button"
                     onClick={updateAccount}
-                    className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#112D4E] px-4 py-3 text-sm font-semibold text-white hover:bg-[#1D4168]"
+                    className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-ui-btn px-4 py-3 text-sm font-semibold text-white hover:bg-ui-btn-hover"
                   >
                     <Save size={17} />
                     Save Changes
@@ -754,12 +754,12 @@ function DetailItem({
 }) {
   return (
     <div className="flex items-start gap-3">
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#DBE2EF]/50 text-[#3F72AF]">
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-ui-info-bg text-ui-info-fg">
         <Icon size={17} />
       </div>
       <div className="min-w-0">
-        <p className="text-xs text-[#6B7280]">{label}</p>
-        <p className="mt-1 break-words text-sm font-medium text-[#112D4E]">
+        <p className="text-xs text-ui-muted">{label}</p>
+        <p className="mt-1 break-words text-sm font-medium text-ui-primary">
           {value}
         </p>
       </div>

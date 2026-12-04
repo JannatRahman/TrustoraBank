@@ -121,15 +121,15 @@ const initialCases: SuspiciousCase[] = [
 ];
 
 const riskStyles: Record<RiskLevel, string> = {
-  High: "bg-red-50 text-red-700",
-  Medium: "bg-amber-50 text-amber-700",
-  Low: "bg-blue-50 text-blue-700",
+  High: "bg-ui-error-bg text-ui-error-fg",
+  Medium: "bg-ui-warning-bg text-ui-warning-fg",
+  Low: "bg-ui-info-bg text-ui-info-fg",
 };
 
 const statusStyles: Record<CaseStatus, string> = {
-  New: "bg-red-50 text-red-700",
-  "Under Review": "bg-amber-50 text-amber-700",
-  "Forwarded to Admin": "bg-blue-50 text-[#3F72AF]",
+  New: "bg-ui-error-bg text-ui-error-fg",
+  "Under Review": "bg-ui-warning-bg text-ui-warning-fg",
+  "Forwarded to Admin": "bg-ui-info-bg text-ui-info-fg",
 };
 
 export default function SuspiciousActivityPage() {
@@ -199,20 +199,20 @@ export default function SuspiciousActivityPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F9F7F7] px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-ui-page px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl space-y-7">
 
         {/* HEADER */}
         <div>
-          <p className="text-sm font-medium text-[#3F72AF]">
+          <p className="text-sm font-medium text-ui-brand">
             BANKING STAFF / SUSPICIOUS ACTIVITY
           </p>
 
-          <h1 className="mt-2 text-2xl font-bold text-[#112D4E] sm:text-3xl">
+          <h1 className="mt-2 text-2xl font-bold text-ui-primary sm:text-3xl">
             Suspicious Activity
           </h1>
 
-          <p className="mt-2 text-sm text-gray-500">
+          <p className="mt-2 text-sm text-ui-muted">
             Review flagged transactions, document findings, and forward cases requiring further investigation.
           </p>
         </div>
@@ -223,48 +223,48 @@ export default function SuspiciousActivityPage() {
             title="Total Flagged Cases"
             value={cases.length}
             icon={<Flag size={21} />}
-            iconBg="bg-blue-50"
-            iconColor="text-[#3F72AF]"
+            iconBg="bg-ui-info-bg"
+            iconColor="text-ui-brand"
           />
 
           <StatCard
             title="New Cases"
             value={newCount}
             icon={<AlertTriangle size={21} />}
-            iconBg="bg-red-50"
-            iconColor="text-red-600"
+            iconBg="bg-ui-error-bg"
+            iconColor="text-ui-error-fg"
           />
 
           <StatCard
             title="Under Review"
             value={reviewCount}
             icon={<Clock size={21} />}
-            iconBg="bg-amber-50"
-            iconColor="text-amber-600"
+            iconBg="bg-ui-warning-bg"
+            iconColor="text-ui-warning-fg"
           />
 
           <StatCard
             title="Forwarded to Admin"
             value={forwardedCount}
             icon={<ShieldAlert size={21} />}
-            iconBg="bg-green-50"
-            iconColor="text-green-600"
+            iconBg="bg-ui-success-bg"
+            iconColor="text-ui-success-fg"
           />
         </div>
 
         {/* HIGH RISK NOTICE */}
-        <div className="flex items-start gap-3 rounded-2xl border border-red-100 bg-red-50 p-5">
+        <div className="flex items-start gap-3 rounded-2xl border border-ui-error-border bg-ui-error-bg p-5">
           <AlertTriangle
             size={22}
-            className="mt-0.5 shrink-0 text-red-600"
+            className="mt-0.5 shrink-0 text-ui-error-fg"
           />
 
           <div>
-            <h3 className="text-sm font-semibold text-red-800">
+            <h3 className="text-sm font-semibold text-ui-error-fg">
               High-Risk Cases Require Attention
             </h3>
 
-            <p className="mt-1 text-xs leading-5 text-red-700">
+            <p className="mt-1 text-xs leading-5 text-ui-error-fg">
               There are {highRiskCount} high-risk cases in this illustrative dataset.
               Review the available information and forward cases requiring admin investigation.
             </p>
@@ -272,16 +272,16 @@ export default function SuspiciousActivityPage() {
         </div>
 
         {/* CASE MANAGEMENT */}
-        <section className="overflow-hidden rounded-2xl border border-[#DBE2EF] bg-white shadow-sm">
+        <section className="overflow-hidden rounded-2xl border border-ui-border bg-ui-card shadow-sm">
 
           {/* FILTERS */}
-          <div className="space-y-4 border-b border-gray-100 p-5 sm:p-6">
+          <div className="space-y-4 border-b border-ui-border-subtle p-5 sm:p-6">
             <div>
-              <h2 className="font-bold text-[#112D4E]">
+              <h2 className="font-bold text-ui-primary">
                 Flagged Cases
               </h2>
 
-              <p className="mt-1 text-xs text-gray-500">
+              <p className="mt-1 text-xs text-ui-muted">
                 Review and manage suspicious activity reports.
               </p>
             </div>
@@ -290,7 +290,7 @@ export default function SuspiciousActivityPage() {
               <div className="relative">
                 <Search
                   size={18}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-ui-ink-subtle"
                 />
 
                 <input
@@ -333,7 +333,7 @@ export default function SuspiciousActivityPage() {
                   setRiskFilter("All");
                   setStatusFilter("All");
                 }}
-                className="text-xs font-semibold text-[#3F72AF] hover:text-[#112D4E]"
+                className="text-xs font-semibold text-ui-brand hover:text-ui-primary"
               >
                 Clear filters
               </button>
@@ -343,8 +343,8 @@ export default function SuspiciousActivityPage() {
           {/* TABLE */}
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1050px] text-left">
-              <thead className="bg-[#F9F7F7]">
-                <tr className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+              <thead className="bg-ui-subtle">
+                <tr className="text-xs font-semibold uppercase tracking-wide text-ui-muted">
                   <th className="px-6 py-4">Case ID</th>
                   <th className="px-6 py-4">Customer</th>
                   <th className="px-6 py-4">Reason</th>
@@ -355,35 +355,35 @@ export default function SuspiciousActivityPage() {
                 </tr>
               </thead>
 
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-ui-border-subtle">
                 {filteredCases.map((item) => (
                   <tr
                     key={item.id}
-                    className="transition hover:bg-[#F9F7F7]/70"
+                    className="transition hover:bg-ui-subtle"
                   >
                     <td className="px-6 py-4">
-                      <p className="text-sm font-semibold text-[#112D4E]">
+                      <p className="text-sm font-semibold text-ui-primary">
                         {item.id}
                       </p>
-                      <p className="mt-1 text-xs text-gray-400">
+                      <p className="mt-1 text-xs text-ui-ink-subtle">
                         {item.transactionId}
                       </p>
                     </td>
 
                     <td className="px-6 py-4">
-                      <p className="text-sm font-semibold text-[#112D4E]">
+                      <p className="text-sm font-semibold text-ui-primary">
                         {item.customer}
                       </p>
-                      <p className="mt-1 text-xs text-gray-500">
+                      <p className="mt-1 text-xs text-ui-muted">
                         {item.customerId}
                       </p>
                     </td>
 
-                    <td className="px-6 py-4 text-sm text-gray-600">
+                    <td className="px-6 py-4 text-sm text-ui-secondary">
                       {item.reason}
                     </td>
 
-                    <td className="px-6 py-4 text-sm font-semibold text-[#112D4E]">
+                    <td className="px-6 py-4 text-sm font-semibold text-ui-primary">
                       {formatAmount(item.amount)}
                     </td>
 
@@ -407,7 +407,7 @@ export default function SuspiciousActivityPage() {
                       <button
                         type="button"
                         onClick={() => openCase(item)}
-                        className="inline-flex items-center gap-2 rounded-lg border border-[#DBE2EF] px-3 py-2 text-xs font-semibold text-[#3F72AF] transition hover:bg-[#DBE2EF]/40"
+                        className="inline-flex items-center gap-2 rounded-lg border border-ui-border px-3 py-2 text-xs font-semibold text-ui-brand transition hover:bg-ui-elevated"
                       >
                         <Eye size={15} />
                         Review
@@ -420,7 +420,7 @@ export default function SuspiciousActivityPage() {
                   <tr>
                     <td
                       colSpan={7}
-                      className="px-6 py-12 text-center text-sm text-gray-500"
+                      className="px-6 py-12 text-center text-sm text-ui-muted"
                     >
                       No suspicious activity cases found.
                     </td>
@@ -430,14 +430,14 @@ export default function SuspiciousActivityPage() {
             </table>
           </div>
 
-          <div className="border-t border-gray-100 px-6 py-4">
-            <p className="text-xs text-gray-500">
+          <div className="border-t border-ui-border-subtle px-6 py-4">
+            <p className="text-xs text-ui-muted">
               Showing {filteredCases.length} of {cases.length} cases
             </p>
           </div>
         </section>
 
-        <p className="text-xs text-gray-400">
+        <p className="text-xs text-ui-ink-subtle">
           Prototype interface — all suspicious activity records are illustrative mock data. No real fraud detection or investigation is performed.
         </p>
       </div>
@@ -445,20 +445,20 @@ export default function SuspiciousActivityPage() {
       {/* CASE REVIEW MODAL */}
       {selectedCase && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#112D4E]/50 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-ui-backdrop p-4"
           onClick={() => setSelectedCase(null)}
         >
           <div
-            className="my-auto w-full max-w-xl rounded-2xl bg-white p-6 shadow-xl sm:p-8"
+            className="my-auto w-full max-w-xl rounded-2xl bg-ui-card p-6 shadow-xl sm:p-8"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-[#3F72AF]">
+                <p className="text-xs font-semibold uppercase tracking-wide text-ui-brand">
                   Case Review
                 </p>
 
-                <h2 className="mt-1 text-xl font-bold text-[#112D4E]">
+                <h2 className="mt-1 text-xl font-bold text-ui-primary">
                   {selectedCase.id}
                 </h2>
               </div>
@@ -466,7 +466,7 @@ export default function SuspiciousActivityPage() {
               <button
                 type="button"
                 onClick={() => setSelectedCase(null)}
-                className="rounded-lg p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-700"
+                className="rounded-lg p-2 text-ui-ink-subtle hover:bg-ui-elevated hover:text-ui-primary"
                 aria-label="Close case review"
               >
                 <X size={20} />
@@ -489,17 +489,17 @@ export default function SuspiciousActivityPage() {
             </div>
 
             {/* CUSTOMER */}
-            <div className="mt-6 rounded-xl bg-[#F9F7F7] p-4">
+            <div className="mt-6 rounded-xl bg-ui-subtle p-4">
               <div className="flex items-center gap-3">
-                <div className="rounded-xl bg-[#DBE2EF] p-3 text-[#3F72AF]">
+                <div className="rounded-xl bg-ui-elevated p-3 text-ui-brand">
                   <UserRound size={22} />
                 </div>
 
                 <div>
-                  <p className="font-semibold text-[#112D4E]">
+                  <p className="font-semibold text-ui-primary">
                     {selectedCase.customer}
                   </p>
-                  <p className="mt-1 text-xs text-gray-500">
+                  <p className="mt-1 text-xs text-ui-muted">
                     {selectedCase.customerId}
                   </p>
                 </div>
@@ -546,12 +546,12 @@ export default function SuspiciousActivityPage() {
             </div>
 
             {/* DESCRIPTION */}
-            <div className="mt-6 rounded-xl border border-[#DBE2EF] p-4">
-              <h3 className="text-sm font-semibold text-[#112D4E]">
+            <div className="mt-6 rounded-xl border border-ui-border p-4">
+              <h3 className="text-sm font-semibold text-ui-primary">
                 Case Description
               </h3>
 
-              <p className="mt-2 text-sm leading-6 text-gray-600">
+              <p className="mt-2 text-sm leading-6 text-ui-secondary">
                 {selectedCase.description}
               </p>
             </div>
@@ -560,7 +560,7 @@ export default function SuspiciousActivityPage() {
             <div className="mt-6">
               <label
                 htmlFor="review-note"
-                className="mb-2 block text-sm font-semibold text-[#112D4E]"
+                className="mb-2 block text-sm font-semibold text-ui-primary"
               >
                 Internal Review Notes
               </label>
@@ -574,7 +574,7 @@ export default function SuspiciousActivityPage() {
                 className="form-input resize-none"
               />
 
-              <p className="mt-1 text-xs text-gray-400">
+              <p className="mt-1 text-xs text-ui-ink-subtle">
                 Demo only. Notes are kept in local page state.
               </p>
             </div>
@@ -590,7 +590,7 @@ export default function SuspiciousActivityPage() {
                       notes: reviewNote,
                     })
                   }
-                  className="rounded-xl border border-[#DBE2EF] px-4 py-3 text-sm font-semibold text-[#3F72AF] transition hover:bg-[#DBE2EF]/40"
+                  className="rounded-xl border border-ui-border px-4 py-3 text-sm font-semibold text-ui-brand transition hover:bg-ui-elevated"
                 >
                   <Clock size={16} className="mr-2 inline" />
                   Save & Review
@@ -604,7 +604,7 @@ export default function SuspiciousActivityPage() {
                       notes: reviewNote,
                     })
                   }
-                  className="rounded-xl bg-[#172554] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#112D4E]"
+                  className="rounded-xl bg-ui-btn-navy px-4 py-3 text-sm font-semibold text-white transition hover:bg-ui-btn-navy-hover"
                 >
                   <ArrowUpRight size={16} className="mr-2 inline" />
                   Forward to Admin
@@ -613,7 +613,7 @@ export default function SuspiciousActivityPage() {
             )}
 
             {selectedCase.status === "Forwarded to Admin" && (
-              <div className="mt-6 rounded-xl bg-blue-50 p-4 text-center text-sm font-medium text-[#3F72AF]">
+              <div className="mt-6 rounded-xl bg-ui-info-bg p-4 text-center text-sm font-medium text-ui-info-fg">
                 <CheckCircle2 size={18} className="mr-2 inline" />
                 This case has been forwarded to admin.
               </div>
@@ -622,7 +622,7 @@ export default function SuspiciousActivityPage() {
             <button
               type="button"
               onClick={() => setSelectedCase(null)}
-              className="mt-3 w-full rounded-xl border border-gray-200 px-4 py-3 text-sm font-semibold text-gray-600 hover:bg-gray-50"
+              className="mt-3 w-full rounded-xl border border-ui-border px-4 py-3 text-sm font-semibold text-ui-secondary hover:bg-ui-subtle"
             >
               Close
             </button>
@@ -647,11 +647,11 @@ function StatCard({
   iconColor: string;
 }) {
   return (
-    <div className="rounded-2xl border border-[#DBE2EF] bg-white p-5 shadow-sm">
+    <div className="rounded-2xl border border-ui-border bg-ui-card p-5 shadow-sm">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-sm text-gray-500">{title}</p>
-          <p className="mt-2 text-2xl font-bold text-[#112D4E]">
+          <p className="text-sm text-ui-muted">{title}</p>
+          <p className="mt-2 text-2xl font-bold text-ui-primary">
             {value}
           </p>
         </div>
@@ -675,13 +675,13 @@ function DetailRow({
 }) {
   return (
     <div className="flex items-start gap-3">
-      <div className="rounded-lg bg-[#DBE2EF]/50 p-2 text-[#3F72AF]">
+      <div className="rounded-lg bg-ui-info-bg p-2 text-ui-info-fg">
         {icon}
       </div>
 
       <div className="min-w-0 flex-1">
-        <p className="text-xs text-gray-500">{label}</p>
-        <p className="mt-1 break-all text-sm font-medium text-[#112D4E]">
+        <p className="text-xs text-ui-muted">{label}</p>
+        <p className="mt-1 break-all text-sm font-medium text-ui-primary">
           {value}
         </p>
       </div>

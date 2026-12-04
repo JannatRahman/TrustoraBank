@@ -68,9 +68,9 @@ const mapBackendTypeToStaffType = (type: string): LoanType => {
 };
 
 const statusStyles: Record<LoanStatus, string> = {
-  "Pending Review": "bg-amber-50 text-amber-700 border-amber-200",
-  "Under Review": "bg-blue-50 text-blue-700 border-blue-200",
-  "Forwarded to Admin": "bg-emerald-50 text-emerald-700 border-emerald-200",
+  "Pending Review": "bg-ui-warning-bg text-ui-warning-fg border-ui-warning-border",
+  "Under Review": "bg-ui-info-bg text-ui-info-fg border-ui-info-border",
+  "Forwarded to Admin": "bg-ui-success-bg text-ui-success-fg border-ui-success-border",
 };
 
 const formatAmount = (amount: number) =>
@@ -94,12 +94,12 @@ function StatCard({
   iconBg: string;
 }) {
   return (
-    <div className="rounded-2xl border border-[#DBE2EF] bg-white p-5 shadow-sm">
+    <div className="rounded-2xl border border-ui-border bg-ui-card p-5 shadow-sm">
       <div className="flex items-start justify-between">
         <div>
-          <p className="text-sm font-medium text-[#6B7280]">{title}</p>
-          <h3 className="mt-2 text-2xl font-bold text-[#112D4E]">{value}</h3>
-          <p className="mt-1 text-xs text-[#6B7280]">{description}</p>
+          <p className="text-sm font-medium text-ui-muted">{title}</p>
+          <h3 className="mt-2 text-2xl font-bold text-ui-primary">{value}</h3>
+          <p className="mt-1 text-xs text-ui-muted">{description}</p>
         </div>
         <div className={`rounded-xl p-3 ${iconBg}`}>{icon}</div>
       </div>
@@ -117,12 +117,12 @@ function DetailRow({
   icon?: ReactNode;
 }) {
   return (
-    <div className="flex items-start justify-between gap-4 border-b border-[#DBE2EF] py-3 last:border-0">
-      <span className="flex items-center gap-2 text-sm text-[#6B7280]">
+    <div className="flex items-start justify-between gap-4 border-b border-ui-border py-3 last:border-0">
+      <span className="flex items-center gap-2 text-sm text-ui-muted">
         {icon}
         {label}
       </span>
-      <span className="text-right text-sm font-semibold text-[#112D4E]">
+      <span className="text-right text-sm font-semibold text-ui-primary">
         {value}
       </span>
     </div>
@@ -264,43 +264,43 @@ export default function LoanApplicationsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F9F7F7] p-4 sm:p-6 lg:p-8">
+    <div className="min-h-screen bg-ui-page p-4 sm:p-6 lg:p-8">
       <div className="mx-auto max-w-7xl space-y-7">
         {/* Header */}
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#3F72AF]">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-ui-brand">
               Banking Staff / Loan Management
             </p>
-            <h1 className="mt-2 text-2xl font-bold text-[#112D4E] sm:text-3xl">
+            <h1 className="mt-2 text-2xl font-bold text-ui-primary sm:text-3xl">
               Loan Applications
             </h1>
-            <p className="mt-2 text-sm text-[#6B7280]">
+            <p className="mt-2 text-sm text-ui-muted">
               Review customer loan applications and forward them for admin approval.
             </p>
           </div>
-          <div className="flex items-center gap-2 self-start rounded-xl border border-[#DBE2EF] bg-white px-4 py-3 text-sm text-[#4B5563]">
-            <FileText size={17} className="text-[#3F72AF]" />
+          <div className="flex items-center gap-2 self-start rounded-xl border border-ui-border bg-ui-card px-4 py-3 text-sm text-ui-secondary">
+            <FileText size={17} className="text-ui-brand" />
             Staff Review Portal
           </div>
         </div>
 
         {/* Success notice */}
         {successNotice && (
-          <div className="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-medium text-emerald-800">
-            <CheckCircle2 size={18} className="text-emerald-600" />
+          <div className="flex items-center gap-2 rounded-2xl border border-ui-success-border bg-ui-success-bg p-4 text-sm font-medium text-ui-success-fg">
+            <CheckCircle2 size={18} className="text-ui-success-fg" />
             {successNotice}
           </div>
         )}
 
         {/* Permission notice */}
-        <div className="flex gap-3 rounded-2xl border border-blue-200 bg-blue-50 p-4">
-          <AlertCircle className="mt-0.5 shrink-0 text-blue-600" size={20} />
+        <div className="flex gap-3 rounded-2xl border border-ui-info-border bg-ui-info-bg p-4">
+          <AlertCircle className="mt-0.5 shrink-0 text-ui-info-fg" size={20} />
           <div>
-            <p className="text-sm font-semibold text-blue-900">
+            <p className="text-sm font-semibold text-ui-info-fg">
               Staff review permissions
             </p>
-            <p className="mt-1 text-sm leading-6 text-blue-800">
+            <p className="mt-1 text-sm leading-6 text-ui-info-fg">
               Banking staff can review applications, add internal notes, and
               forward applications to administrators. Final loan approval or
               rejection is reserved for authorized administrators.
@@ -314,41 +314,41 @@ export default function LoanApplicationsPage() {
             title="Total Applications"
             value={stats.total}
             description="All submitted applications"
-            icon={<FileText size={21} className="text-[#3F72AF]" />}
-            iconBg="bg-blue-50"
+            icon={<FileText size={21} className="text-ui-brand" />}
+            iconBg="bg-ui-info-bg"
           />
           <StatCard
             title="Pending Review"
             value={stats.pending}
             description="Waiting for staff review"
-            icon={<Clock size={21} className="text-amber-600" />}
-            iconBg="bg-amber-50"
+            icon={<Clock size={21} className="text-ui-warning-fg" />}
+            iconBg="bg-ui-warning-bg"
           />
           <StatCard
             title="Under Review"
             value={stats.reviewing}
             description="Currently being reviewed"
-            icon={<Eye size={21} className="text-blue-600" />}
-            iconBg="bg-blue-50"
+            icon={<Eye size={21} className="text-ui-info-fg" />}
+            iconBg="bg-ui-info-bg"
           />
           <StatCard
             title="Forwarded to Admin"
             value={stats.forwarded}
             description="Waiting for admin assessment"
-            icon={<CheckCircle2 size={21} className="text-emerald-600" />}
-            iconBg="bg-emerald-50"
+            icon={<CheckCircle2 size={21} className="text-ui-success-fg" />}
+            iconBg="bg-ui-success-bg"
           />
         </div>
 
         {/* Applications table */}
-        <div className="overflow-hidden rounded-2xl border border-[#DBE2EF] bg-white shadow-sm">
-          <div className="border-b border-[#DBE2EF] p-5">
+        <div className="overflow-hidden rounded-2xl border border-ui-border bg-ui-card shadow-sm">
+          <div className="border-b border-ui-border p-5">
             <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
               <div>
-                <h2 className="font-bold text-[#112D4E]">
+                <h2 className="font-bold text-ui-primary">
                   Application Records
                 </h2>
-                <p className="mt-1 text-sm text-[#6B7280]">
+                <p className="mt-1 text-sm text-ui-muted">
                   Search and review submitted loan applications.
                 </p>
               </div>
@@ -357,13 +357,13 @@ export default function LoanApplicationsPage() {
                 <div className="relative">
                   <Search
                     size={17}
-                    className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 text-ui-ink-subtle"
                   />
                   <input
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Search applications..."
-                    className="w-full rounded-xl border border-[#DBE2EF] bg-[#F9F7F7] py-2.5 pl-10 pr-4 text-sm outline-none transition focus:border-[#3F72AF] sm:w-60"
+                    className="w-full rounded-xl border bg-ui-input text-ui-primary placeholder:text-ui-placeholder border-ui-input-border bg-ui-subtle py-2.5 pl-10 pr-4 text-sm outline-none transition focus:border-ui-input-focus sm:w-60"
                   />
                 </div>
 
@@ -371,7 +371,7 @@ export default function LoanApplicationsPage() {
                   <select
                     value={statusFilter}
                     onChange={(e) => setStatusFilter(e.target.value)}
-                    className="w-full appearance-none rounded-xl border border-[#DBE2EF] bg-[#F9F7F7] py-2.5 pl-3 pr-9 text-sm text-[#4B5563] outline-none focus:border-[#3F72AF] sm:w-44"
+                    className="w-full appearance-none rounded-xl border bg-ui-input text-ui-primary placeholder:text-ui-placeholder border-ui-input-border bg-ui-subtle py-2.5 pl-3 pr-9 text-sm text-ui-secondary outline-none focus:border-ui-input-focus sm:w-44"
                   >
                     <option value="All">All Statuses</option>
                     <option value="Pending Review">Pending Review</option>
@@ -380,7 +380,7 @@ export default function LoanApplicationsPage() {
                   </select>
                   <ChevronDown
                     size={15}
-                    className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#6B7280]"
+                    className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-ui-muted"
                   />
                 </div>
 
@@ -388,7 +388,7 @@ export default function LoanApplicationsPage() {
                   <select
                     value={typeFilter}
                     onChange={(e) => setTypeFilter(e.target.value)}
-                    className="w-full appearance-none rounded-xl border border-[#DBE2EF] bg-[#F9F7F7] py-2.5 pl-3 pr-9 text-sm text-[#4B5563] outline-none focus:border-[#3F72AF] sm:w-44"
+                    className="w-full appearance-none rounded-xl border bg-ui-input text-ui-primary placeholder:text-ui-placeholder border-ui-input-border bg-ui-subtle py-2.5 pl-3 pr-9 text-sm text-ui-secondary outline-none focus:border-ui-input-focus sm:w-44"
                   >
                     <option value="All">All Loan Types</option>
                     <option value="Personal Loan">Personal Loan</option>
@@ -398,7 +398,7 @@ export default function LoanApplicationsPage() {
                   </select>
                   <ChevronDown
                     size={15}
-                    className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#6B7280]"
+                    className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-ui-muted"
                   />
                 </div>
               </div>
@@ -407,8 +407,8 @@ export default function LoanApplicationsPage() {
 
           <div className="overflow-x-auto">
             <table className="w-full min-w-[900px] text-left">
-              <thead className="bg-[#F9F7F7]">
-                <tr className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
+              <thead className="bg-ui-subtle">
+                <tr className="text-xs font-semibold uppercase tracking-wider text-ui-muted">
                   <th className="px-5 py-4">Application</th>
                   <th className="px-5 py-4">Customer</th>
                   <th className="px-5 py-4">Loan Details</th>
@@ -417,42 +417,42 @@ export default function LoanApplicationsPage() {
                   <th className="px-5 py-4 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DBE2EF]">
+              <tbody className="divide-y divide-ui-border">
                 {isLoading ? (
                   <tr>
                     <td colSpan={6} className="px-5 py-14 text-center">
-                      <Loader2 size={28} className="mx-auto animate-spin text-[#3F72AF]" />
-                      <p className="mt-3 text-sm font-semibold text-[#112D4E]">Loading applications...</p>
+                      <Loader2 size={28} className="mx-auto animate-spin text-ui-brand" />
+                      <p className="mt-3 text-sm font-semibold text-ui-primary">Loading applications...</p>
                     </td>
                   </tr>
                 ) : filteredApplications.length > 0 ? (
                   filteredApplications.map((application) => (
-                    <tr key={application.id} className="transition hover:bg-[#F9F7F7]/70">
+                    <tr key={application.id} className="transition hover:bg-ui-subtle">
                       <td className="px-5 py-4">
-                        <p className="text-sm font-semibold text-[#112D4E]">
+                        <p className="text-sm font-semibold text-ui-primary">
                           {application.id}
                         </p>
-                        <p className="mt-1 text-xs text-[#6B7280]">
+                        <p className="mt-1 text-xs text-ui-muted">
                           {application.loanType}
                         </p>
                       </td>
                       <td className="px-5 py-4">
-                        <p className="text-sm font-semibold text-[#112D4E]">
+                        <p className="text-sm font-semibold text-ui-primary">
                           {application.customer}
                         </p>
-                        <p className="mt-1 text-xs text-[#6B7280]">
+                        <p className="mt-1 text-xs text-ui-muted">
                           {application.customerId}
                         </p>
                       </td>
                       <td className="px-5 py-4">
-                        <p className="text-sm font-semibold text-[#112D4E]">
+                        <p className="text-sm font-semibold text-ui-primary">
                           {formatAmount(application.amount)}
                         </p>
-                        <p className="mt-1 text-xs text-[#6B7280]">
+                        <p className="mt-1 text-xs text-ui-muted">
                           {application.duration} months
                         </p>
                       </td>
-                      <td className="px-5 py-4 text-sm text-[#4B5563]">
+                      <td className="px-5 py-4 text-sm text-ui-secondary">
                         {new Date(application.submittedDate).toLocaleDateString(
                           "en-GB",
                           { month: "short", day: "numeric", year: "numeric" }
@@ -468,7 +468,7 @@ export default function LoanApplicationsPage() {
                       <td className="px-5 py-4 text-right">
                         <button
                           onClick={() => openReview(application)}
-                          className="inline-flex items-center gap-2 rounded-lg border border-[#DBE2EF] px-3 py-2 text-sm font-semibold text-[#3F72AF] transition hover:bg-blue-50"
+                          className="inline-flex items-center gap-2 rounded-lg border border-ui-border px-3 py-2 text-sm font-semibold text-ui-info-fg transition hover:bg-ui-elevated"
                         >
                           <Eye size={15} />
                           Review
@@ -481,12 +481,12 @@ export default function LoanApplicationsPage() {
                     <td colSpan={6} className="px-5 py-14 text-center">
                       <FileText
                         size={30}
-                        className="mx-auto text-[#9CA3AF]"
+                        className="mx-auto text-ui-ink-subtle"
                       />
-                      <p className="mt-3 font-semibold text-[#112D4E]">
+                      <p className="mt-3 font-semibold text-ui-primary">
                         No applications found
                       </p>
-                      <p className="mt-1 text-sm text-[#6B7280]">
+                      <p className="mt-1 text-sm text-ui-muted">
                         Try changing your search or filters.
                       </p>
                     </td>
@@ -496,8 +496,8 @@ export default function LoanApplicationsPage() {
             </table>
           </div>
 
-          <div className="border-t border-[#DBE2EF] px-5 py-4">
-            <p className="text-xs text-[#6B7280]">
+          <div className="border-t border-ui-border px-5 py-4">
+            <p className="text-xs text-ui-muted">
               Showing {filteredApplications.length} of {applications.length} applications
             </p>
           </div>
@@ -506,20 +506,20 @@ export default function LoanApplicationsPage() {
 
       {/* Review modal */}
       {selectedApplication && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#112D4E]/50 p-3 backdrop-blur-sm sm:p-6">
-          <div className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-white shadow-2xl">
-            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#DBE2EF] bg-white p-5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ui-backdrop p-3 backdrop-blur-sm sm:p-6">
+          <div className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-ui-card shadow-2xl">
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-ui-border bg-ui-card p-5">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-[#3F72AF]">
+                <p className="text-xs font-bold uppercase tracking-wider text-ui-brand">
                   Application Review
                 </p>
-                <h2 className="mt-1 text-lg font-bold text-[#112D4E]">
+                <h2 className="mt-1 text-lg font-bold text-ui-primary">
                   {selectedApplication.id}
                 </h2>
               </div>
               <button
                 onClick={() => setSelectedApplication(null)}
-                className="rounded-lg p-2 text-[#6B7280] transition hover:bg-[#F9F7F7] hover:text-[#112D4E]"
+                className="rounded-lg p-2 text-ui-muted transition hover:bg-ui-subtle hover:text-ui-primary"
                 aria-label="Close review"
               >
                 <X size={20} />
@@ -529,11 +529,11 @@ export default function LoanApplicationsPage() {
             <div className="space-y-6 p-5 sm:p-6">
               {/* Customer information */}
               <section>
-                <h3 className="mb-3 flex items-center gap-2 font-bold text-[#112D4E]">
-                  <UserRound size={18} className="text-[#3F72AF]" />
+                <h3 className="mb-3 flex items-center gap-2 font-bold text-ui-primary">
+                  <UserRound size={18} className="text-ui-brand" />
                   Customer Information
                 </h3>
-                <div className="rounded-xl border border-[#DBE2EF] px-4">
+                <div className="rounded-xl border border-ui-border px-4">
                   <DetailRow label="Full Name" value={selectedApplication.customer} />
                   <DetailRow label="Customer ID" value={selectedApplication.customerId} />
                   <DetailRow label="Email" value={selectedApplication.email} />
@@ -548,11 +548,11 @@ export default function LoanApplicationsPage() {
 
               {/* Loan information */}
               <section>
-                <h3 className="mb-3 flex items-center gap-2 font-bold text-[#112D4E]">
-                  <Wallet size={18} className="text-[#3F72AF]" />
+                <h3 className="mb-3 flex items-center gap-2 font-bold text-ui-primary">
+                  <Wallet size={18} className="text-ui-brand" />
                   Loan Information
                 </h3>
-                <div className="rounded-xl border border-[#DBE2EF] px-4">
+                <div className="rounded-xl border border-ui-border px-4">
                   <DetailRow label="Loan Type" value={selectedApplication.loanType} />
                   <DetailRow
                     label="Requested Amount"
@@ -578,11 +578,11 @@ export default function LoanApplicationsPage() {
                     }
                   />
                 </div>
-                <div className="mt-3 rounded-xl bg-[#F9F7F7] p-4">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
+                <div className="mt-3 rounded-xl bg-ui-subtle p-4">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-ui-muted">
                     Loan Purpose
                   </p>
-                  <p className="mt-2 text-sm leading-6 text-[#4B5563]">
+                  <p className="mt-2 text-sm leading-6 text-ui-secondary">
                     {selectedApplication.purpose}
                   </p>
                 </div>
@@ -590,8 +590,8 @@ export default function LoanApplicationsPage() {
 
               {/* Internal notes */}
               <section>
-                <h3 className="mb-3 flex items-center gap-2 font-bold text-[#112D4E]">
-                  <MessageSquare size={18} className="text-[#3F72AF]" />
+                <h3 className="mb-3 flex items-center gap-2 font-bold text-ui-primary">
+                  <MessageSquare size={18} className="text-ui-brand" />
                   Internal Review Notes
                 </h3>
                 <textarea
@@ -599,24 +599,24 @@ export default function LoanApplicationsPage() {
                   onChange={(e) => setNote(e.target.value)}
                   rows={4}
                   placeholder="Write observations or additional information for the admin..."
-                  className="w-full resize-none rounded-xl border border-[#DBE2EF] p-4 text-sm text-[#112D4E] outline-none transition placeholder:text-[#9CA3AF] focus:border-[#3F72AF] focus:ring-2 focus:ring-[#3F72AF]/10"
+                  className="w-full resize-none rounded-xl border bg-ui-input border-ui-input-border p-4 text-sm text-ui-primary outline-none transition placeholder:text-ui-placeholder focus:border-ui-input-focus focus:ring-2 focus:ring-[#3F72AF]/10"
                 />
-                <p className="mt-2 text-xs text-[#6B7280]">
+                <p className="mt-2 text-xs text-ui-muted">
                   Internal staff notes are stored permanently on this application.
                 </p>
                 {reviewError && (
-                  <p className="mt-3 rounded-xl bg-red-50 p-3 text-xs font-semibold text-red-600">
+                  <p className="mt-3 rounded-xl bg-ui-error-bg p-3 text-xs font-semibold text-ui-error-fg">
                     {reviewError}
                   </p>
                 )}
               </section>
 
               {/* Actions */}
-              <div className="flex flex-col-reverse gap-3 border-t border-[#DBE2EF] pt-5 sm:flex-row sm:justify-between">
+              <div className="flex flex-col-reverse gap-3 border-t border-ui-border pt-5 sm:flex-row sm:justify-between">
                 <button
                   onClick={() => setSelectedApplication(null)}
                   disabled={isSubmittingReview}
-                  className="rounded-xl border border-[#DBE2EF] px-5 py-3 text-sm font-semibold text-[#4B5563] transition hover:bg-[#F9F7F7] disabled:opacity-50"
+                  className="rounded-xl border border-ui-border px-5 py-3 text-sm font-semibold text-ui-secondary transition hover:bg-ui-subtle disabled:opacity-50"
                 >
                   Cancel
                 </button>
@@ -625,7 +625,7 @@ export default function LoanApplicationsPage() {
                   <button
                     onClick={() => saveReview(false)}
                     disabled={isSubmittingReview}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#3F72AF] px-5 py-3 text-sm font-semibold text-[#3F72AF] transition hover:bg-blue-50 disabled:opacity-50"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-ui-input-focus px-5 py-3 text-sm font-semibold text-ui-info-fg transition hover:bg-ui-elevated disabled:opacity-50"
                   >
                     {isSubmittingReview && <Loader2 size={15} className="animate-spin" />}
                     Save Review
@@ -633,7 +633,7 @@ export default function LoanApplicationsPage() {
                   <button
                     onClick={() => saveReview(true)}
                     disabled={isSubmittingReview || selectedApplication.status === "Forwarded to Admin"}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#112D4E] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#172554] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-ui-btn px-5 py-3 text-sm font-semibold text-white transition hover:bg-ui-btn-navy-hover disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {isSubmittingReview ? (
                       <Loader2 size={16} className="animate-spin" />
@@ -645,7 +645,7 @@ export default function LoanApplicationsPage() {
                 </div>
               </div>
 
-              <p className="text-center text-xs text-[#9CA3AF]">
+              <p className="text-center text-xs text-ui-ink-subtle">
                 Final approval and rejection decisions are restricted to administrators.
               </p>
             </div>

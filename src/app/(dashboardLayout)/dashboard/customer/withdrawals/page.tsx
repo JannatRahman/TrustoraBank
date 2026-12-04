@@ -259,20 +259,20 @@ export default function CustomerWithdrawalRequestsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F9F7F7] p-4 sm:p-6 lg:p-8">
+    <div className="min-h-screen bg-ui-page p-4 sm:p-6 lg:p-8">
       <div className="mx-auto max-w-7xl space-y-7">
         {/* Header */}
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <p className="mb-1 text-sm font-semibold uppercase tracking-[0.15em] text-[#3F72AF]">
+            <p className="mb-1 text-sm font-semibold uppercase tracking-[0.15em] text-ui-brand">
               Customer Portal / Withdrawals
             </p>
 
-            <h1 className="text-2xl font-bold text-[#112D4E] sm:text-3xl">
+            <h1 className="text-2xl font-bold text-ui-primary sm:text-3xl">
               Withdrawal Requests
             </h1>
 
-            <p className="mt-2 text-sm text-[#6B7280]">
+            <p className="mt-2 text-sm text-ui-muted">
               Request withdrawals from your accounts and track their status.
             </p>
           </div>
@@ -284,7 +284,7 @@ export default function CustomerWithdrawalRequestsPage() {
               setError("");
               setSuccessMessage("");
             }}
-            className="flex items-center justify-center gap-2 rounded-xl bg-[#112D4E] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#1D4168]"
+            className="flex items-center justify-center gap-2 rounded-xl bg-ui-btn px-5 py-3 text-sm font-semibold text-white transition hover:bg-ui-btn-hover"
           >
             <Plus size={18} />
             New Withdrawal Request
@@ -293,13 +293,13 @@ export default function CustomerWithdrawalRequestsPage() {
 
         {/* Success Message */}
         {successMessage && (
-          <div className="flex items-start justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+          <div className="flex items-start justify-between gap-3 rounded-xl border border-ui-success-border bg-ui-success-bg p-4">
             <div className="flex items-start gap-3">
               <CheckCircle2
                 size={20}
-                className="mt-0.5 shrink-0 text-emerald-600"
+                className="mt-0.5 shrink-0 text-ui-success-fg"
               />
-              <p className="text-sm text-emerald-800">
+              <p className="text-sm text-ui-success-fg">
                 {successMessage}
               </p>
             </div>
@@ -307,7 +307,7 @@ export default function CustomerWithdrawalRequestsPage() {
             <button
               type="button"
               onClick={() => setSuccessMessage("")}
-              className="text-emerald-700"
+              className="text-ui-success-fg"
               aria-label="Dismiss message"
             >
               <X size={18} />
@@ -359,7 +359,7 @@ export default function CustomerWithdrawalRequestsPage() {
 
         {/* Account Cards */}
         <section className="space-y-3">
-          <h2 className="text-sm font-semibold text-[#112D4E]">
+          <h2 className="text-sm font-semibold text-ui-primary">
             Your Bank Accounts
           </h2>
 
@@ -370,30 +370,30 @@ export default function CustomerWithdrawalRequestsPage() {
                 onClick={() => setAccountId(account.id)}
                 className={`cursor-pointer rounded-2xl border p-5 transition ${
                   selectedAccount.id === account.id
-                    ? "border-[#3F72AF] bg-blue-50/50 shadow-sm"
-                    : "border-[#DBE2EF] bg-white hover:border-[#3F72AF]/50"
+                    ? "border-ui-input-focus bg-ui-info-bg shadow-sm"
+                    : "border-ui-border bg-ui-card hover:border-[#3F72AF]/50"
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-[#3F72AF]">
+                  <span className="text-xs font-semibold text-ui-brand">
                     {account.type}
                   </span>
-                  <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-medium text-emerald-800">
+                  <span className="rounded-full bg-ui-success-bg px-2.5 py-0.5 text-xs font-medium text-ui-success-fg">
                     {account.status}
                   </span>
                 </div>
 
-                <p className="mt-3 text-lg font-bold text-[#112D4E]">
+                <p className="mt-3 text-lg font-bold text-ui-primary">
                   {account.accountNumber}
                 </p>
 
-                <p className="mt-1 text-sm font-semibold text-[#3F72AF]">
+                <p className="mt-1 text-sm font-semibold text-ui-brand">
                   {formatCurrency(account.balance)}
                 </p>
               </div>
             ))}
             {accounts.length === 0 && !isLoading && (
-              <div className="col-span-3 rounded-2xl border border-dashed border-[#DBE2EF] bg-white p-6 text-center text-sm text-[#6B7280]">
+              <div className="col-span-3 rounded-2xl border border-dashed border-ui-border bg-ui-card p-6 text-center text-sm text-ui-muted">
                 No bank accounts found for your customer profile.
               </div>
             )}
@@ -401,14 +401,14 @@ export default function CustomerWithdrawalRequestsPage() {
         </section>
 
         {/* Requests Table */}
-        <section className="overflow-hidden rounded-2xl border border-[#DBE2EF] bg-white shadow-sm">
-          <div className="border-b border-[#DBE2EF] p-5 sm:p-6">
+        <section className="overflow-hidden rounded-2xl border border-ui-border bg-ui-card shadow-sm">
+          <div className="border-b border-ui-border p-5 sm:p-6">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h2 className="font-bold text-[#112D4E]">
+                <h2 className="font-bold text-ui-primary">
                   Withdrawal History
                 </h2>
-                <p className="mt-1 text-xs text-[#9CA3AF]">
+                <p className="mt-1 text-xs text-ui-ink-subtle">
                   Track the progress of your withdrawal requests.
                 </p>
               </div>
@@ -419,13 +419,13 @@ export default function CustomerWithdrawalRequestsPage() {
                   placeholder="Search requests..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  className="rounded-xl border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E] outline-none focus:border-[#3F72AF]"
+                  className="rounded-xl border bg-ui-input border-ui-input-border px-3 py-2 text-sm text-ui-primary outline-none focus:border-ui-input-focus"
                 />
 
                 <select
                   value={filter}
                   onChange={(e) => setFilter(e.target.value)}
-                  className="rounded-xl border border-[#DBE2EF] bg-white px-3 py-2 text-sm text-[#112D4E] outline-none focus:border-[#3F72AF]"
+                  className="rounded-xl border border-ui-input-border bg-ui-input px-3 py-2 text-sm text-ui-primary outline-none focus:border-ui-input-focus"
                 >
                   <option value="All">All Statuses</option>
                   <option value="Pending">Pending</option>
@@ -438,8 +438,8 @@ export default function CustomerWithdrawalRequestsPage() {
 
           <div className="overflow-x-auto">
             <table className="w-full min-w-[700px] text-left">
-              <thead className="bg-[#F9F7F7]">
-                <tr className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
+              <thead className="bg-ui-subtle">
+                <tr className="text-xs font-semibold uppercase tracking-wider text-ui-muted">
                   <th className="px-6 py-4">Request ID</th>
                   <th className="px-6 py-4">Account</th>
                   <th className="px-6 py-4">Amount</th>
@@ -449,38 +449,38 @@ export default function CustomerWithdrawalRequestsPage() {
                 </tr>
               </thead>
 
-              <tbody className="divide-y divide-[#DBE2EF]">
+              <tbody className="divide-y divide-ui-border">
                 {isLoading ? (
                   <tr>
-                    <td colSpan={6} className="px-6 py-12 text-center text-[#6B7280]">
+                    <td colSpan={6} className="px-6 py-12 text-center text-ui-muted">
                       <div className="flex items-center justify-center gap-2">
-                        <Loader2 className="animate-spin text-[#3F72AF]" size={20} />
+                        <Loader2 className="animate-spin text-ui-brand" size={20} />
                         <span>Loading withdrawal requests...</span>
                       </div>
                     </td>
                   </tr>
                 ) : filteredRequests.map((request) => (
-                  <tr key={request.id} className="transition hover:bg-gray-50/70">
-                    <td className="px-6 py-4 text-sm font-semibold text-[#112D4E]">
+                  <tr key={request.id} className="transition hover:bg-ui-subtle">
+                    <td className="px-6 py-4 text-sm font-semibold text-ui-primary">
                       {request.id}
                     </td>
 
-                    <td className="px-6 py-4 text-sm text-[#112D4E]">
+                    <td className="px-6 py-4 text-sm text-ui-primary">
                       {request.accountNumber}
                     </td>
 
-                    <td className="px-6 py-4 text-sm font-bold text-red-600">
+                    <td className="px-6 py-4 text-sm font-bold text-ui-error-fg">
                       - {formatCurrency(request.amount)}
                     </td>
 
-                    <td className="px-6 py-4 text-sm text-[#6B7280]">
+                    <td className="px-6 py-4 text-sm text-ui-muted">
                       {request.date}
                     </td>
 
-                    <td className="px-6 py-4 text-sm text-[#6B7280]">
+                    <td className="px-6 py-4 text-sm text-ui-muted">
                       <div>{request.description}</div>
                       {request.rejectionReason && (
-                        <div className="mt-1 text-xs text-red-600">
+                        <div className="mt-1 text-xs text-ui-error-fg">
                           Reason: {request.rejectionReason}
                         </div>
                       )}
@@ -497,14 +497,14 @@ export default function CustomerWithdrawalRequestsPage() {
                     <td colSpan={6} className="px-6 py-12 text-center">
                       <FileText
                         size={30}
-                        className="mx-auto text-[#9CA3AF]"
+                        className="mx-auto text-ui-ink-subtle"
                       />
 
-                      <p className="mt-3 text-sm font-semibold text-[#112D4E]">
+                      <p className="mt-3 text-sm font-semibold text-ui-primary">
                         No withdrawal requests found
                       </p>
 
-                      <p className="mt-1 text-xs text-[#9CA3AF]">
+                      <p className="mt-1 text-xs text-ui-ink-subtle">
                         Try changing your search or status filter.
                       </p>
                     </td>
@@ -516,18 +516,18 @@ export default function CustomerWithdrawalRequestsPage() {
         </section>
 
         {/* Notice */}
-        <div className="flex items-start gap-3 rounded-xl border border-amber-100 bg-amber-50 p-4">
+        <div className="flex items-start gap-3 rounded-xl border border-ui-warning-border bg-ui-warning-bg p-4">
           <AlertCircle
             size={20}
-            className="mt-0.5 shrink-0 text-amber-600"
+            className="mt-0.5 shrink-0 text-ui-warning-fg"
           />
 
           <div>
-            <h3 className="text-sm font-semibold text-[#112D4E]">
+            <h3 className="text-sm font-semibold text-ui-primary">
               Withdrawal Approval & Security
             </h3>
 
-            <p className="mt-1 text-sm leading-relaxed text-[#6B7280]">
+            <p className="mt-1 text-sm leading-relaxed text-ui-muted">
               Your withdrawal request will remain Pending until reviewed by
               authorized bank staff or an administrator. Your account balance
               will only be deducted after approval. All withdrawal requests are
@@ -536,26 +536,26 @@ export default function CustomerWithdrawalRequestsPage() {
           </div>
         </div>
 
-        <p className="pb-3 text-center text-xs text-[#9CA3AF]">
+        <p className="pb-3 text-center text-xs text-ui-ink-subtle">
           Trustora Bank · Customer Portal · Secure Banking Operations
         </p>
       </div>
 
       {/* New Withdrawal Modal */}
       {showForm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#112D4E]/50 p-4">
-          <div className="my-auto w-full max-w-lg rounded-2xl bg-white shadow-2xl">
-            <div className="flex items-center justify-between border-b border-[#DBE2EF] p-5 sm:p-6">
+        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-ui-backdrop p-4">
+          <div className="my-auto w-full max-w-lg rounded-2xl bg-ui-card shadow-2xl">
+            <div className="flex items-center justify-between border-b border-ui-border p-5 sm:p-6">
               <div className="flex items-center gap-3">
-                <div className="rounded-xl bg-blue-50 p-3 text-[#3F72AF]">
+                <div className="rounded-xl bg-ui-info-bg p-3 text-ui-info-fg">
                   <ArrowUpRight size={22} />
                 </div>
 
                 <div>
-                  <h2 className="font-bold text-[#112D4E]">
+                  <h2 className="font-bold text-ui-primary">
                     New Withdrawal Request
                   </h2>
-                  <p className="mt-1 text-xs text-[#9CA3AF]">
+                  <p className="mt-1 text-xs text-ui-ink-subtle">
                     Enter your withdrawal details and verify with PIN
                   </p>
                 </div>
@@ -564,7 +564,7 @@ export default function CustomerWithdrawalRequestsPage() {
               <button
                 type="button"
                 onClick={() => setShowForm(false)}
-                className="rounded-lg p-2 text-[#6B7280] transition hover:bg-gray-100"
+                className="rounded-lg p-2 text-ui-muted transition hover:bg-ui-elevated"
                 aria-label="Close modal"
               >
                 <X size={20} />
@@ -574,7 +574,7 @@ export default function CustomerWithdrawalRequestsPage() {
             <form onSubmit={handleSubmit} className="space-y-5 p-5 sm:p-6">
               {/* Account */}
               <div>
-                <label className="mb-2 block text-sm font-semibold text-[#112D4E]">
+                <label className="mb-2 block text-sm font-semibold text-ui-primary">
                   Select Account
                 </label>
 
@@ -584,7 +584,7 @@ export default function CustomerWithdrawalRequestsPage() {
                     setAccountId(event.target.value);
                     setError("");
                   }}
-                  className="w-full rounded-xl border border-[#DBE2EF] bg-white px-4 py-3 text-sm text-[#112D4E] outline-none focus:border-[#3F72AF] focus:ring-2 focus:ring-blue-100"
+                  className="w-full rounded-xl border border-ui-input-border bg-ui-input px-4 py-3 text-sm text-ui-primary outline-none focus:border-ui-input-focus focus:ring-2 focus:ring-ui-input-focus/20"
                 >
                   {accounts.map((account) => (
                     <option key={account.id} value={account.id}>
@@ -593,19 +593,19 @@ export default function CustomerWithdrawalRequestsPage() {
                   ))}
                 </select>
 
-                <p className="mt-2 text-xs text-[#9CA3AF]">
+                <p className="mt-2 text-xs text-ui-ink-subtle">
                   Available balance: {formatCurrency(selectedAccount.balance)}
                 </p>
               </div>
 
               {/* Amount */}
               <div>
-                <label className="mb-2 block text-sm font-semibold text-[#112D4E]">
+                <label className="mb-2 block text-sm font-semibold text-ui-primary">
                   Withdrawal Amount
                 </label>
 
                 <div className="relative">
-                  <span className="absolute left-3 top-1/2 -translate-y-1/2 font-semibold text-[#3F72AF]">
+                  <span className="absolute left-3 top-1/2 -translate-y-1/2 font-semibold text-ui-brand">
                     ৳
                   </span>
 
@@ -619,23 +619,23 @@ export default function CustomerWithdrawalRequestsPage() {
                       setError("");
                     }}
                     placeholder="Enter amount"
-                    className="w-full rounded-xl border border-[#DBE2EF] py-3 pl-9 pr-4 text-sm text-[#112D4E] outline-none focus:border-[#3F72AF] focus:ring-2 focus:ring-blue-100"
+                    className="w-full rounded-xl border bg-ui-input border-ui-input-border py-3 pl-9 pr-4 text-sm text-ui-primary outline-none focus:border-ui-input-focus focus:ring-2 focus:ring-ui-input-focus/20"
                   />
                 </div>
 
-                <p className="mt-2 text-xs text-[#9CA3AF]">
+                <p className="mt-2 text-xs text-ui-ink-subtle">
                   Minimum ৳100 · Maximum ৳200,000
                 </p>
               </div>
 
               {/* Transaction PIN */}
               <div>
-                <label className="mb-2 flex items-center justify-between text-sm font-semibold text-[#112D4E]">
+                <label className="mb-2 flex items-center justify-between text-sm font-semibold text-ui-primary">
                   <span className="flex items-center gap-1.5">
-                    <Lock size={15} className="text-[#3F72AF]" />
+                    <Lock size={15} className="text-ui-brand" />
                     Transaction PIN
                   </span>
-                  <span className="text-xs font-normal text-[#9CA3AF]">
+                  <span className="text-xs font-normal text-ui-ink-subtle">
                     4 to 6 digits
                   </span>
                 </label>
@@ -649,20 +649,20 @@ export default function CustomerWithdrawalRequestsPage() {
                     setError("");
                   }}
                   placeholder="Enter your transaction PIN"
-                  className="w-full rounded-xl border border-[#DBE2EF] px-4 py-3 text-sm tracking-widest text-[#112D4E] outline-none focus:border-[#3F72AF] focus:ring-2 focus:ring-blue-100"
+                  className="w-full rounded-xl border bg-ui-input border-ui-input-border px-4 py-3 text-sm tracking-widest text-ui-primary outline-none focus:border-ui-input-focus focus:ring-2 focus:ring-ui-input-focus/20"
                   required
                 />
 
-                <p className="mt-2 text-xs text-[#9CA3AF]">
+                <p className="mt-2 text-xs text-ui-ink-subtle">
                   Required to securely authorize withdrawal from your account.
                 </p>
               </div>
 
               {/* Description */}
               <div>
-                <label className="mb-2 block text-sm font-semibold text-[#112D4E]">
+                <label className="mb-2 block text-sm font-semibold text-ui-primary">
                   Description
-                  <span className="ml-1 font-normal text-[#9CA3AF]">
+                  <span className="ml-1 font-normal text-ui-ink-subtle">
                     (Optional)
                   </span>
                 </label>
@@ -676,18 +676,18 @@ export default function CustomerWithdrawalRequestsPage() {
                     setError("");
                   }}
                   placeholder="Describe the purpose of this withdrawal..."
-                  className="w-full resize-none rounded-xl border border-[#DBE2EF] px-4 py-3 text-sm text-[#112D4E] outline-none focus:border-[#3F72AF] focus:ring-2 focus:ring-blue-100"
+                  className="w-full resize-none rounded-xl border bg-ui-input border-ui-input-border px-4 py-3 text-sm text-ui-primary outline-none focus:border-ui-input-focus focus:ring-2 focus:ring-ui-input-focus/20"
                 />
 
-                <p className="mt-1 text-right text-xs text-[#9CA3AF]">
+                <p className="mt-1 text-right text-xs text-ui-ink-subtle">
                   {description.length}/100
                 </p>
               </div>
 
               {/* Request Summary */}
-              <div className="rounded-xl bg-[#F9F7F7] p-4">
+              <div className="rounded-xl bg-ui-subtle p-4">
                 <div className="flex items-center justify-between gap-3">
-                  <span className="text-sm text-[#6B7280]">
+                  <span className="text-sm text-ui-muted">
                     Request status
                   </span>
 
@@ -696,7 +696,7 @@ export default function CustomerWithdrawalRequestsPage() {
               </div>
 
               {error && (
-                <p className="flex items-center gap-2 text-sm text-red-500">
+                <p className="flex items-center gap-2 text-sm text-ui-error-fg">
                   <AlertCircle size={16} />
                   {error}
                 </p>
@@ -707,7 +707,7 @@ export default function CustomerWithdrawalRequestsPage() {
                   type="button"
                   onClick={() => setShowForm(false)}
                   disabled={isSubmitting}
-                  className="flex-1 rounded-xl border border-[#DBE2EF] px-4 py-3 text-sm font-semibold text-[#6B7280] transition hover:bg-gray-50 disabled:opacity-50"
+                  className="flex-1 rounded-xl border border-ui-border px-4 py-3 text-sm font-semibold text-ui-muted transition hover:bg-ui-subtle disabled:opacity-50"
                 >
                   Cancel
                 </button>
@@ -715,7 +715,7 @@ export default function CustomerWithdrawalRequestsPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#112D4E] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#1D4168] disabled:opacity-50"
+                  className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-ui-btn px-4 py-3 text-sm font-semibold text-white transition hover:bg-ui-btn-hover disabled:opacity-50"
                 >
                   {isSubmitting && <Loader2 size={16} className="animate-spin" />}
                   Submit Request
@@ -743,30 +743,30 @@ function SummaryCard({
   color: "blue" | "amber" | "green" | "purple";
 }) {
   const colors = {
-    blue: "bg-blue-50 text-[#3F72AF]",
-    amber: "bg-amber-50 text-amber-600",
-    green: "bg-emerald-50 text-emerald-600",
-    purple: "bg-purple-50 text-purple-600",
+    blue: "bg-ui-info-bg text-ui-info-fg",
+    amber: "bg-ui-warning-bg text-ui-warning-fg",
+    green: "bg-ui-success-bg text-ui-success-fg",
+    purple: "bg-ui-purple-bg text-ui-purple-fg",
   };
 
   return (
-    <div className="rounded-2xl border border-[#DBE2EF] bg-white p-5 shadow-sm">
+    <div className="rounded-2xl border border-ui-border bg-ui-card p-5 shadow-sm">
       <div className={`inline-flex rounded-xl p-3 ${colors[color]}`}>
         {icon}
       </div>
 
-      <p className="mt-4 text-sm text-[#6B7280]">{label}</p>
-      <h3 className="mt-1 text-2xl font-bold text-[#112D4E]">{value}</h3>
-      <p className="mt-2 text-xs text-[#9CA3AF]">{description}</p>
+      <p className="mt-4 text-sm text-ui-muted">{label}</p>
+      <h3 className="mt-1 text-2xl font-bold text-ui-primary">{value}</h3>
+      <p className="mt-2 text-xs text-ui-ink-subtle">{description}</p>
     </div>
   );
 }
 
 function StatusBadge({ status }: { status: WithdrawalStatus }) {
   const styles = {
-    Pending: "bg-amber-50 text-amber-700",
-    Approved: "bg-emerald-50 text-emerald-700",
-    Rejected: "bg-red-50 text-red-700",
+    Pending: "bg-ui-warning-bg text-ui-warning-fg",
+    Approved: "bg-ui-success-bg text-ui-success-fg",
+    Rejected: "bg-ui-error-bg text-ui-error-fg",
   };
 
   return (

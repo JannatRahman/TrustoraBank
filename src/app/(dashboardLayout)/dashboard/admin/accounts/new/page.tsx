@@ -243,39 +243,39 @@ export default function CreateAdminBankAccountPage() {
   // SUCCESS VIEW
   if (createdAccount) {
     return (
-      <div className="min-h-screen bg-[#F9F7F7] p-4 sm:p-6 lg:p-8">
+      <div className="min-h-screen bg-ui-page p-4 sm:p-6 lg:p-8">
         <div className="mx-auto flex min-h-[75vh] max-w-2xl items-center justify-center">
-          <div className="w-full rounded-3xl border border-[#DBE2EF] bg-white p-6 text-center shadow-xs sm:p-10">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 shadow-xs">
+          <div className="w-full rounded-3xl border border-ui-border bg-ui-card p-6 text-center shadow-xs sm:p-10">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-ui-success-bg text-ui-success-fg shadow-xs">
               <CheckCircle2 size={36} />
             </div>
 
-            <h1 className="mt-5 text-2xl font-bold text-[#112D4E]">
+            <h1 className="mt-5 text-2xl font-bold text-ui-primary">
               Bank Account Opened Successfully!
             </h1>
 
-            <p className="mt-2 text-sm leading-relaxed text-[#6B7280]">
+            <p className="mt-2 text-sm leading-relaxed text-ui-muted">
               A new live bank account has been provisioned and linked to customer{" "}
-              <span className="font-semibold text-[#112D4E]">
+              <span className="font-semibold text-ui-primary">
                 {createdAccount.customerName}
               </span>{" "}
               ({createdAccount.owner}).
             </p>
 
-            <div className="mt-7 rounded-2xl border border-[#DBE2EF] bg-[#F8FAFD] p-6 text-left shadow-xs">
+            <div className="mt-7 rounded-2xl border border-ui-border bg-ui-subtle p-6 text-left shadow-xs">
               <div className="flex items-center justify-between gap-3">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
+                <span className="text-xs font-semibold uppercase tracking-wider text-ui-muted">
                   Generated Account Number
                 </span>
                 <button
                   type="button"
                   onClick={copyAccountNumber}
-                  className="flex items-center gap-1.5 rounded-lg border border-[#DBE2EF] bg-white px-2.5 py-1 text-xs font-semibold text-[#3F72AF] shadow-xs hover:text-[#112D4E]"
+                  className="flex items-center gap-1.5 rounded-lg border border-ui-border bg-ui-card px-2.5 py-1 text-xs font-semibold text-ui-brand shadow-xs hover:text-ui-primary"
                 >
                   {copiedAccount ? (
                     <>
-                      <Check size={13} className="text-emerald-600" />
-                      <span className="text-emerald-600">Copied</span>
+                      <Check size={13} className="text-ui-success-fg" />
+                      <span className="text-ui-success-fg">Copied</span>
                     </>
                   ) : (
                     <>
@@ -286,49 +286,49 @@ export default function CreateAdminBankAccountPage() {
                 </button>
               </div>
 
-              <p className="mt-2.5 font-mono text-2xl font-bold tracking-wider text-[#112D4E]">
+              <p className="mt-2.5 font-mono text-2xl font-bold tracking-wider text-ui-primary">
                 {createdAccount.accountNumber}
               </p>
 
-              <div className="mt-6 grid grid-cols-1 gap-4 border-t border-[#DBE2EF] pt-5 sm:grid-cols-2 text-xs">
+              <div className="mt-6 grid grid-cols-1 gap-4 border-t border-ui-border pt-5 sm:grid-cols-2 text-xs">
                 <div>
-                  <p className="text-gray-500">Account Owner</p>
-                  <p className="mt-1 font-semibold text-[#112D4E]">
+                  <p className="text-ui-muted">Account Owner</p>
+                  <p className="mt-1 font-semibold text-ui-primary">
                     {createdAccount.owner}
                   </p>
                 </div>
 
                 <div>
-                  <p className="text-gray-500">Account Type</p>
-                  <p className="mt-1 font-semibold text-[#112D4E]">
+                  <p className="text-ui-muted">Account Type</p>
+                  <p className="mt-1 font-semibold text-ui-primary">
                     {createdAccount.type}
                   </p>
                 </div>
 
                 <div>
-                  <p className="text-gray-500">Opening Balance</p>
-                  <p className="mt-1 font-semibold text-[#112D4E]">
+                  <p className="text-ui-muted">Opening Balance</p>
+                  <p className="mt-1 font-semibold text-ui-primary">
                     {currency} {createdAccount.balance.toLocaleString("en-BD")}
                   </p>
                 </div>
 
                 <div>
-                  <p className="text-gray-500">Operating Branch</p>
-                  <p className="mt-1 font-semibold text-[#112D4E]">
+                  <p className="text-ui-muted">Operating Branch</p>
+                  <p className="mt-1 font-semibold text-ui-primary">
                     {createdAccount.branch}
                   </p>
                 </div>
 
                 <div>
-                  <p className="text-gray-500">Daily Transaction Limit</p>
-                  <p className="mt-1 font-semibold text-[#112D4E]">
+                  <p className="text-ui-muted">Daily Transaction Limit</p>
+                  <p className="mt-1 font-semibold text-ui-primary">
                     {currency} {createdAccount.dailyLimit.toLocaleString("en-BD")}
                   </p>
                 </div>
 
                 <div>
-                  <p className="text-gray-500">Account Status</p>
-                  <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
+                  <p className="text-ui-muted">Account Status</p>
+                  <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-ui-success-bg px-2.5 py-0.5 text-xs font-semibold text-ui-success-fg">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                     ACTIVE
                   </span>
@@ -339,7 +339,7 @@ export default function CreateAdminBankAccountPage() {
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/dashboard/admin/accounts"
-                className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#112D4E] px-5 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-[#1D4168]"
+                className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-ui-btn px-5 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-ui-btn-hover"
               >
                 <Wallet size={17} />
                 View in Accounts Directory
@@ -348,7 +348,7 @@ export default function CreateAdminBankAccountPage() {
               <button
                 type="button"
                 onClick={handleReset}
-                className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#DBE2EF] bg-white px-5 py-3 text-sm font-semibold text-[#112D4E] shadow-xs transition hover:bg-gray-50"
+                className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-ui-border bg-ui-card px-5 py-3 text-sm font-semibold text-ui-primary shadow-xs transition hover:bg-ui-subtle"
               >
                 <Plus size={17} />
                 Open Another Account
@@ -361,41 +361,41 @@ export default function CreateAdminBankAccountPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F9F7F7] p-4 sm:p-6 lg:p-8">
+    <div className="min-h-screen bg-ui-page p-4 sm:p-6 lg:p-8">
       <div className="mx-auto max-w-5xl space-y-7">
         
         {/* Header Breadcrumb */}
         <div>
           <Link
             href="/dashboard/admin/accounts"
-            className="mb-4 inline-flex items-center gap-2 text-xs font-semibold text-[#3F72AF] transition hover:text-[#112D4E]"
+            className="mb-4 inline-flex items-center gap-2 text-xs font-semibold text-ui-brand transition hover:text-ui-primary"
           >
             <ArrowLeft size={16} />
             Back to Accounts Directory
           </Link>
 
-          <p className="mb-1 text-xs font-semibold uppercase tracking-[0.15em] text-[#3F72AF]">
+          <p className="mb-1 text-xs font-semibold uppercase tracking-[0.15em] text-ui-brand">
             Administration / Accounts / New Account
           </p>
 
-          <h1 className="text-2xl font-extrabold text-[#112D4E] sm:text-3xl">
+          <h1 className="text-2xl font-extrabold text-ui-primary sm:text-3xl">
             Open Bank Account
           </h1>
 
-          <p className="mt-1.5 text-xs sm:text-sm text-[#6B7280]">
+          <p className="mt-1.5 text-xs sm:text-sm text-ui-muted">
             Provision a new high-security bank account for a registered customer.
           </p>
         </div>
 
         {/* Global API Error Alert */}
         {apiError && (
-          <div className="flex items-start gap-3 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-xs sm:text-sm text-rose-800 shadow-xs animate-in fade-in">
-            <AlertCircle size={20} className="mt-0.5 shrink-0 text-rose-600" />
+          <div className="flex items-start gap-3 rounded-2xl border border-ui-error-border bg-ui-error-bg p-4 text-xs sm:text-sm text-ui-error-fg shadow-xs animate-in fade-in">
+            <AlertCircle size={20} className="mt-0.5 shrink-0 text-ui-error-fg" />
             <div className="space-y-1">
               <p className="font-bold">Account Creation Failed</p>
               <p className="leading-relaxed">{apiError}</p>
               {apiError.includes("register") && (
-                <p className="mt-2 text-xs text-rose-700">
+                <p className="mt-2 text-xs text-ui-error-fg">
                   Tip: Customers can complete registration at{" "}
                   <Link href="/register" className="font-semibold underline">
                     /register
@@ -410,24 +410,24 @@ export default function CreateAdminBankAccountPage() {
         <form onSubmit={handleSubmit} className="space-y-6">
 
           {/* 1. Customer Selection / Entry Mode */}
-          <section className="rounded-3xl border border-[#DBE2EF] bg-white p-6 sm:p-7 shadow-xs">
-            <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center border-b border-gray-100 pb-5">
+          <section className="rounded-3xl border border-ui-border bg-ui-card p-6 sm:p-7 shadow-xs">
+            <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center border-b border-ui-border-subtle pb-5">
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-[#3F72AF] shadow-xs">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-ui-info-bg text-ui-info-fg shadow-xs">
                   <UserRound size={21} />
                 </div>
                 <div>
-                  <h2 className="text-base font-bold text-[#112D4E]">
+                  <h2 className="text-base font-bold text-ui-primary">
                     Customer Identity & Ownership
                   </h2>
-                  <p className="mt-0.5 text-xs text-[#6B7280]">
+                  <p className="mt-0.5 text-xs text-ui-muted">
                     Select an existing registered customer or enter customer information manually.
                   </p>
                 </div>
               </div>
 
               {/* Mode Switcher Buttons */}
-              <div className="inline-flex rounded-xl bg-gray-100 p-1 text-xs font-semibold">
+              <div className="inline-flex rounded-xl bg-ui-subtle p-1 text-xs font-semibold">
                 <button
                   type="button"
                   onClick={() => {
@@ -436,8 +436,8 @@ export default function CreateAdminBankAccountPage() {
                   }}
                   className={`flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 transition ${
                     customerMode === "existing"
-                      ? "bg-white text-[#112D4E] shadow-xs"
-                      : "text-gray-500 hover:text-gray-700"
+                      ? "bg-ui-card text-ui-primary shadow-xs"
+                      : "text-ui-muted hover:text-ui-primary"
                   }`}
                 >
                   <Users size={14} />
@@ -451,8 +451,8 @@ export default function CreateAdminBankAccountPage() {
                   }}
                   className={`flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 transition ${
                     customerMode === "manual"
-                      ? "bg-white text-[#112D4E] shadow-xs"
-                      : "text-gray-500 hover:text-gray-700"
+                      ? "bg-ui-card text-ui-primary shadow-xs"
+                      : "text-ui-muted hover:text-ui-primary"
                   }`}
                 >
                   <UserPlus size={14} />
@@ -465,17 +465,17 @@ export default function CreateAdminBankAccountPage() {
             {customerMode === "existing" ? (
               <div className="space-y-4">
                 <div>
-                  <label className="mb-2 block text-xs font-semibold text-[#112D4E]">
-                    Select Registered Customer <span className="text-rose-500">*</span>
+                  <label className="mb-2 block text-xs font-semibold text-ui-primary">
+                    Select Registered Customer <span className="text-ui-error-fg">*</span>
                   </label>
 
                   {isLoadingCustomers ? (
-                    <div className="flex h-12 items-center gap-2 rounded-xl border border-[#DBE2EF] bg-gray-50 px-4 text-xs text-gray-500">
-                      <Loader2 size={16} className="animate-spin text-[#3F72AF]" />
+                    <div className="flex h-12 items-center gap-2 rounded-xl border border-ui-border bg-ui-subtle px-4 text-xs text-ui-muted">
+                      <Loader2 size={16} className="animate-spin text-ui-brand" />
                       Loading customer directory from database...
                     </div>
                   ) : customers.length === 0 ? (
-                    <div className="rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-800">
+                    <div className="rounded-xl border border-ui-warning-border bg-ui-warning-bg p-3.5 text-xs text-ui-warning-fg">
                       No registered customers found in database. Use <strong>Add New Customer</strong> mode to enter details.
                     </div>
                   ) : (
@@ -485,8 +485,8 @@ export default function CreateAdminBankAccountPage() {
                         setSelectedCustomerId(e.target.value);
                         setErrors((prev) => ({ ...prev, customerId: "" }));
                       }}
-                      className={`h-12 w-full rounded-xl border bg-white px-4 text-xs sm:text-sm text-[#112D4E] outline-none transition focus:border-[#3F72AF] focus:ring-2 focus:ring-[#3F72AF]/20 ${
-                        errors.customerId ? "border-rose-400" : "border-[#DBE2EF]"
+                      className={`h-12 w-full rounded-xl border bg-ui-input px-4 text-xs sm:text-sm text-ui-primary outline-none transition focus:border-ui-input-focus focus:ring-2 focus:ring-[#3F72AF]/20 ${
+                        errors.customerId ? "border-rose-400" : "border-ui-input-border"
                       }`}
                     >
                       <option value="">-- Choose registered customer --</option>
@@ -499,7 +499,7 @@ export default function CreateAdminBankAccountPage() {
                   )}
 
                   {errors.customerId && (
-                    <p className="mt-1.5 flex items-center gap-1 text-xs text-rose-600">
+                    <p className="mt-1.5 flex items-center gap-1 text-xs text-ui-error-fg">
                       <AlertCircle size={13} />
                       {errors.customerId}
                     </p>
@@ -508,32 +508,32 @@ export default function CreateAdminBankAccountPage() {
 
                 {/* Selected Customer Details Preview Card */}
                 {selectedCustomer && (
-                  <div className="rounded-2xl border border-[#DBE2EF] bg-[#F8FAFD] p-4.5 text-xs">
-                    <p className="mb-3 text-[11px] font-bold uppercase tracking-wider text-[#6B7280]">
+                  <div className="rounded-2xl border border-ui-border bg-ui-subtle p-4.5 text-xs">
+                    <p className="mb-3 text-[11px] font-bold uppercase tracking-wider text-ui-muted">
                       Verified Customer Record
                     </p>
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                       <div className="flex items-center gap-2.5">
-                        <UserRound size={16} className="text-[#3F72AF] shrink-0" />
+                        <UserRound size={16} className="text-ui-brand shrink-0" />
                         <div>
-                          <p className="text-[10px] text-gray-400">Legal Name</p>
-                          <p className="font-semibold text-[#112D4E]">{selectedCustomer.name}</p>
+                          <p className="text-[10px] text-ui-ink-subtle">Legal Name</p>
+                          <p className="font-semibold text-ui-primary">{selectedCustomer.name}</p>
                         </div>
                       </div>
 
                       <div className="flex items-center gap-2.5">
-                        <Mail size={16} className="text-[#3F72AF] shrink-0" />
+                        <Mail size={16} className="text-ui-brand shrink-0" />
                         <div className="min-w-0">
-                          <p className="text-[10px] text-gray-400">Owner Identifier</p>
-                          <p className="truncate font-semibold text-[#112D4E]">{selectedCustomer.email}</p>
+                          <p className="text-[10px] text-ui-ink-subtle">Owner Identifier</p>
+                          <p className="truncate font-semibold text-ui-primary">{selectedCustomer.email}</p>
                         </div>
                       </div>
 
                       <div className="flex items-center gap-2.5">
-                        <Phone size={16} className="text-[#3F72AF] shrink-0" />
+                        <Phone size={16} className="text-ui-brand shrink-0" />
                         <div>
-                          <p className="text-[10px] text-gray-400">Contact Phone</p>
-                          <p className="font-semibold text-[#112D4E]">{selectedCustomer.phone || "Not recorded"}</p>
+                          <p className="text-[10px] text-ui-ink-subtle">Contact Phone</p>
+                          <p className="font-semibold text-ui-primary">{selectedCustomer.phone || "Not recorded"}</p>
                         </div>
                       </div>
                     </div>
@@ -543,12 +543,12 @@ export default function CreateAdminBankAccountPage() {
             ) : (
               /* Mode B: Manual Customer Entry */
               <div className="space-y-5">
-                <div className="rounded-2xl border border-blue-100 bg-blue-50/70 p-4 text-xs leading-relaxed text-[#112D4E]">
-                  <div className="flex items-center gap-2 font-semibold text-[#3F72AF]">
+                <div className="rounded-2xl border border-ui-info-border bg-ui-info-bg p-4 text-xs leading-relaxed text-ui-primary">
+                  <div className="flex items-center gap-2 font-semibold text-ui-brand">
                     <Info size={16} />
                     <span>Customer Identity & Verification Protocol</span>
                   </div>
-                  <p className="mt-1 text-gray-600">
+                  <p className="mt-1 text-ui-secondary">
                     If the entered email already belongs to a registered customer, the new bank account will be automatically associated with their account.
                     To prevent unlinked accounts, if the customer is not registered yet, Trustora Bank requires them to complete sign-up before account activation.
                   </p>
@@ -557,11 +557,11 @@ export default function CreateAdminBankAccountPage() {
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                   {/* Full Name */}
                   <div>
-                    <label className="mb-1.5 block text-xs font-semibold text-[#112D4E]">
-                      Full Name <span className="text-rose-500">*</span>
+                    <label className="mb-1.5 block text-xs font-semibold text-ui-primary">
+                      Full Name <span className="text-ui-error-fg">*</span>
                     </label>
                     <div className="relative">
-                      <UserRound size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
+                      <UserRound size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ui-ink-subtle" />
                       <input
                         type="text"
                         value={manualName}
@@ -570,23 +570,23 @@ export default function CreateAdminBankAccountPage() {
                           setErrors((prev) => ({ ...prev, manualName: "" }));
                         }}
                         placeholder="e.g. Jannat Amila Rahman"
-                        className={`h-11 w-full rounded-xl border bg-white pl-10 pr-3.5 text-xs text-[#112D4E] outline-none transition focus:border-[#3F72AF] focus:ring-2 focus:ring-[#3F72AF]/20 ${
-                          errors.manualName ? "border-rose-400" : "border-[#DBE2EF]"
+                        className={`h-11 w-full rounded-xl border bg-ui-input pl-10 pr-3.5 text-xs text-ui-primary outline-none transition focus:border-ui-input-focus focus:ring-2 focus:ring-[#3F72AF]/20 ${
+                          errors.manualName ? "border-rose-400" : "border-ui-input-border"
                         }`}
                       />
                     </div>
                     {errors.manualName && (
-                      <p className="mt-1 text-[11px] text-rose-600">{errors.manualName}</p>
+                      <p className="mt-1 text-[11px] text-ui-error-fg">{errors.manualName}</p>
                     )}
                   </div>
 
                   {/* Email Address */}
                   <div>
-                    <label className="mb-1.5 block text-xs font-semibold text-[#112D4E]">
-                      Email Address <span className="text-rose-500">*</span>
+                    <label className="mb-1.5 block text-xs font-semibold text-ui-primary">
+                      Email Address <span className="text-ui-error-fg">*</span>
                     </label>
                     <div className="relative">
-                      <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
+                      <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ui-ink-subtle" />
                       <input
                         type="email"
                         value={manualEmail}
@@ -595,23 +595,23 @@ export default function CreateAdminBankAccountPage() {
                           setErrors((prev) => ({ ...prev, manualEmail: "" }));
                         }}
                         placeholder="e.g. customer@example.com"
-                        className={`h-11 w-full rounded-xl border bg-white pl-10 pr-3.5 text-xs text-[#112D4E] outline-none transition focus:border-[#3F72AF] focus:ring-2 focus:ring-[#3F72AF]/20 ${
-                          errors.manualEmail ? "border-rose-400" : "border-[#DBE2EF]"
+                        className={`h-11 w-full rounded-xl border bg-ui-input pl-10 pr-3.5 text-xs text-ui-primary outline-none transition focus:border-ui-input-focus focus:ring-2 focus:ring-[#3F72AF]/20 ${
+                          errors.manualEmail ? "border-rose-400" : "border-ui-input-border"
                         }`}
                       />
                     </div>
                     {errors.manualEmail && (
-                      <p className="mt-1 text-[11px] text-rose-600">{errors.manualEmail}</p>
+                      <p className="mt-1 text-[11px] text-ui-error-fg">{errors.manualEmail}</p>
                     )}
                   </div>
 
                   {/* Phone Number */}
                   <div>
-                    <label className="mb-1.5 block text-xs font-semibold text-[#112D4E]">
+                    <label className="mb-1.5 block text-xs font-semibold text-ui-primary">
                       Phone Number (Optional)
                     </label>
                     <div className="relative">
-                      <Phone size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
+                      <Phone size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ui-ink-subtle" />
                       <input
                         type="tel"
                         value={manualPhone}
@@ -620,13 +620,13 @@ export default function CreateAdminBankAccountPage() {
                           setErrors((prev) => ({ ...prev, manualPhone: "" }));
                         }}
                         placeholder="+880 1XXX-XXXXXX"
-                        className={`h-11 w-full rounded-xl border bg-white pl-10 pr-3.5 text-xs text-[#112D4E] outline-none transition focus:border-[#3F72AF] focus:ring-2 focus:ring-[#3F72AF]/20 ${
-                          errors.manualPhone ? "border-rose-400" : "border-[#DBE2EF]"
+                        className={`h-11 w-full rounded-xl border bg-ui-input pl-10 pr-3.5 text-xs text-ui-primary outline-none transition focus:border-ui-input-focus focus:ring-2 focus:ring-[#3F72AF]/20 ${
+                          errors.manualPhone ? "border-rose-400" : "border-ui-input-border"
                         }`}
                       />
                     </div>
                     {errors.manualPhone && (
-                      <p className="mt-1 text-[11px] text-rose-600">{errors.manualPhone}</p>
+                      <p className="mt-1 text-[11px] text-ui-error-fg">{errors.manualPhone}</p>
                     )}
                   </div>
                 </div>
@@ -635,16 +635,16 @@ export default function CreateAdminBankAccountPage() {
           </section>
 
           {/* 2. Account Specifications */}
-          <section className="rounded-3xl border border-[#DBE2EF] bg-white p-6 sm:p-7 shadow-xs">
-            <div className="mb-6 flex items-center gap-3 border-b border-gray-100 pb-5">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 shadow-xs">
+          <section className="rounded-3xl border border-ui-border bg-ui-card p-6 sm:p-7 shadow-xs">
+            <div className="mb-6 flex items-center gap-3 border-b border-ui-border-subtle pb-5">
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-ui-indigo-bg text-ui-indigo-fg shadow-xs">
                 <CreditCard size={21} />
               </div>
               <div>
-                <h2 className="text-base font-bold text-[#112D4E]">
+                <h2 className="text-base font-bold text-ui-primary">
                   Account Terms & Configuration
                 </h2>
-                <p className="mt-0.5 text-xs text-[#6B7280]">
+                <p className="mt-0.5 text-xs text-ui-muted">
                   Configure account product type, initial opening deposit, and risk limits.
                 </p>
               </div>
@@ -653,13 +653,13 @@ export default function CreateAdminBankAccountPage() {
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               {/* Account Type */}
               <div>
-                <label className="mb-2 block text-xs font-semibold text-[#112D4E]">
-                  Account Type <span className="text-rose-500">*</span>
+                <label className="mb-2 block text-xs font-semibold text-ui-primary">
+                  Account Type <span className="text-ui-error-fg">*</span>
                 </label>
                 <select
                   value={accountType}
                   onChange={(e) => setAccountType(e.target.value as AccountTypeChoice)}
-                  className="h-11 w-full rounded-xl border border-[#DBE2EF] bg-white px-3.5 text-xs text-[#112D4E] outline-none transition focus:border-[#3F72AF]"
+                  className="h-11 w-full rounded-xl border border-ui-input-border bg-ui-input px-3.5 text-xs text-ui-primary outline-none transition focus:border-ui-input-focus"
                 >
                   <option value="SAVINGS">Savings Account (Standard Retail)</option>
                   <option value="CURRENT">Current Account (Checking / Daily)</option>
@@ -669,11 +669,11 @@ export default function CreateAdminBankAccountPage() {
 
               {/* Initial Opening Balance */}
               <div>
-                <label className="mb-2 block text-xs font-semibold text-[#112D4E]">
-                  Opening Balance (BDT) <span className="text-rose-500">*</span>
+                <label className="mb-2 block text-xs font-semibold text-ui-primary">
+                  Opening Balance (BDT) <span className="text-ui-error-fg">*</span>
                 </label>
                 <div className="relative">
-                  <CircleDollarSign size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
+                  <CircleDollarSign size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ui-ink-subtle" />
                   <input
                     type="number"
                     min="0"
@@ -684,23 +684,23 @@ export default function CreateAdminBankAccountPage() {
                       setErrors((prev) => ({ ...prev, initialDeposit: "" }));
                     }}
                     placeholder="e.g. 5000"
-                    className={`h-11 w-full rounded-xl border bg-white pl-10 pr-3.5 text-xs text-[#112D4E] outline-none transition focus:border-[#3F72AF] ${
-                      errors.initialDeposit ? "border-rose-400" : "border-[#DBE2EF]"
+                    className={`h-11 w-full rounded-xl border bg-ui-input pl-10 pr-3.5 text-xs text-ui-primary outline-none transition focus:border-ui-input-focus ${
+                      errors.initialDeposit ? "border-rose-400" : "border-ui-input-border"
                     }`}
                   />
                 </div>
                 {errors.initialDeposit && (
-                  <p className="mt-1 text-[11px] text-rose-600">{errors.initialDeposit}</p>
+                  <p className="mt-1 text-[11px] text-ui-error-fg">{errors.initialDeposit}</p>
                 )}
               </div>
 
               {/* Daily Transaction Limit */}
               <div>
-                <label className="mb-2 block text-xs font-semibold text-[#112D4E]">
-                  Daily Limit (BDT) <span className="text-rose-500">*</span>
+                <label className="mb-2 block text-xs font-semibold text-ui-primary">
+                  Daily Limit (BDT) <span className="text-ui-error-fg">*</span>
                 </label>
                 <div className="relative">
-                  <Wallet size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
+                  <Wallet size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ui-ink-subtle" />
                   <input
                     type="number"
                     min="1"
@@ -711,23 +711,23 @@ export default function CreateAdminBankAccountPage() {
                       setErrors((prev) => ({ ...prev, dailyLimit: "" }));
                     }}
                     placeholder="e.g. 2000000"
-                    className={`h-11 w-full rounded-xl border bg-white pl-10 pr-3.5 text-xs text-[#112D4E] outline-none transition focus:border-[#3F72AF] ${
-                      errors.dailyLimit ? "border-rose-400" : "border-[#DBE2EF]"
+                    className={`h-11 w-full rounded-xl border bg-ui-input pl-10 pr-3.5 text-xs text-ui-primary outline-none transition focus:border-ui-input-focus ${
+                      errors.dailyLimit ? "border-rose-400" : "border-ui-input-border"
                     }`}
                   />
                 </div>
                 {errors.dailyLimit && (
-                  <p className="mt-1 text-[11px] text-rose-600">{errors.dailyLimit}</p>
+                  <p className="mt-1 text-[11px] text-ui-error-fg">{errors.dailyLimit}</p>
                 )}
               </div>
 
               {/* Max Single Transaction Limit */}
               <div>
-                <label className="mb-2 block text-xs font-semibold text-[#112D4E]">
-                  Max Per-Transaction Limit (BDT) <span className="text-rose-500">*</span>
+                <label className="mb-2 block text-xs font-semibold text-ui-primary">
+                  Max Per-Transaction Limit (BDT) <span className="text-ui-error-fg">*</span>
                 </label>
                 <div className="relative">
-                  <Wallet size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
+                  <Wallet size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ui-ink-subtle" />
                   <input
                     type="number"
                     min="1"
@@ -738,19 +738,19 @@ export default function CreateAdminBankAccountPage() {
                       setErrors((prev) => ({ ...prev, maxTransaction: "" }));
                     }}
                     placeholder="e.g. 1000000"
-                    className={`h-11 w-full rounded-xl border bg-white pl-10 pr-3.5 text-xs text-[#112D4E] outline-none transition focus:border-[#3F72AF] ${
-                      errors.maxTransaction ? "border-rose-400" : "border-[#DBE2EF]"
+                    className={`h-11 w-full rounded-xl border bg-ui-input pl-10 pr-3.5 text-xs text-ui-primary outline-none transition focus:border-ui-input-focus ${
+                      errors.maxTransaction ? "border-rose-400" : "border-ui-input-border"
                     }`}
                   />
                 </div>
                 {errors.maxTransaction && (
-                  <p className="mt-1 text-[11px] text-rose-600">{errors.maxTransaction}</p>
+                  <p className="mt-1 text-[11px] text-ui-error-fg">{errors.maxTransaction}</p>
                 )}
               </div>
 
               {/* Minimum Balance */}
               <div>
-                <label className="mb-2 block text-xs font-semibold text-[#112D4E]">
+                <label className="mb-2 block text-xs font-semibold text-ui-primary">
                   Minimum Required Balance (BDT)
                 </label>
                 <input
@@ -760,21 +760,21 @@ export default function CreateAdminBankAccountPage() {
                   value={minBalance}
                   onChange={(e) => setMinBalance(e.target.value)}
                   placeholder="e.g. 500"
-                  className="h-11 w-full rounded-xl border border-[#DBE2EF] bg-white px-3.5 text-xs text-[#112D4E] outline-none transition focus:border-[#3F72AF]"
+                  className="h-11 w-full rounded-xl border border-ui-input-border bg-ui-input px-3.5 text-xs text-ui-primary outline-none transition focus:border-ui-input-focus"
                 />
               </div>
 
               {/* Branch */}
               <div>
-                <label className="mb-2 block text-xs font-semibold text-[#112D4E]">
+                <label className="mb-2 block text-xs font-semibold text-ui-primary">
                   Operating Branch
                 </label>
                 <div className="relative">
-                  <Building2 size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
+                  <Building2 size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ui-ink-subtle" />
                   <select
                     value={branch}
                     onChange={(e) => setBranch(e.target.value)}
-                    className="h-11 w-full rounded-xl border border-[#DBE2EF] bg-white pl-10 pr-3.5 text-xs text-[#112D4E] outline-none transition focus:border-[#3F72AF]"
+                    className="h-11 w-full rounded-xl border border-ui-input-border bg-ui-input pl-10 pr-3.5 text-xs text-ui-primary outline-none transition focus:border-ui-input-focus"
                   >
                     {branches.map((b) => (
                       <option key={b} value={b}>
@@ -788,37 +788,37 @@ export default function CreateAdminBankAccountPage() {
           </section>
 
           {/* 3. Account Creation Summary */}
-          <section className="rounded-3xl border border-[#DBE2EF] bg-white p-6 shadow-xs">
-            <h3 className="text-sm font-bold text-[#112D4E]">
+          <section className="rounded-3xl border border-ui-border bg-ui-card p-6 shadow-xs">
+            <h3 className="text-sm font-bold text-ui-primary">
               Account Overview & Ledger Invariant Summary
             </h3>
-            <p className="mt-0.5 text-xs text-[#6B7280]">
+            <p className="mt-0.5 text-xs text-ui-muted">
               Review the configuration details before committing to the live banking ledger.
             </p>
 
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-4 text-xs">
-              <div className="rounded-xl bg-[#F8FAFD] border border-gray-100 p-3.5">
-                <p className="text-gray-400">Target Owner</p>
-                <p className="mt-1 font-semibold text-[#112D4E] truncate">
+              <div className="rounded-xl bg-ui-subtle border border-ui-border-subtle p-3.5">
+                <p className="text-ui-ink-subtle">Target Owner</p>
+                <p className="mt-1 font-semibold text-ui-primary truncate">
                   {effectiveEmail || "Not specified"}
                 </p>
               </div>
 
-              <div className="rounded-xl bg-[#F8FAFD] border border-gray-100 p-3.5">
-                <p className="text-gray-400">Account Type</p>
-                <p className="mt-1 font-semibold text-[#112D4E]">{accountType}</p>
+              <div className="rounded-xl bg-ui-subtle border border-ui-border-subtle p-3.5">
+                <p className="text-ui-ink-subtle">Account Type</p>
+                <p className="mt-1 font-semibold text-ui-primary">{accountType}</p>
               </div>
 
-              <div className="rounded-xl bg-[#F8FAFD] border border-gray-100 p-3.5">
-                <p className="text-gray-400">Initial Balance</p>
-                <p className="mt-1 font-semibold text-[#112D4E]">
+              <div className="rounded-xl bg-ui-subtle border border-ui-border-subtle p-3.5">
+                <p className="text-ui-ink-subtle">Initial Balance</p>
+                <p className="mt-1 font-semibold text-ui-primary">
                   {currency} {Number(initialDeposit || 0).toLocaleString("en-BD")}
                 </p>
               </div>
 
-              <div className="rounded-xl bg-[#F8FAFD] border border-gray-100 p-3.5">
-                <p className="text-gray-400">Daily Limit</p>
-                <p className="mt-1 font-semibold text-[#112D4E]">
+              <div className="rounded-xl bg-ui-subtle border border-ui-border-subtle p-3.5">
+                <p className="text-ui-ink-subtle">Daily Limit</p>
+                <p className="mt-1 font-semibold text-ui-primary">
                   {currency} {Number(dailyLimit || 0).toLocaleString("en-BD")}
                 </p>
               </div>
@@ -829,7 +829,7 @@ export default function CreateAdminBankAccountPage() {
           <div className="flex flex-col-reverse justify-end gap-3 sm:flex-row pt-2">
             <Link
               href="/dashboard/admin/accounts"
-              className="flex items-center justify-center rounded-xl border border-[#DBE2EF] bg-white px-5 py-3 text-xs font-semibold text-[#4B5563] shadow-xs transition hover:bg-gray-50"
+              className="flex items-center justify-center rounded-xl border border-ui-border bg-ui-card px-5 py-3 text-xs font-semibold text-ui-secondary shadow-xs transition hover:bg-ui-subtle"
             >
               Cancel
             </Link>
@@ -837,7 +837,7 @@ export default function CreateAdminBankAccountPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#112D4E] px-7 py-3 text-xs font-semibold text-white shadow-xs transition hover:bg-[#1D4168] disabled:opacity-50"
+              className="flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-ui-btn px-7 py-3 text-xs font-semibold text-white shadow-xs transition hover:bg-ui-btn-hover disabled:opacity-50"
             >
               {isSubmitting ? (
                 <>

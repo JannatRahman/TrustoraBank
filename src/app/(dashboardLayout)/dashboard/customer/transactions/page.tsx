@@ -307,20 +307,20 @@ export default function CustomerTransactionsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F9F7F7] p-4 sm:p-6 lg:p-8">
+    <div className="min-h-screen bg-ui-page p-4 sm:p-6 lg:p-8">
       <div className="mx-auto max-w-7xl space-y-7">
         {/* Header */}
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <p className="mb-1 text-sm font-semibold uppercase tracking-[0.15em] text-[#3F72AF]">
+            <p className="mb-1 text-sm font-semibold uppercase tracking-[0.15em] text-ui-brand">
               Customer Portal / Transactions
             </p>
 
-            <h1 className="text-2xl font-bold text-[#112D4E] sm:text-3xl">
+            <h1 className="text-2xl font-bold text-ui-primary sm:text-3xl">
               Transaction History
             </h1>
 
-            <p className="mt-2 text-sm text-[#6B7280]">
+            <p className="mt-2 text-sm text-ui-muted">
               Authoritative records, filters, and verified PDF/CSV statements.
             </p>
           </div>
@@ -330,10 +330,10 @@ export default function CustomerTransactionsPage() {
               type="button"
               onClick={() => handleExport("csv")}
               disabled={isExporting !== null}
-              className="flex items-center gap-1.5 rounded-xl border border-[#DBE2EF] bg-white px-4 py-2.5 text-xs font-semibold text-[#112D4E] transition hover:bg-gray-50 disabled:opacity-50"
+              className="flex items-center gap-1.5 rounded-xl border border-ui-border bg-ui-card px-4 py-2.5 text-xs font-semibold text-ui-primary transition hover:bg-ui-subtle disabled:opacity-50"
             >
               {isExporting === "csv" ? (
-                <Loader2 size={15} className="animate-spin text-[#3F72AF]" />
+                <Loader2 size={15} className="animate-spin text-ui-brand" />
               ) : (
                 <Download size={15} />
               )}
@@ -344,7 +344,7 @@ export default function CustomerTransactionsPage() {
               type="button"
               onClick={() => handleExport("pdf")}
               disabled={isExporting !== null}
-              className="flex items-center gap-1.5 rounded-xl bg-[#112D4E] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#1D4168] disabled:opacity-50"
+              className="flex items-center gap-1.5 rounded-xl bg-ui-btn px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-ui-btn-hover disabled:opacity-50"
             >
               {isExporting === "pdf" ? (
                 <Loader2 size={15} className="animate-spin" />
@@ -358,8 +358,8 @@ export default function CustomerTransactionsPage() {
 
         {/* Error Notification */}
         {error && (
-          <div className="flex items-center gap-2.5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
-            <AlertCircle size={18} className="shrink-0 text-red-600" />
+          <div className="flex items-center gap-2.5 rounded-xl border border-ui-error-border bg-ui-error-bg p-4 text-sm text-ui-error-fg">
+            <AlertCircle size={18} className="shrink-0 text-ui-error-fg" />
             <span>{error}</span>
           </div>
         )}
@@ -400,13 +400,13 @@ export default function CustomerTransactionsPage() {
         </section>
 
         {/* Transactions Table & Filters */}
-        <section className="overflow-hidden rounded-2xl border border-[#DBE2EF] bg-white shadow-sm">
+        <section className="overflow-hidden rounded-2xl border border-ui-border bg-ui-card shadow-sm">
           {/* Filter Bar */}
-          <div className="space-y-4 border-b border-[#DBE2EF] p-5 sm:p-6">
+          <div className="space-y-4 border-b border-ui-border p-5 sm:p-6">
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
               <div>
-                <h2 className="font-bold text-[#112D4E]">Search & Filter</h2>
-                <p className="mt-1 text-xs text-[#9CA3AF]">
+                <h2 className="font-bold text-ui-primary">Search & Filter</h2>
+                <p className="mt-1 text-xs text-ui-ink-subtle">
                   Scope by date range, account, or transaction type.
                 </p>
               </div>
@@ -420,7 +420,7 @@ export default function CustomerTransactionsPage() {
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="text-xs font-semibold text-[#3F72AF] hover:underline"
+                  className="text-xs font-semibold text-ui-brand hover:underline"
                 >
                   Reset All Filters
                 </button>
@@ -432,14 +432,14 @@ export default function CustomerTransactionsPage() {
               <div className="relative">
                 <Search
                   size={16}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-ui-ink-subtle"
                 />
                 <input
                   type="text"
                   placeholder="Search ID, desc..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  className="w-full rounded-xl border border-[#DBE2EF] py-2 pl-9 pr-3 text-xs text-[#112D4E] outline-none focus:border-[#3F72AF]"
+                  className="w-full rounded-xl border bg-ui-input border-ui-input-border py-2 pl-9 pr-3 text-xs text-ui-primary outline-none focus:border-ui-input-focus"
                 />
               </div>
 
@@ -450,7 +450,7 @@ export default function CustomerTransactionsPage() {
                   setAccountFilter(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="rounded-xl border border-[#DBE2EF] bg-white px-3 py-2 text-xs text-[#112D4E] outline-none focus:border-[#3F72AF]"
+                className="rounded-xl border border-ui-input-border bg-ui-input px-3 py-2 text-xs text-ui-primary outline-none focus:border-ui-input-focus"
               >
                 {accounts.map((acc) => (
                   <option key={acc.number} value={acc.number}>
@@ -466,7 +466,7 @@ export default function CustomerTransactionsPage() {
                   setTypeFilter(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="rounded-xl border border-[#DBE2EF] bg-white px-3 py-2 text-xs text-[#112D4E] outline-none focus:border-[#3F72AF]"
+                className="rounded-xl border border-ui-input-border bg-ui-input px-3 py-2 text-xs text-ui-primary outline-none focus:border-ui-input-focus"
               >
                 <option value="All">All Types</option>
                 <option value="Deposit">Deposit</option>
@@ -483,7 +483,7 @@ export default function CustomerTransactionsPage() {
                   setStatusFilter(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="rounded-xl border border-[#DBE2EF] bg-white px-3 py-2 text-xs text-[#112D4E] outline-none focus:border-[#3F72AF]"
+                className="rounded-xl border border-ui-input-border bg-ui-input px-3 py-2 text-xs text-ui-primary outline-none focus:border-ui-input-focus"
               >
                 <option value="All">All Statuses</option>
                 <option value="Completed">Completed</option>
@@ -493,7 +493,7 @@ export default function CustomerTransactionsPage() {
               </select>
 
               {/* Date Filters */}
-              <div className="flex items-center gap-1.5 rounded-xl border border-[#DBE2EF] px-2 py-1 text-xs text-gray-500">
+              <div className="flex items-center gap-1.5 rounded-xl border border-ui-input-border bg-ui-input px-2 py-1 text-xs text-ui-primary">
                 <input
                   type="date"
                   value={startDate}
@@ -501,10 +501,10 @@ export default function CustomerTransactionsPage() {
                     setStartDate(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="w-full bg-transparent outline-none text-[11px]"
+                  className="w-full bg-transparent text-[11px] text-ui-primary outline-none"
                   aria-label="Start Date Filter"
                 />
-                <span>-</span>
+                <span className="text-ui-muted">-</span>
                 <input
                   type="date"
                   value={endDate}
@@ -512,7 +512,7 @@ export default function CustomerTransactionsPage() {
                     setEndDate(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="w-full bg-transparent outline-none text-[11px]"
+                  className="w-full bg-transparent text-[11px] text-ui-primary outline-none"
                   aria-label="End Date Filter"
                 />
               </div>
@@ -522,8 +522,8 @@ export default function CustomerTransactionsPage() {
           {/* Table */}
           <div className="overflow-x-auto">
             <table className="w-full min-w-[750px] text-left">
-              <thead className="bg-[#F9FAFB]">
-                <tr className="text-xs uppercase tracking-wider text-[#6B7280]">
+              <thead className="bg-ui-subtle">
+                <tr className="text-xs uppercase tracking-wider text-ui-muted">
                   <th className="px-6 py-4 font-semibold">Transaction ID</th>
                   <th className="px-6 py-4 font-semibold">Type</th>
                   <th className="px-6 py-4 font-semibold">Description</th>
@@ -535,42 +535,42 @@ export default function CustomerTransactionsPage() {
                 </tr>
               </thead>
 
-              <tbody className="divide-y divide-[#F1F5F9]">
+              <tbody className="divide-y divide-ui-border-subtle">
                 {isLoading ? (
                   <tr>
-                    <td colSpan={8} className="px-6 py-12 text-center text-xs text-gray-500">
+                    <td colSpan={8} className="px-6 py-12 text-center text-xs text-ui-muted">
                       <div className="flex items-center justify-center gap-2">
-                        <Loader2 className="animate-spin text-[#3F72AF]" size={18} />
+                        <Loader2 className="animate-spin text-ui-brand" size={18} />
                         <span>Loading authoritative transaction ledger...</span>
                       </div>
                     </td>
                   </tr>
                 ) : filteredTransactions.length > 0 ? (
                   filteredTransactions.map((tx) => (
-                    <tr key={tx.id} className="transition hover:bg-gray-50/70">
-                      <td className="px-6 py-4 text-xs font-semibold text-[#3F72AF]">
+                    <tr key={tx.id} className="transition hover:bg-ui-subtle">
+                      <td className="px-6 py-4 text-xs font-semibold text-ui-brand">
                         {tx.id}
                       </td>
 
-                      <td className="px-6 py-4 text-xs font-medium text-[#112D4E]">
+                      <td className="px-6 py-4 text-xs font-medium text-ui-primary">
                         {tx.type}
                       </td>
 
-                      <td className="px-6 py-4 text-xs text-[#6B7280]">
+                      <td className="px-6 py-4 text-xs text-ui-muted">
                         <span className="line-clamp-1">{tx.description}</span>
                       </td>
 
-                      <td className="px-6 py-4 text-xs font-mono text-[#112D4E]">
+                      <td className="px-6 py-4 text-xs font-mono text-ui-primary">
                         {tx.accountNumber}
                       </td>
 
                       <td
                         className={`px-6 py-4 text-xs font-bold ${
                           tx.type === "Deposit" || tx.type === "Loan Disbursement"
-                            ? "text-emerald-600"
+                            ? "text-ui-success-fg"
                             : tx.type === "Withdrawal" || tx.type === "Loan Repayment"
-                            ? "text-rose-600"
-                            : "text-[#112D4E]"
+                            ? "text-ui-error-fg"
+                            : "text-ui-primary"
                         }`}
                       >
                         {tx.type === "Withdrawal" || tx.type === "Loan Repayment"
@@ -579,7 +579,7 @@ export default function CustomerTransactionsPage() {
                         {formatCurrency(tx.amount)}
                       </td>
 
-                      <td className="px-6 py-4 text-xs text-[#6B7280]">
+                      <td className="px-6 py-4 text-xs text-ui-muted">
                         {formatDate(tx.date)}
                       </td>
 
@@ -591,7 +591,7 @@ export default function CustomerTransactionsPage() {
                         <button
                           type="button"
                           onClick={() => setSelectedTransaction(tx)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-[#DBE2EF] px-2.5 py-1 text-xs font-semibold text-[#3F72AF] transition hover:bg-gray-50"
+                          className="inline-flex items-center gap-1 rounded-lg border border-ui-border px-2.5 py-1 text-xs font-semibold text-ui-brand transition hover:bg-ui-subtle"
                         >
                           <Eye size={13} />
                           Details
@@ -601,8 +601,8 @@ export default function CustomerTransactionsPage() {
                   ))
                 ) : (
                   <tr>
-                    <td colSpan={8} className="px-6 py-12 text-center text-xs text-gray-400">
-                      <Receipt size={28} className="mx-auto mb-2 text-gray-300" />
+                    <td colSpan={8} className="px-6 py-12 text-center text-xs text-ui-ink-subtle">
+                      <Receipt size={28} className="mx-auto mb-2 text-ui-ink-subtle" />
                       No transaction records found matching your filters.
                     </td>
                   </tr>
@@ -612,7 +612,7 @@ export default function CustomerTransactionsPage() {
           </div>
 
           {/* Pagination Controls */}
-          <div className="flex flex-col items-center justify-between gap-3 border-t border-[#DBE2EF] px-6 py-4 text-xs text-gray-500 sm:flex-row">
+          <div className="flex flex-col items-center justify-between gap-3 border-t border-ui-border px-6 py-4 text-xs text-ui-muted sm:flex-row">
             <span>
               Showing {filteredTransactions.length} of {totalCount} records (Page {currentPage} of {totalPages})
             </span>
@@ -622,7 +622,7 @@ export default function CustomerTransactionsPage() {
                 type="button"
                 disabled={currentPage <= 1 || isLoading}
                 onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}
-                className="flex items-center gap-1 rounded-lg border border-gray-200 px-3 py-1.5 font-semibold text-gray-600 transition hover:bg-gray-50 disabled:opacity-40"
+                className="flex items-center gap-1 rounded-lg border border-ui-border px-3 py-1.5 font-semibold text-ui-secondary transition hover:bg-ui-subtle disabled:opacity-40"
               >
                 <ChevronLeft size={14} />
                 Previous
@@ -632,7 +632,7 @@ export default function CustomerTransactionsPage() {
                 type="button"
                 disabled={currentPage >= totalPages || isLoading}
                 onClick={() => setCurrentPage((prev) => Math.min(totalPages, prev + 1))}
-                className="flex items-center gap-1 rounded-lg border border-gray-200 px-3 py-1.5 font-semibold text-gray-600 transition hover:bg-gray-50 disabled:opacity-40"
+                className="flex items-center gap-1 rounded-lg border border-ui-border px-3 py-1.5 font-semibold text-ui-secondary transition hover:bg-ui-subtle disabled:opacity-40"
               >
                 Next
                 <ChevronRight size={14} />
@@ -644,19 +644,19 @@ export default function CustomerTransactionsPage() {
         {/* Modal: Transaction Details */}
         {selectedTransaction && (
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#112D4E]/50 p-4"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-ui-backdrop p-4"
             onClick={() => setSelectedTransaction(null)}
           >
             <div
-              className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl sm:p-7"
+              className="w-full max-w-lg rounded-2xl bg-ui-card p-6 shadow-xl sm:p-7"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-start justify-between border-b border-gray-100 pb-4">
+              <div className="flex items-start justify-between border-b border-ui-border-subtle pb-4">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#3F72AF]">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-ui-brand">
                     Transaction Statement Record
                   </p>
-                  <h3 className="mt-1 text-lg font-bold text-[#112D4E]">
+                  <h3 className="mt-1 text-lg font-bold text-ui-primary">
                     {selectedTransaction.id}
                   </h3>
                 </div>
@@ -664,7 +664,7 @@ export default function CustomerTransactionsPage() {
                 <button
                   type="button"
                   onClick={() => setSelectedTransaction(null)}
-                  className="rounded-lg p-1.5 text-gray-400 hover:bg-gray-100"
+                  className="rounded-lg p-1.5 text-ui-ink-subtle hover:bg-ui-elevated"
                 >
                   <X size={18} />
                 </button>
@@ -688,7 +688,7 @@ export default function CustomerTransactionsPage() {
               <button
                 type="button"
                 onClick={() => setSelectedTransaction(null)}
-                className="mt-6 w-full rounded-xl border border-gray-200 py-2.5 text-xs font-semibold text-gray-600 transition hover:bg-gray-50"
+                className="mt-6 w-full rounded-xl border border-ui-border py-2.5 text-xs font-semibold text-ui-secondary transition hover:bg-ui-subtle"
               >
                 Close Record
               </button>
@@ -714,31 +714,31 @@ function SummaryCard({
   color: "blue" | "green" | "purple" | "amber";
 }) {
   const colors = {
-    blue: "bg-blue-50 text-[#3F72AF]",
-    green: "bg-emerald-50 text-emerald-600",
-    purple: "bg-purple-50 text-purple-600",
-    amber: "bg-amber-50 text-amber-600",
+    blue: "bg-ui-info-bg text-ui-info-fg",
+    green: "bg-ui-success-bg text-ui-success-fg",
+    purple: "bg-ui-purple-bg text-ui-purple-fg",
+    amber: "bg-ui-warning-bg text-ui-warning-fg",
   };
 
   return (
-    <div className="rounded-2xl border border-[#DBE2EF] bg-white p-5 shadow-sm">
+    <div className="rounded-2xl border border-ui-border bg-ui-card p-5 shadow-sm">
       <div className={`inline-flex rounded-xl p-3 ${colors[color]}`}>
         {icon}
       </div>
 
-      <p className="mt-4 text-xs text-[#6B7280]">{label}</p>
-      <h3 className="mt-1 text-2xl font-bold text-[#112D4E]">{value}</h3>
-      <p className="mt-1 text-xs text-[#9CA3AF]">{description}</p>
+      <p className="mt-4 text-xs text-ui-muted">{label}</p>
+      <h3 className="mt-1 text-2xl font-bold text-ui-primary">{value}</h3>
+      <p className="mt-1 text-xs text-ui-ink-subtle">{description}</p>
     </div>
   );
 }
 
 function StatusBadge({ status }: { status: TransactionStatus }) {
   const styles: Record<TransactionStatus, string> = {
-    Completed: "bg-emerald-50 text-emerald-700",
-    Pending: "bg-amber-50 text-amber-700",
-    Rejected: "bg-red-50 text-red-700",
-    Failed: "bg-rose-50 text-rose-700",
+    Completed: "bg-ui-success-bg text-ui-success-fg",
+    Pending: "bg-ui-warning-bg text-ui-warning-fg",
+    Rejected: "bg-ui-error-bg text-ui-error-fg",
+    Failed: "bg-ui-error-bg text-ui-error-fg",
   };
 
   return (
@@ -759,9 +759,9 @@ function StatusBadge({ status }: { status: TransactionStatus }) {
 
 function DetailRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-start justify-between gap-4 border-b border-gray-100 pb-2.5 text-xs">
-      <span className="text-gray-500">{label}</span>
-      <span className="font-semibold text-[#112D4E] text-right">{value}</span>
+    <div className="flex items-start justify-between gap-4 border-b border-ui-border-subtle pb-2.5 text-xs">
+      <span className="text-ui-muted">{label}</span>
+      <span className="font-semibold text-ui-primary text-right">{value}</span>
     </div>
   );
 }

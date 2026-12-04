@@ -93,38 +93,38 @@ export default function NewCustomerPage() {
 
   if (registeredCustomer) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F9F7F7] px-4 py-10">
-        <div className="w-full max-w-md rounded-3xl border border-[#DBE2EF] bg-white p-8 text-center shadow-sm">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-50 text-green-600">
+      <div className="flex min-h-screen items-center justify-center bg-ui-page px-4 py-10">
+        <div className="w-full max-w-md rounded-3xl border border-ui-border bg-ui-card p-8 text-center shadow-sm">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-ui-success-bg text-ui-success-fg">
             <CheckCircle2 size={34} />
           </div>
 
-          <h1 className="mt-5 text-2xl font-bold text-[#112D4E]">
+          <h1 className="mt-5 text-2xl font-bold text-ui-primary">
             Customer Registered!
           </h1>
 
-          <p className="mt-3 text-sm leading-6 text-gray-600">
+          <p className="mt-3 text-sm leading-6 text-ui-secondary">
             <strong>{registeredCustomer.name}</strong> ({registeredCustomer.email}) has been successfully saved to Trustora Bank&apos;s customer directory.
           </p>
 
-          <div className="mt-5 rounded-2xl bg-gray-50 p-4 text-left text-xs space-y-1.5 text-gray-600 border border-gray-100">
-            <p><span className="font-semibold text-[#112D4E]">Name:</span> {registeredCustomer.name}</p>
-            <p><span className="font-semibold text-[#112D4E]">Email:</span> {registeredCustomer.email}</p>
-            <p><span className="font-semibold text-[#112D4E]">Phone:</span> {registeredCustomer.phone}</p>
-            <p><span className="font-semibold text-[#112D4E]">Status:</span> Active (KYC Pending)</p>
+          <div className="mt-5 rounded-2xl bg-ui-subtle p-4 text-left text-xs space-y-1.5 text-ui-secondary border border-ui-border-subtle">
+            <p><span className="font-semibold text-ui-primary">Name:</span> {registeredCustomer.name}</p>
+            <p><span className="font-semibold text-ui-primary">Email:</span> {registeredCustomer.email}</p>
+            <p><span className="font-semibold text-ui-primary">Phone:</span> {registeredCustomer.phone}</p>
+            <p><span className="font-semibold text-ui-primary">Status:</span> Active (KYC Pending)</p>
           </div>
 
           <div className="mt-7 flex flex-col gap-3">
             <button
               onClick={() => router.push("/dashboard/bankStaff/customers")}
-              className="rounded-xl bg-[#172554] px-5 py-3 text-sm font-semibold text-white hover:bg-[#112D4E] transition shadow-sm"
+              className="rounded-xl bg-ui-btn-navy px-5 py-3 text-sm font-semibold text-white hover:bg-ui-btn-navy-hover transition shadow-sm"
             >
               Back to Customers Directory
             </button>
 
             <button
               onClick={handleReset}
-              className="rounded-xl border border-gray-200 px-5 py-3 text-sm font-semibold text-[#112D4E] hover:bg-gray-50 transition"
+              className="rounded-xl border border-ui-border px-5 py-3 text-sm font-semibold text-ui-primary hover:bg-ui-subtle transition"
             >
               Register Another Customer
             </button>
@@ -135,34 +135,34 @@ export default function NewCustomerPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F9F7F7] px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-ui-page px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-4xl space-y-7">
 
         {/* Header */}
         <div>
           <Link
             href="/dashboard/bankStaff/customers"
-            className="mb-5 inline-flex items-center gap-2 text-sm font-medium text-[#3F72AF] hover:text-[#112D4E]"
+            className="mb-5 inline-flex items-center gap-2 text-sm font-medium text-ui-brand hover:text-ui-primary"
           >
             <ArrowLeft size={17} />
             Back to Customers
           </Link>
 
-          <p className="text-sm font-medium text-[#3F72AF]">
+          <p className="text-sm font-medium text-ui-brand">
             BANKING STAFF / CUSTOMERS / NEW
           </p>
 
-          <h1 className="mt-2 text-2xl font-bold text-[#112D4E] sm:text-3xl">
+          <h1 className="mt-2 text-2xl font-bold text-ui-primary sm:text-3xl">
             Register New Customer
           </h1>
 
-          <p className="mt-2 text-sm text-gray-500">
+          <p className="mt-2 text-sm text-ui-muted">
             Enter the customer&apos;s personal and identity information to create an active customer profile.
           </p>
         </div>
 
         {error && (
-          <div className="flex items-center gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 text-red-700">
+          <div className="flex items-center gap-3 rounded-2xl border border-ui-error-border bg-ui-error-bg p-4 text-ui-error-fg">
             <AlertCircle size={20} className="shrink-0" />
             <p className="text-sm font-medium">{error}</p>
           </div>
@@ -171,17 +171,17 @@ export default function NewCustomerPage() {
         <form onSubmit={handleSubmit} className="space-y-6">
 
           {/* Personal Information */}
-          <section className="rounded-2xl border border-[#DBE2EF] bg-white p-5 shadow-sm sm:p-7">
+          <section className="rounded-2xl border border-ui-border bg-ui-card p-5 shadow-sm sm:p-7">
             <div className="mb-6 flex items-center gap-3">
-              <div className="rounded-xl bg-[#DBE2EF]/50 p-2.5 text-[#3F72AF]">
+              <div className="rounded-xl bg-ui-info-bg p-2.5 text-ui-info-fg">
                 <UserRound size={21} />
               </div>
 
               <div>
-                <h2 className="font-bold text-[#112D4E]">
+                <h2 className="font-bold text-ui-primary">
                   Personal Information
                 </h2>
-                <p className="mt-1 text-xs text-gray-500">
+                <p className="mt-1 text-xs text-ui-muted">
                   Basic customer details
                 </p>
               </div>
@@ -196,7 +196,7 @@ export default function NewCustomerPage() {
                   required
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none transition focus:border-[#3F72AF]"
+                  className="w-full rounded-xl border bg-ui-input text-ui-primary placeholder:text-ui-placeholder border-ui-border px-4 py-2.5 text-sm outline-none transition focus:border-ui-input-focus"
                 />
               </FormField>
 
@@ -208,7 +208,7 @@ export default function NewCustomerPage() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none transition focus:border-[#3F72AF]"
+                  className="w-full rounded-xl border bg-ui-input text-ui-primary placeholder:text-ui-placeholder border-ui-border px-4 py-2.5 text-sm outline-none transition focus:border-ui-input-focus"
                 />
               </FormField>
 
@@ -220,7 +220,7 @@ export default function NewCustomerPage() {
                   required
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none transition focus:border-[#3F72AF]"
+                  className="w-full rounded-xl border bg-ui-input text-ui-primary placeholder:text-ui-placeholder border-ui-border px-4 py-2.5 text-sm outline-none transition focus:border-ui-input-focus"
                 />
               </FormField>
 
@@ -230,7 +230,7 @@ export default function NewCustomerPage() {
                   type="date"
                   value={dateOfBirth}
                   onChange={(e) => setDateOfBirth(e.target.value)}
-                  className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none transition focus:border-[#3F72AF]"
+                  className="w-full rounded-xl border bg-ui-input text-ui-primary placeholder:text-ui-placeholder border-ui-border px-4 py-2.5 text-sm outline-none transition focus:border-ui-input-focus"
                 />
               </FormField>
 
@@ -241,7 +241,7 @@ export default function NewCustomerPage() {
                   placeholder="e.g. Software Engineer, Business Owner"
                   value={occupation}
                   onChange={(e) => setOccupation(e.target.value)}
-                  className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none transition focus:border-[#3F72AF]"
+                  className="w-full rounded-xl border bg-ui-input text-ui-primary placeholder:text-ui-placeholder border-ui-border px-4 py-2.5 text-sm outline-none transition focus:border-ui-input-focus"
                 />
               </FormField>
 
@@ -253,24 +253,24 @@ export default function NewCustomerPage() {
                   required
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
-                  className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none transition focus:border-[#3F72AF]"
+                  className="w-full rounded-xl border bg-ui-input text-ui-primary placeholder:text-ui-placeholder border-ui-border px-4 py-2.5 text-sm outline-none transition focus:border-ui-input-focus"
                 />
               </FormField>
             </div>
           </section>
 
           {/* Identity Information */}
-          <section className="rounded-2xl border border-[#DBE2EF] bg-white p-5 shadow-sm sm:p-7">
+          <section className="rounded-2xl border border-ui-border bg-ui-card p-5 shadow-sm sm:p-7">
             <div className="mb-6 flex items-center gap-3">
-              <div className="rounded-xl bg-[#DBE2EF]/50 p-2.5 text-[#3F72AF]">
+              <div className="rounded-xl bg-ui-info-bg p-2.5 text-ui-info-fg">
                 <CreditCard size={21} />
               </div>
 
               <div>
-                <h2 className="font-bold text-[#112D4E]">
+                <h2 className="font-bold text-ui-primary">
                   Identity Information
                 </h2>
-                <p className="mt-1 text-xs text-gray-500">
+                <p className="mt-1 text-xs text-ui-muted">
                   Customer identity verification details
                 </p>
               </div>
@@ -283,7 +283,7 @@ export default function NewCustomerPage() {
                   required
                   value={identityType}
                   onChange={(e) => setIdentityType(e.target.value)}
-                  className="w-full rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm outline-none transition focus:border-[#3F72AF]"
+                  className="w-full rounded-xl border border-ui-border bg-ui-input px-4 py-2.5 text-sm outline-none transition focus:border-ui-input-focus"
                 >
                   <option value="national-id">National ID</option>
                   <option value="passport">Passport</option>
@@ -299,24 +299,24 @@ export default function NewCustomerPage() {
                   required
                   value={identityNumber}
                   onChange={(e) => setIdentityNumber(e.target.value)}
-                  className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none transition focus:border-[#3F72AF]"
+                  className="w-full rounded-xl border bg-ui-input text-ui-primary placeholder:text-ui-placeholder border-ui-border px-4 py-2.5 text-sm outline-none transition focus:border-ui-input-focus"
                 />
               </FormField>
             </div>
           </section>
 
           {/* Notice */}
-          <div className="flex gap-3 rounded-2xl border border-blue-100 bg-blue-50 p-4">
+          <div className="flex gap-3 rounded-2xl border border-ui-info-border bg-ui-info-bg p-4">
             <ShieldCheck
               size={22}
-              className="shrink-0 text-[#3F72AF]"
+              className="shrink-0 text-ui-brand"
             />
 
             <div>
-              <h3 className="text-sm font-semibold text-[#112D4E]">
+              <h3 className="text-sm font-semibold text-ui-primary">
                 KYC Verification Notice
               </h3>
-              <p className="mt-1 text-xs leading-5 text-gray-600">
+              <p className="mt-1 text-xs leading-5 text-ui-secondary">
                 Registering a customer here creates an active customer account in the system with KYC Status set to Pending. The customer will immediately be available for bank account opening.
               </p>
             </div>
@@ -326,7 +326,7 @@ export default function NewCustomerPage() {
           <div className="flex flex-col-reverse justify-end gap-3 sm:flex-row">
             <Link
               href="/dashboard/bankStaff/customers"
-              className="rounded-xl border border-gray-200 bg-white px-6 py-3 text-center text-sm font-semibold text-gray-600 hover:bg-gray-50"
+              className="rounded-xl border border-ui-border bg-ui-card px-6 py-3 text-center text-sm font-semibold text-ui-secondary hover:bg-ui-subtle"
             >
               Cancel
             </Link>
@@ -334,7 +334,7 @@ export default function NewCustomerPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#172554] px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#112D4E] disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-ui-btn-navy px-7 py-3 text-sm font-semibold text-white transition hover:bg-ui-btn-navy-hover disabled:opacity-50"
             >
               {isSubmitting ? (
                 <>
@@ -363,9 +363,9 @@ function FormField({
 }) {
   return (
     <div>
-      <label className="mb-2 block text-sm font-medium text-[#112D4E]">
+      <label className="mb-2 block text-sm font-medium text-ui-primary">
         {label}
-        {required && <span className="ml-1 text-red-500">*</span>}
+        {required && <span className="ml-1 text-ui-error-fg">*</span>}
       </label>
       {children}
     </div>

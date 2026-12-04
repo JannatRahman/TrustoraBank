@@ -94,9 +94,9 @@ const formatDate = (date: string) =>
 
 function StatusBadge({ status }: { status: LoanStatus }) {
   const styles: Record<LoanStatus, string> = {
-    Pending: "bg-amber-50 text-amber-700",
-    Approved: "bg-emerald-50 text-emerald-700",
-    Rejected: "bg-rose-50 text-rose-700",
+    Pending: "bg-ui-warning-bg text-ui-warning-fg",
+    Approved: "bg-ui-success-bg text-ui-success-fg",
+    Rejected: "bg-ui-error-bg text-ui-error-fg",
   };
 
   return (
@@ -115,9 +115,9 @@ function StatusBadge({ status }: { status: LoanStatus }) {
 
 function RepaymentBadge({ status }: { status: Repayment["status"] }) {
   const styles = {
-    Paid: "bg-emerald-50 text-emerald-700",
-    Pending: "bg-amber-50 text-amber-700",
-    Overdue: "bg-rose-50 text-rose-700",
+    Paid: "bg-ui-success-bg text-ui-success-fg",
+    Pending: "bg-ui-warning-bg text-ui-warning-fg",
+    Overdue: "bg-ui-error-bg text-ui-error-fg",
   };
 
   return (
@@ -259,32 +259,32 @@ export default function AdminLoanManagementPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F9F7F7] p-4 sm:p-6 lg:p-8">
+    <div className="min-h-screen bg-ui-page p-4 sm:p-6 lg:p-8">
       <div className="mx-auto max-w-7xl space-y-7">
 
         {/* Header */}
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="mb-1 text-sm font-semibold uppercase tracking-[0.15em] text-[#3F72AF]">
+            <p className="mb-1 text-sm font-semibold uppercase tracking-[0.15em] text-ui-brand">
               Administration / Loan Management
             </p>
-            <h1 className="text-2xl font-bold text-[#112D4E] sm:text-3xl">
+            <h1 className="text-2xl font-bold text-ui-primary sm:text-3xl">
               Loan Management
             </h1>
-            <p className="mt-2 text-sm text-[#6B7280]">
+            <p className="mt-2 text-sm text-ui-muted">
               Review loan applications, manage decisions, and monitor repayments.
             </p>
           </div>
 
-          <div className="flex items-center gap-2 rounded-xl border border-[#DBE2EF] bg-white px-4 py-3 text-sm text-[#6B7280]">
-            <ShieldCheck size={17} className="text-[#3F72AF]" />
+          <div className="flex items-center gap-2 rounded-xl border border-ui-border bg-ui-card px-4 py-3 text-sm text-ui-muted">
+            <ShieldCheck size={17} className="text-ui-brand" />
             Administrator Access
           </div>
         </div>
 
         {/* Notice */}
         {notice && (
-          <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700">
+          <div className="flex items-center gap-2 rounded-xl border border-ui-success-border bg-ui-success-bg px-4 py-3 text-sm font-medium text-ui-success-fg">
             <CheckCircle2 size={18} />
             {notice}
           </div>
@@ -292,7 +292,7 @@ export default function AdminLoanManagementPage() {
 
         {/* Error Notice */}
         {errorNotice && (
-          <div className="flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700">
+          <div className="flex items-center gap-2 rounded-xl border border-ui-error-border bg-ui-error-bg px-4 py-3 text-sm font-medium text-ui-error-fg">
             <AlertCircle size={18} />
             {errorNotice}
           </div>
@@ -300,75 +300,75 @@ export default function AdminLoanManagementPage() {
 
         {/* KPI Cards */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <div className="rounded-2xl border border-[#DBE2EF] bg-white p-5 shadow-sm">
+          <div className="rounded-2xl border border-ui-border bg-ui-card p-5 shadow-sm">
             <div className="flex items-center justify-between">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-ui-info-bg text-ui-info-fg">
                 <FileText size={21} />
               </div>
-              <span className="text-xs font-medium text-[#9CA3AF]">All applications</span>
+              <span className="text-xs font-medium text-ui-ink-subtle">All applications</span>
             </div>
-            <p className="mt-5 text-2xl font-bold text-[#112D4E]">{loans.length}</p>
-            <p className="mt-1 text-sm text-[#6B7280]">Total Applications</p>
+            <p className="mt-5 text-2xl font-bold text-ui-primary">{loans.length}</p>
+            <p className="mt-1 text-sm text-ui-muted">Total Applications</p>
           </div>
 
-          <div className="rounded-2xl border border-[#DBE2EF] bg-white p-5 shadow-sm">
+          <div className="rounded-2xl border border-ui-border bg-ui-card p-5 shadow-sm">
             <div className="flex items-center justify-between">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-ui-warning-bg text-ui-warning-fg">
                 <Clock size={21} />
               </div>
-              <span className="text-xs font-medium text-amber-600">Needs review</span>
+              <span className="text-xs font-medium text-ui-warning-fg">Needs review</span>
             </div>
-            <p className="mt-5 text-2xl font-bold text-[#112D4E]">{pendingCount}</p>
-            <p className="mt-1 text-sm text-[#6B7280]">Pending Applications</p>
+            <p className="mt-5 text-2xl font-bold text-ui-primary">{pendingCount}</p>
+            <p className="mt-1 text-sm text-ui-muted">Pending Applications</p>
           </div>
 
-          <div className="rounded-2xl border border-[#DBE2EF] bg-white p-5 shadow-sm">
+          <div className="rounded-2xl border border-ui-border bg-ui-card p-5 shadow-sm">
             <div className="flex items-center justify-between">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-ui-success-bg text-ui-success-fg">
                 <CheckCircle2 size={21} />
               </div>
-              <span className="text-xs font-medium text-emerald-600">Accepted</span>
+              <span className="text-xs font-medium text-ui-success-fg">Accepted</span>
             </div>
-            <p className="mt-5 text-2xl font-bold text-[#112D4E]">{approvedCount}</p>
-            <p className="mt-1 text-sm text-[#6B7280]">Approved Loans</p>
+            <p className="mt-5 text-2xl font-bold text-ui-primary">{approvedCount}</p>
+            <p className="mt-1 text-sm text-ui-muted">Approved Loans</p>
           </div>
 
-          <div className="rounded-2xl border border-[#DBE2EF] bg-white p-5 shadow-sm">
+          <div className="rounded-2xl border border-ui-border bg-ui-card p-5 shadow-sm">
             <div className="flex items-center justify-between">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-ui-indigo-bg text-ui-indigo-fg">
                 <Wallet size={21} />
               </div>
-              <span className="text-xs font-medium text-[#9CA3AF]">Approved amount</span>
+              <span className="text-xs font-medium text-ui-ink-subtle">Approved amount</span>
             </div>
-            <p className="mt-5 text-2xl font-bold text-[#112D4E]">
+            <p className="mt-5 text-2xl font-bold text-ui-primary">
               {formatMoney(totalLoanAmount)}
             </p>
-            <p className="mt-1 text-sm text-[#6B7280]">Total Approved Value</p>
+            <p className="mt-1 text-sm text-ui-muted">Total Approved Value</p>
           </div>
         </div>
 
         {/* Loan Applications */}
-        <section className="overflow-hidden rounded-2xl border border-[#DBE2EF] bg-white shadow-sm">
-          <div className="border-b border-[#DBE2EF] p-5 sm:p-6">
+        <section className="overflow-hidden rounded-2xl border border-ui-border bg-ui-card shadow-sm">
+          <div className="border-b border-ui-border p-5 sm:p-6">
             <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
               <div>
-                <h2 className="text-lg font-bold text-[#112D4E]">
+                <h2 className="text-lg font-bold text-ui-primary">
                   Loan Applications
                 </h2>
-                <p className="mt-1 text-xs text-[#6B7280]">
+                <p className="mt-1 text-xs text-ui-muted">
                   Review and manage customer loan requests.
                 </p>
               </div>
 
               <div className="flex flex-col gap-3 sm:flex-row">
                 <div className="relative">
-                  <Search size={17} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
+                  <Search size={17} className="absolute left-3 top-1/2 -translate-y-1/2 text-ui-ink-subtle" />
                   <input
                     type="text"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Search customer or loan ID..."
-                    className="h-11 w-full rounded-xl border border-[#DBE2EF] bg-white pl-10 pr-4 text-sm text-[#112D4E] outline-none focus:border-[#3F72AF] sm:w-64"
+                    className="h-11 w-full rounded-xl border border-ui-input-border bg-ui-input pl-10 pr-4 text-sm text-ui-primary outline-none focus:border-ui-input-focus sm:w-64"
                   />
                 </div>
 
@@ -376,21 +376,21 @@ export default function AdminLoanManagementPage() {
                   <select
                     value={statusFilter}
                     onChange={(e) => setStatusFilter(e.target.value)}
-                    className="h-11 w-full appearance-none rounded-xl border border-[#DBE2EF] bg-white pl-4 pr-9 text-sm text-[#112D4E] outline-none focus:border-[#3F72AF] sm:w-36"
+                    className="h-11 w-full appearance-none rounded-xl border border-ui-input-border bg-ui-input pl-4 pr-9 text-sm text-ui-primary outline-none focus:border-ui-input-focus sm:w-36"
                   >
                     <option value="All">All Status</option>
                     <option value="Pending">Pending</option>
                     <option value="Approved">Approved</option>
                     <option value="Rejected">Rejected</option>
                   </select>
-                  <ChevronDown size={15} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#6B7280]" />
+                  <ChevronDown size={15} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-ui-muted" />
                 </div>
 
                 <div className="relative">
                   <select
                     value={typeFilter}
                     onChange={(e) => setTypeFilter(e.target.value)}
-                    className="h-11 w-full appearance-none rounded-xl border border-[#DBE2EF] bg-white pl-4 pr-9 text-sm text-[#112D4E] outline-none focus:border-[#3F72AF] sm:w-44"
+                    className="h-11 w-full appearance-none rounded-xl border border-ui-input-border bg-ui-input pl-4 pr-9 text-sm text-ui-primary outline-none focus:border-ui-input-focus sm:w-44"
                   >
                     <option value="All">All Loan Types</option>
                     <option value="Personal Loan">Personal</option>
@@ -398,7 +398,7 @@ export default function AdminLoanManagementPage() {
                     <option value="Business Loan">Business</option>
                     <option value="Education Loan">Education</option>
                   </select>
-                  <ChevronDown size={15} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#6B7280]" />
+                  <ChevronDown size={15} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-ui-muted" />
                 </div>
               </div>
             </div>
@@ -407,8 +407,8 @@ export default function AdminLoanManagementPage() {
           {/* Table */}
           <div className="overflow-x-auto">
             <table className="w-full min-w-[950px] text-left">
-              <thead className="bg-[#F9FAFB]">
-                <tr className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
+              <thead className="bg-ui-subtle">
+                <tr className="text-xs font-semibold uppercase tracking-wider text-ui-muted">
                   <th className="px-6 py-4">Application</th>
                   <th className="px-6 py-4">Customer</th>
                   <th className="px-6 py-4">Loan Type</th>
@@ -419,39 +419,39 @@ export default function AdminLoanManagementPage() {
                 </tr>
               </thead>
 
-              <tbody className="divide-y divide-[#DBE2EF]">
+              <tbody className="divide-y divide-ui-border">
                 {isLoading ? (
                   <tr>
                     <td colSpan={7} className="px-6 py-14 text-center">
-                      <Loader2 size={30} className="mx-auto animate-spin text-[#3F72AF]" />
-                      <p className="mt-3 text-sm font-semibold text-[#112D4E]">
+                      <Loader2 size={30} className="mx-auto animate-spin text-ui-brand" />
+                      <p className="mt-3 text-sm font-semibold text-ui-primary">
                         Loading loan applications...
                       </p>
                     </td>
                   </tr>
                 ) : filteredLoans.length > 0 ? (
                   filteredLoans.map((loan) => (
-                    <tr key={loan.id} className="transition hover:bg-[#F9FAFB]">
+                    <tr key={loan.id} className="transition hover:bg-ui-subtle">
                       <td className="px-6 py-4">
-                        <p className="text-sm font-semibold text-[#112D4E]">{loan.id}</p>
-                        <p className="mt-1 text-xs text-[#9CA3AF]">{loan.customerId}</p>
+                        <p className="text-sm font-semibold text-ui-primary">{loan.id}</p>
+                        <p className="mt-1 text-xs text-ui-ink-subtle">{loan.customerId}</p>
                       </td>
 
                       <td className="px-6 py-4">
-                        <p className="text-sm font-semibold text-[#112D4E]">{loan.customer}</p>
-                        <p className="mt-1 text-xs text-[#9CA3AF]">{loan.email}</p>
+                        <p className="text-sm font-semibold text-ui-primary">{loan.customer}</p>
+                        <p className="mt-1 text-xs text-ui-ink-subtle">{loan.email}</p>
                       </td>
 
                       <td className="px-6 py-4">
-                        <span className="text-sm text-[#4B5563]">{loan.type}</span>
+                        <span className="text-sm text-ui-secondary">{loan.type}</span>
                       </td>
 
                       <td className="px-6 py-4">
-                        <p className="text-sm font-semibold text-[#112D4E]">{formatMoney(loan.amount)}</p>
-                        <p className="mt-1 text-xs text-[#9CA3AF]">{loan.interestRate}% interest</p>
+                        <p className="text-sm font-semibold text-ui-primary">{formatMoney(loan.amount)}</p>
+                        <p className="mt-1 text-xs text-ui-ink-subtle">{loan.interestRate}% interest</p>
                       </td>
 
-                      <td className="px-6 py-4 text-sm text-[#4B5563]">
+                      <td className="px-6 py-4 text-sm text-ui-secondary">
                         {formatDate(loan.applicationDate)}
                       </td>
 
@@ -463,7 +463,7 @@ export default function AdminLoanManagementPage() {
                         <button
                           type="button"
                           onClick={() => openDetails(loan)}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-[#DBE2EF] px-3 py-2 text-xs font-semibold text-[#3F72AF] transition hover:border-[#3F72AF] hover:bg-blue-50"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-ui-border px-3 py-2 text-xs font-semibold text-ui-info-fg transition hover:border-ui-input-focus hover:bg-ui-elevated"
                         >
                           <Eye size={15} />
                           Review
@@ -474,11 +474,11 @@ export default function AdminLoanManagementPage() {
                 ) : (
                   <tr>
                     <td colSpan={7} className="px-6 py-14 text-center">
-                      <FileText size={30} className="mx-auto text-[#9CA3AF]" />
-                      <p className="mt-3 text-sm font-semibold text-[#112D4E]">
+                      <FileText size={30} className="mx-auto text-ui-ink-subtle" />
+                      <p className="mt-3 text-sm font-semibold text-ui-primary">
                         No loan applications found
                       </p>
-                      <p className="mt-1 text-xs text-[#6B7280]">
+                      <p className="mt-1 text-xs text-ui-muted">
                         Try changing your search or filters.
                       </p>
                     </td>
@@ -488,7 +488,7 @@ export default function AdminLoanManagementPage() {
             </table>
           </div>
 
-          <div className="flex flex-col justify-between gap-2 border-t border-[#DBE2EF] px-6 py-4 text-xs text-[#6B7280] sm:flex-row sm:items-center">
+          <div className="flex flex-col justify-between gap-2 border-t border-ui-border px-6 py-4 text-xs text-ui-muted sm:flex-row sm:items-center">
             <span>
               Showing {filteredLoans.length} of {loans.length} applications
             </span>
@@ -496,7 +496,7 @@ export default function AdminLoanManagementPage() {
           </div>
         </section>
 
-        <p className="text-center text-xs text-[#9CA3AF]">
+        <p className="text-center text-xs text-ui-ink-subtle">
           Trustora Bank Administration Portal. All loan approvals and rejections are permanently recorded in the database.
         </p>
       </div>
@@ -504,19 +504,19 @@ export default function AdminLoanManagementPage() {
       {/* Application Details Modal */}
       {selectedLoan && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#112D4E]/50 p-3 sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-ui-backdrop p-3 sm:p-6"
           onClick={() => setSelectedLoan(null)}
         >
           <div
-            className="my-auto w-full max-w-3xl overflow-hidden rounded-2xl bg-white shadow-2xl"
+            className="my-auto w-full max-w-3xl overflow-hidden rounded-2xl bg-ui-card shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between border-b border-[#DBE2EF] p-5 sm:p-6">
+            <div className="flex items-start justify-between border-b border-ui-border p-5 sm:p-6">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#3F72AF]">
+                <p className="text-xs font-semibold uppercase tracking-wider text-ui-brand">
                   Loan Application Review
                 </p>
-                <h2 className="mt-1 text-xl font-bold text-[#112D4E]">
+                <h2 className="mt-1 text-xl font-bold text-ui-primary">
                   {selectedLoan.id}
                 </h2>
                 <div className="mt-2">
@@ -527,7 +527,7 @@ export default function AdminLoanManagementPage() {
               <button
                 type="button"
                 onClick={() => setSelectedLoan(null)}
-                className="rounded-lg p-2 text-[#6B7280] transition hover:bg-[#F9F7F7] hover:text-[#112D4E]"
+                className="rounded-lg p-2 text-ui-muted transition hover:bg-ui-subtle hover:text-ui-primary"
                 aria-label="Close modal"
               >
                 <X size={20} />
@@ -535,14 +535,14 @@ export default function AdminLoanManagementPage() {
             </div>
 
             {/* Tabs */}
-            <div className="flex border-b border-[#DBE2EF] px-5 sm:px-6">
+            <div className="flex border-b border-ui-border px-5 sm:px-6">
               <button
                 type="button"
                 onClick={() => setActiveTab("details")}
                 className={`flex items-center gap-2 border-b-2 px-4 py-3 text-sm font-semibold transition ${
                   activeTab === "details"
-                    ? "border-[#3F72AF] text-[#3F72AF]"
-                    : "border-transparent text-[#6B7280] hover:text-[#112D4E]"
+                    ? "border-ui-input-focus text-ui-brand"
+                    : "border-transparent text-ui-muted hover:text-ui-primary"
                 }`}
               >
                 <FileText size={16} />
@@ -554,8 +554,8 @@ export default function AdminLoanManagementPage() {
                 onClick={() => setActiveTab("repayments")}
                 className={`flex items-center gap-2 border-b-2 px-4 py-3 text-sm font-semibold transition ${
                   activeTab === "repayments"
-                    ? "border-[#3F72AF] text-[#3F72AF]"
-                    : "border-transparent text-[#6B7280] hover:text-[#112D4E]"
+                    ? "border-ui-input-focus text-ui-brand"
+                    : "border-transparent text-ui-muted hover:text-ui-primary"
                 }`}
               >
                 <History size={16} />
@@ -567,7 +567,7 @@ export default function AdminLoanManagementPage() {
               {activeTab === "details" ? (
                 <div className="space-y-6">
                   {/* Loan Summary */}
-                  <div className="rounded-xl bg-[#112D4E] p-5 text-white">
+                  <div className="rounded-xl bg-[#112D4E] p-5 text-white dark:border dark:border-ui-border dark:bg-[#0D1E33]">
                     <p className="text-xs text-blue-200">Requested Loan Amount</p>
                     <p className="mt-2 text-3xl font-bold">
                       {formatMoney(selectedLoan.amount)}
@@ -590,65 +590,65 @@ export default function AdminLoanManagementPage() {
 
                   {/* Customer Information */}
                   <div>
-                    <h3 className="mb-3 text-sm font-bold text-[#112D4E]">
+                    <h3 className="mb-3 text-sm font-bold text-ui-primary">
                       Customer Information
                     </h3>
-                    <div className="grid grid-cols-1 gap-4 rounded-xl border border-[#DBE2EF] p-4 sm:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-4 rounded-xl border border-ui-border p-4 sm:grid-cols-2">
                       <div>
-                        <p className="text-xs text-[#9CA3AF]">Full Name</p>
-                        <p className="mt-1 text-sm font-semibold text-[#112D4E]">{selectedLoan.customer}</p>
+                        <p className="text-xs text-ui-ink-subtle">Full Name</p>
+                        <p className="mt-1 text-sm font-semibold text-ui-primary">{selectedLoan.customer}</p>
                       </div>
                       <div>
-                        <p className="text-xs text-[#9CA3AF]">Customer ID</p>
-                        <p className="mt-1 text-sm font-semibold text-[#112D4E]">{selectedLoan.customerId}</p>
+                        <p className="text-xs text-ui-ink-subtle">Customer ID</p>
+                        <p className="mt-1 text-sm font-semibold text-ui-primary">{selectedLoan.customerId}</p>
                       </div>
                       <div>
-                        <p className="text-xs text-[#9CA3AF]">Email Address</p>
-                        <p className="mt-1 break-all text-sm font-semibold text-[#112D4E]">{selectedLoan.email}</p>
+                        <p className="text-xs text-ui-ink-subtle">Email Address</p>
+                        <p className="mt-1 break-all text-sm font-semibold text-ui-primary">{selectedLoan.email}</p>
                       </div>
                       <div>
-                        <p className="text-xs text-[#9CA3AF]">Phone Number</p>
-                        <p className="mt-1 text-sm font-semibold text-[#112D4E]">{selectedLoan.phone}</p>
+                        <p className="text-xs text-ui-ink-subtle">Phone Number</p>
+                        <p className="mt-1 text-sm font-semibold text-ui-primary">{selectedLoan.phone}</p>
                       </div>
                     </div>
                   </div>
 
                   {/* Application Information */}
                   <div>
-                    <h3 className="mb-3 text-sm font-bold text-[#112D4E]">
+                    <h3 className="mb-3 text-sm font-bold text-ui-primary">
                       Application Information
                     </h3>
-                    <div className="grid grid-cols-1 gap-4 rounded-xl border border-[#DBE2EF] p-4 sm:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-4 rounded-xl border border-ui-border p-4 sm:grid-cols-2">
                       <div>
-                        <p className="text-xs text-[#9CA3AF]">Loan Type</p>
-                        <p className="mt-1 text-sm font-semibold text-[#112D4E]">{selectedLoan.type}</p>
+                        <p className="text-xs text-ui-ink-subtle">Loan Type</p>
+                        <p className="mt-1 text-sm font-semibold text-ui-primary">{selectedLoan.type}</p>
                       </div>
                       <div>
-                        <p className="text-xs text-[#9CA3AF]">Application Date</p>
-                        <p className="mt-1 text-sm font-semibold text-[#112D4E]">{formatDate(selectedLoan.applicationDate)}</p>
+                        <p className="text-xs text-ui-ink-subtle">Application Date</p>
+                        <p className="mt-1 text-sm font-semibold text-ui-primary">{formatDate(selectedLoan.applicationDate)}</p>
                       </div>
                       <div>
-                        <p className="text-xs text-[#9CA3AF]">Employment</p>
-                        <p className="mt-1 text-sm font-semibold text-[#112D4E]">{selectedLoan.employment}</p>
+                        <p className="text-xs text-ui-ink-subtle">Employment</p>
+                        <p className="mt-1 text-sm font-semibold text-ui-primary">{selectedLoan.employment}</p>
                       </div>
                       <div>
-                        <p className="text-xs text-[#9CA3AF]">Monthly Income</p>
-                        <p className="mt-1 text-sm font-semibold text-[#112D4E]">{formatMoney(selectedLoan.income)}</p>
+                        <p className="text-xs text-ui-ink-subtle">Monthly Income</p>
+                        <p className="mt-1 text-sm font-semibold text-ui-primary">{formatMoney(selectedLoan.income)}</p>
                       </div>
                       <div className="sm:col-span-2">
-                        <p className="text-xs text-[#9CA3AF]">Assigned Branch</p>
-                        <p className="mt-1 text-sm font-semibold text-[#112D4E]">{selectedLoan.branch}</p>
+                        <p className="text-xs text-ui-ink-subtle">Assigned Branch</p>
+                        <p className="mt-1 text-sm font-semibold text-ui-primary">{selectedLoan.branch}</p>
                       </div>
                       <div className="sm:col-span-2">
-                        <p className="text-xs text-[#9CA3AF]">Loan Purpose</p>
-                        <p className="mt-1 text-sm leading-relaxed text-[#4B5563]">{selectedLoan.purpose}</p>
+                        <p className="text-xs text-ui-ink-subtle">Loan Purpose</p>
+                        <p className="mt-1 text-sm leading-relaxed text-ui-secondary">{selectedLoan.purpose}</p>
                       </div>
                     </div>
                   </div>
 
                   {selectedLoan.status === "Pending" && (
-                    <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
-                      <div className="flex items-start gap-2 text-amber-800">
+                    <div className="rounded-xl border border-ui-warning-border bg-ui-warning-bg p-4">
+                      <div className="flex items-start gap-2 text-ui-warning-fg">
                         <AlertCircle size={18} className="mt-0.5 shrink-0" />
                         <div>
                           <p className="text-sm font-semibold">Decision Required</p>
@@ -664,21 +664,21 @@ export default function AdminLoanManagementPage() {
                 <div>
                   <div className="mb-5 flex items-center justify-between gap-3">
                     <div>
-                      <h3 className="font-bold text-[#112D4E]">Repayment History</h3>
-                      <p className="mt-1 text-xs text-[#6B7280]">
+                      <h3 className="font-bold text-ui-primary">Repayment History</h3>
+                      <p className="mt-1 text-xs text-ui-muted">
                         Recorded installment payments for this loan.
                       </p>
                     </div>
-                    <div className="rounded-lg bg-blue-50 p-2 text-blue-600">
+                    <div className="rounded-lg bg-ui-info-bg p-2 text-ui-info-fg">
                       <History size={20} />
                     </div>
                   </div>
 
                   {selectedLoan.repayments.length > 0 ? (
-                    <div className="overflow-x-auto rounded-xl border border-[#DBE2EF]">
+                    <div className="overflow-x-auto rounded-xl border border-ui-border">
                       <table className="w-full min-w-[520px] text-left">
-                        <thead className="bg-[#F9FAFB]">
-                          <tr className="text-xs font-semibold uppercase text-[#6B7280]">
+                        <thead className="bg-ui-subtle">
+                          <tr className="text-xs font-semibold uppercase text-ui-muted">
                             <th className="px-4 py-3">Payment ID</th>
                             <th className="px-4 py-3">Due Date</th>
                             <th className="px-4 py-3">Amount</th>
@@ -686,13 +686,13 @@ export default function AdminLoanManagementPage() {
                             <th className="px-4 py-3">Status</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#DBE2EF]">
+                        <tbody className="divide-y divide-ui-border">
                           {selectedLoan.repayments.map((repayment) => (
                             <tr key={repayment.id}>
-                              <td className="px-4 py-4 text-xs font-semibold text-[#112D4E]">{repayment.id}</td>
-                              <td className="px-4 py-4 text-xs text-[#4B5563]">{formatDate(repayment.date)}</td>
-                              <td className="px-4 py-4 text-xs font-semibold text-[#112D4E]">{formatMoney(repayment.amount)}</td>
-                              <td className="px-4 py-4 text-xs text-[#4B5563]">{repayment.method}</td>
+                              <td className="px-4 py-4 text-xs font-semibold text-ui-primary">{repayment.id}</td>
+                              <td className="px-4 py-4 text-xs text-ui-secondary">{formatDate(repayment.date)}</td>
+                              <td className="px-4 py-4 text-xs font-semibold text-ui-primary">{formatMoney(repayment.amount)}</td>
+                              <td className="px-4 py-4 text-xs text-ui-secondary">{repayment.method}</td>
                               <td className="px-4 py-4"><RepaymentBadge status={repayment.status} /></td>
                             </tr>
                           ))}
@@ -700,20 +700,20 @@ export default function AdminLoanManagementPage() {
                       </table>
                     </div>
                   ) : (
-                    <div className="rounded-xl border border-dashed border-[#DBE2EF] px-5 py-12 text-center">
-                      <History size={30} className="mx-auto text-[#9CA3AF]" />
-                      <p className="mt-3 text-sm font-semibold text-[#112D4E]">
+                    <div className="rounded-xl border border-dashed border-ui-border px-5 py-12 text-center">
+                      <History size={30} className="mx-auto text-ui-ink-subtle" />
+                      <p className="mt-3 text-sm font-semibold text-ui-primary">
                         No repayment records
                       </p>
-                      <p className="mt-1 text-xs text-[#6B7280]">
+                      <p className="mt-1 text-xs text-ui-muted">
                         No repayment history is available for this application.
                       </p>
                     </div>
                   )}
 
-                  <div className="mt-4 rounded-xl bg-[#F9FAFB] p-4">
-                    <p className="text-xs text-[#6B7280]">Recorded Installments</p>
-                    <p className="mt-1 text-lg font-bold text-[#112D4E]">
+                  <div className="mt-4 rounded-xl bg-ui-subtle p-4">
+                    <p className="text-xs text-ui-muted">Recorded Installments</p>
+                    <p className="mt-1 text-lg font-bold text-ui-primary">
                       {selectedLoan.repayments.length}
                     </p>
                   </div>
@@ -722,11 +722,11 @@ export default function AdminLoanManagementPage() {
             </div>
 
             {/* Modal Actions */}
-            <div className="flex flex-col-reverse justify-between gap-3 border-t border-[#DBE2EF] p-5 sm:flex-row sm:items-center sm:p-6">
+            <div className="flex flex-col-reverse justify-between gap-3 border-t border-ui-border p-5 sm:flex-row sm:items-center sm:p-6">
               <button
                 type="button"
                 onClick={() => setSelectedLoan(null)}
-                className="rounded-xl border border-[#DBE2EF] px-5 py-2.5 text-sm font-semibold text-[#4B5563] transition hover:bg-[#F9F7F7]"
+                className="rounded-xl border border-ui-border px-5 py-2.5 text-sm font-semibold text-ui-secondary transition hover:bg-ui-subtle"
               >
                 Close
               </button>
@@ -741,7 +741,7 @@ export default function AdminLoanManagementPage() {
                         action: "Rejected",
                       })
                     }
-                    className="flex items-center justify-center gap-2 rounded-xl border border-rose-200 px-5 py-2.5 text-sm font-semibold text-rose-600 transition hover:bg-rose-50"
+                    className="flex items-center justify-center gap-2 rounded-xl border border-ui-error-border px-5 py-2.5 text-sm font-semibold text-ui-error-fg transition hover:bg-ui-error-bg"
                   >
                     <XCircle size={17} />
                     Reject Application
@@ -770,17 +770,17 @@ export default function AdminLoanManagementPage() {
       {/* Decision Confirmation Modal */}
       {confirmation && (
         <div
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-[#112D4E]/50 p-4"
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-ui-backdrop p-4"
           onClick={() => setConfirmation(null)}
         >
           <div
-            className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl"
+            className="w-full max-w-md rounded-2xl bg-ui-card p-6 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className={`mx-auto flex h-14 w-14 items-center justify-center rounded-full ${
               confirmation.action === "Approved"
-                ? "bg-emerald-50 text-emerald-600"
-                : "bg-rose-50 text-rose-600"
+                ? "bg-ui-success-bg text-ui-success-fg"
+                : "bg-ui-error-bg text-ui-error-fg"
             }`}>
               {confirmation.action === "Approved" ? (
                 <CheckCircle2 size={28} />
@@ -789,20 +789,20 @@ export default function AdminLoanManagementPage() {
               )}
             </div>
 
-            <h3 className="mt-4 text-center text-lg font-bold text-[#112D4E]">
+            <h3 className="mt-4 text-center text-lg font-bold text-ui-primary">
               {confirmation.action === "Approved"
                 ? "Approve Loan Application?"
                 : "Reject Loan Application?"}
             </h3>
 
-            <p className="mt-2 text-center text-sm leading-relaxed text-[#6B7280]">
+            <p className="mt-2 text-center text-sm leading-relaxed text-ui-muted">
               {confirmation.action === "Approved"
                 ? "Are you sure you want to approve this loan application? This will officially record the approval in the database and advance the loan status."
                 : "Are you sure you want to reject this loan application? This will record the rejection in the database."}
             </p>
 
             {errorNotice && (
-              <p className="mt-3 rounded-xl bg-rose-50 p-2.5 text-center text-xs font-semibold text-rose-700">
+              <p className="mt-3 rounded-xl bg-ui-error-bg p-2.5 text-center text-xs font-semibold text-ui-error-fg">
                 {errorNotice}
               </p>
             )}
@@ -812,7 +812,7 @@ export default function AdminLoanManagementPage() {
                 type="button"
                 onClick={() => setConfirmation(null)}
                 disabled={isSubmittingDecision}
-                className="flex-1 rounded-xl border border-[#DBE2EF] px-4 py-3 text-sm font-semibold text-[#4B5563] hover:bg-[#F9F7F7] disabled:opacity-50"
+                className="flex-1 rounded-xl border border-ui-border px-4 py-3 text-sm font-semibold text-ui-secondary hover:bg-ui-subtle disabled:opacity-50"
               >
                 Cancel
               </button>

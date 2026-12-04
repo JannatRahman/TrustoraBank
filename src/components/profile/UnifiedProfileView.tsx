@@ -108,8 +108,15 @@ export default function UnifiedProfileView({ role }: UnifiedProfileProps) {
         setAddress(u.address || "");
         if (u.preferences) {
           if (u.preferences.theme) {
-            setTheme(u.preferences.theme);
-            setGlobalTheme(u.preferences.theme);
+            const hasLocalTheme =
+              typeof window !== "undefined" &&
+              Boolean(localStorage.getItem("trustora-theme"));
+            if (!hasLocalTheme) {
+              setTheme(u.preferences.theme);
+              setGlobalTheme(u.preferences.theme);
+            } else {
+              setTheme(currentGlobalTheme);
+            }
           }
           setNotifications((prev) => ({
             ...prev,
@@ -326,7 +333,7 @@ export default function UnifiedProfileView({ role }: UnifiedProfileProps) {
     customer: {
       portalTitle: "Customer Banking Portal",
       roleBadge: "Verified Bank Customer",
-      badgeColor: "bg-blue-50 text-[#3F72AF] border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800",
+      badgeColor: "bg-ui-info-bg text-ui-info-fg border-ui-info-border",
       accentGrad: "from-[#112D4E] via-[#1D4168] to-[#3F72AF]",
       tagline: "Manage your personal banking profile, financial security, and notifications.",
       idLabel: "Customer Account ID",
@@ -336,7 +343,7 @@ export default function UnifiedProfileView({ role }: UnifiedProfileProps) {
     "banking-staff": {
       portalTitle: "Banking Operations Portal",
       roleBadge: "Authorized Operations Officer",
-      badgeColor: "bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800",
+      badgeColor: "bg-ui-teal-bg text-ui-teal-fg border-ui-teal-border",
       accentGrad: "from-[#0F243A] via-[#113C5E] to-[#1E6B7B]",
       tagline: "Manage your banking staff credentials, operational clearance, and system preferences.",
       idLabel: "Staff Officer Badge ID",
@@ -346,7 +353,7 @@ export default function UnifiedProfileView({ role }: UnifiedProfileProps) {
     admin: {
       portalTitle: "Executive Administration Portal",
       roleBadge: "System Executive Administrator",
-      badgeColor: "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800",
+      badgeColor: "bg-ui-indigo-bg text-ui-indigo-fg border-ui-indigo-border",
       accentGrad: "from-[#091524] via-[#112D4E] to-[#4338CA]",
       tagline: "Manage platform administration credentials, master governance, and security directives.",
       idLabel: "Administrator UUID",
@@ -356,7 +363,7 @@ export default function UnifiedProfileView({ role }: UnifiedProfileProps) {
   }[role] || {
     portalTitle: "Digital Banking Portal",
     roleBadge: "Account Holder",
-    badgeColor: "bg-blue-50 text-[#3F72AF] border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800",
+    badgeColor: "bg-ui-info-bg text-ui-info-fg border-ui-info-border",
     accentGrad: "from-[#112D4E] via-[#1D4168] to-[#3F72AF]",
     tagline: "Manage your profile, preferences, and account security.",
     idLabel: "User ID",
@@ -366,12 +373,12 @@ export default function UnifiedProfileView({ role }: UnifiedProfileProps) {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3">
-        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-[#3F72AF] shadow-xs">
+      <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 bg-ui-page-alt">
+        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-ui-info-bg text-ui-brand shadow-xs">
           <Loader2 className="animate-spin" size={24} />
         </div>
-        <p className="text-sm font-medium text-[#112D4E]">Loading your profile...</p>
-        <p className="text-xs text-gray-500">Retrieving encrypted credentials from Trustora Core</p>
+        <p className="text-sm font-medium text-ui-primary">Loading your profile...</p>
+        <p className="text-xs text-ui-muted">Retrieving encrypted credentials from Trustora Core</p>
       </div>
     );
   }
@@ -388,28 +395,28 @@ export default function UnifiedProfileView({ role }: UnifiedProfileProps) {
     : "TB";
 
   return (
-    <div className="min-h-screen bg-[#F8FAFD] pb-12 pt-6 sm:pb-16 sm:pt-8">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
+    <div className="min-h-screen bg-ui-page-alt pb-12 pt-6 sm:pb-16 sm:pt-8">
+      <div className="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
         
         {/* Top Breadcrumb & Page Title */}
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#3F72AF]">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ui-brand">
               <span>{roleConfig.portalTitle}</span>
-              <span className="text-gray-300">•</span>
-              <span className="text-gray-500">Security & Credentials</span>
+              <span className="text-ui-border-strong">•</span>
+              <span className="text-ui-muted">Security & Credentials</span>
             </div>
-            <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-[#112D4E] sm:text-3xl">
+            <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-ui-primary sm:text-3xl">
               Profile & Account Settings
             </h1>
-            <p className="mt-1 text-xs sm:text-sm text-gray-500">
+            <p className="mt-1 text-xs sm:text-sm text-ui-muted">
               {roleConfig.tagline}
             </p>
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50/80 px-3 py-1 text-xs font-semibold text-emerald-700 shadow-xs">
-              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-ui-success-border bg-ui-success-bg px-3 py-1 text-xs font-semibold text-ui-success-fg shadow-xs">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
               Status: {profile?.status || "ACTIVE"}
             </span>
           </div>
@@ -417,15 +424,15 @@ export default function UnifiedProfileView({ role }: UnifiedProfileProps) {
 
         {/* Feedback Banners */}
         {successMessage && (
-          <div className="flex items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/90 p-4 text-xs sm:text-sm text-emerald-800 shadow-xs transition animate-in fade-in slide-in-from-top-1">
+          <div className="flex items-center justify-between gap-3 rounded-2xl border border-ui-success-border bg-ui-success-bg p-4 text-xs sm:text-sm text-ui-success-fg shadow-xs transition animate-in fade-in slide-in-from-top-1">
             <div className="flex items-center gap-2.5">
-              <CheckCircle2 size={18} className="shrink-0 text-emerald-600" />
+              <CheckCircle2 size={18} className="shrink-0 text-ui-success-fg" />
               <span className="font-medium">{successMessage}</span>
             </div>
             <button
               type="button"
               onClick={clearMessages}
-              className="text-emerald-700 hover:text-emerald-900 text-xs font-semibold cursor-pointer"
+              className="cursor-pointer text-xs font-semibold text-ui-success-fg hover:underline"
             >
               Dismiss
             </button>
@@ -433,15 +440,15 @@ export default function UnifiedProfileView({ role }: UnifiedProfileProps) {
         )}
 
         {errorMessage && (
-          <div className="flex items-center justify-between gap-3 rounded-2xl border border-rose-200 bg-rose-50/90 p-4 text-xs sm:text-sm text-rose-800 shadow-xs transition animate-in fade-in slide-in-from-top-1">
+          <div className="flex items-center justify-between gap-3 rounded-2xl border border-ui-error-border bg-ui-error-bg p-4 text-xs sm:text-sm text-ui-error-fg shadow-xs transition animate-in fade-in slide-in-from-top-1">
             <div className="flex items-center gap-2.5">
-              <AlertCircle size={18} className="shrink-0 text-rose-600" />
+              <AlertCircle size={18} className="shrink-0 text-ui-error-fg" />
               <span className="font-medium">{errorMessage}</span>
             </div>
             <button
               type="button"
               onClick={clearMessages}
-              className="text-rose-700 hover:text-rose-900 text-xs font-semibold cursor-pointer"
+              className="cursor-pointer text-xs font-semibold text-ui-error-fg hover:underline"
             >
               Dismiss
             </button>
@@ -449,7 +456,7 @@ export default function UnifiedProfileView({ role }: UnifiedProfileProps) {
         )}
 
         {/* Hero Profile Banner Card */}
-        <section className="relative overflow-hidden rounded-3xl border border-[#DBE2EF]/80 bg-white shadow-xs dark:bg-[#112338] dark:border-[#1E3A5F]">
+        <section className="relative overflow-hidden rounded-3xl border border-ui-border bg-ui-card shadow-xs">
           {/* Header Gradient Backdrop */}
           <div className={`h-40 sm:h-48 md:h-52 w-full bg-gradient-to-r ${roleConfig.accentGrad} relative`}>
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(255,255,255,0.18),transparent_65%)]" />
@@ -514,7 +521,7 @@ export default function UnifiedProfileView({ role }: UnifiedProfileProps) {
                 <div className="space-y-1.5 pt-2 sm:pt-4">
                   {/* Name + Role Badge */}
                   <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
-                    <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#112D4E] dark:text-white">
+                    <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-ui-primary">
                       {profile?.name || "Valued User"}
                     </h2>
                     <span className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${roleConfig.badgeColor}`}>
@@ -524,28 +531,28 @@ export default function UnifiedProfileView({ role }: UnifiedProfileProps) {
                   </div>
 
                   {/* Email address completely beneath name */}
-                  <div className="flex items-center justify-center sm:justify-start gap-1.5 text-xs sm:text-sm text-gray-500 font-medium dark:text-gray-300">
-                    <Mail size={13} className="shrink-0 text-[#3F72AF] dark:text-blue-400" />
+                  <div className="flex items-center justify-center sm:justify-start gap-1.5 text-xs sm:text-sm font-medium text-ui-secondary">
+                    <Mail size={13} className="shrink-0 text-ui-brand" />
                     <span>{profile?.email}</span>
                   </div>
 
                   {/* Identifier & Authority Badge */}
-                  <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1 text-xs text-gray-500 dark:text-gray-400">
-                    <div className="inline-flex items-center gap-1.5 rounded-lg bg-gray-50 border border-gray-200/80 px-2.5 py-1 font-mono text-[11px] dark:bg-gray-800/80 dark:border-gray-700">
-                      <span className="text-gray-400 dark:text-gray-400">{roleConfig.idLabel}:</span>
-                      <span className="font-semibold text-gray-700 dark:text-gray-200">{profile?.id?.slice(0, 12)}...</span>
+                  <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1 text-xs text-ui-muted">
+                    <div className="inline-flex items-center gap-1.5 rounded-lg border border-ui-border-subtle bg-ui-subtle px-2.5 py-1 font-mono text-[11px]">
+                      <span className="text-ui-muted">{roleConfig.idLabel}:</span>
+                      <span className="font-semibold text-ui-primary">{profile?.id?.slice(0, 12)}...</span>
                       <button
                         type="button"
                         onClick={copyIdToClipboard}
-                        className="ml-1 text-gray-400 hover:text-[#3F72AF] dark:hover:text-blue-400 cursor-pointer"
+                        className="ml-1 cursor-pointer text-ui-muted hover:text-ui-brand"
                         title="Copy full identifier"
                       >
-                        {copiedId ? <Check size={12} className="text-emerald-600 dark:text-emerald-400" /> : <Copy size={12} />}
+                        {copiedId ? <Check size={12} className="text-ui-success-fg" /> : <Copy size={12} />}
                       </button>
                     </div>
 
-                    <span className="hidden sm:inline-block text-gray-300 dark:text-gray-600">•</span>
-                    <span className="text-[11px] font-medium text-gray-500 dark:text-gray-400">
+                    <span className="hidden sm:inline-block text-ui-border-strong">•</span>
+                    <span className="text-[11px] font-medium text-ui-muted">
                       {roleConfig.authorityLevel}
                     </span>
                   </div>
@@ -555,12 +562,12 @@ export default function UnifiedProfileView({ role }: UnifiedProfileProps) {
               {/* Action Buttons for Avatar */}
               <div className="flex flex-wrap items-center justify-center md:justify-end gap-2.5 pt-2 md:pt-0 shrink-0">
                 {pendingFile ? (
-                  <div className="flex items-center gap-2 p-1.5 bg-blue-50/80 rounded-2xl border border-blue-200 dark:bg-blue-950/40 dark:border-blue-900">
+                  <div className="flex items-center gap-2 rounded-2xl border border-ui-info-border bg-ui-info-bg p-1.5">
                     <button
                       type="button"
                       onClick={handleUploadAvatar}
                       disabled={isUploadingAvatar}
-                      className="flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#3F72AF] px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#112D4E] disabled:opacity-50"
+                      className="flex cursor-pointer items-center gap-1.5 rounded-xl bg-ui-btn px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-ui-btn-hover disabled:opacity-50"
                     >
                       {isUploadingAvatar ? (
                         <Loader2 className="animate-spin" size={14} />
@@ -573,7 +580,7 @@ export default function UnifiedProfileView({ role }: UnifiedProfileProps) {
                       type="button"
                       onClick={handleCancelAvatar}
                       disabled={isUploadingAvatar}
-                      className="cursor-pointer rounded-xl border border-gray-200 bg-white px-3.5 py-2 text-xs font-semibold text-gray-600 transition hover:bg-gray-100 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-700"
+                      className="cursor-pointer rounded-xl border border-ui-border bg-ui-card px-3.5 py-2 text-xs font-semibold text-ui-secondary transition hover:bg-ui-subtle"
                     >
                       Discard
                     </button>
@@ -583,9 +590,9 @@ export default function UnifiedProfileView({ role }: UnifiedProfileProps) {
                     <button
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
-                      className="flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#DBE2EF] bg-white px-3.5 py-2 text-xs font-semibold text-[#112D4E] shadow-xs transition hover:bg-gray-50 dark:bg-[#0F1F33] dark:border-[#1E3A5F] dark:text-gray-200 dark:hover:bg-[#162D4A]"
+                      className="flex cursor-pointer items-center gap-1.5 rounded-xl border border-ui-border bg-ui-card px-3.5 py-2 text-xs font-semibold text-ui-primary shadow-xs transition hover:bg-ui-subtle"
                     >
-                      <Camera size={14} className="text-[#3F72AF] dark:text-blue-400" />
+                      <Camera size={14} className="text-ui-brand" />
                       Update Picture
                     </button>
 
@@ -594,7 +601,7 @@ export default function UnifiedProfileView({ role }: UnifiedProfileProps) {
                         type="button"
                         onClick={handleRemoveAvatar}
                         disabled={isUploadingAvatar}
-                        className="flex cursor-pointer items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50/50 px-3 py-2 text-xs font-semibold text-rose-600 transition hover:bg-rose-100/60 dark:bg-rose-950/30 dark:border-rose-900/60 dark:text-rose-400 dark:hover:bg-rose-950/50"
+                        className="flex cursor-pointer items-center gap-1.5 rounded-xl border border-ui-error-border bg-ui-error-bg px-3 py-2 text-xs font-semibold text-ui-error-fg transition hover:opacity-85"
                         title="Remove uploaded picture"
                       >
                         <Trash2 size={13} />
@@ -615,17 +622,17 @@ export default function UnifiedProfileView({ role }: UnifiedProfileProps) {
           <div className="space-y-8 xl:col-span-2">
             
             {/* 1. Personal Information Form */}
-            <section className="rounded-3xl border border-[#DBE2EF]/80 bg-white p-6 sm:p-7 shadow-xs">
-              <div className="flex flex-col justify-between gap-4 border-b border-gray-100 pb-5 sm:flex-row sm:items-center">
+            <section className="rounded-3xl border border-ui-border bg-ui-card p-6 sm:p-7 shadow-xs">
+              <div className="flex flex-col justify-between gap-4 border-b border-ui-border-subtle pb-5 sm:flex-row sm:items-center">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-[#3F72AF] shadow-xs">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-ui-info-bg text-ui-brand shadow-xs">
                     <UserRound size={20} />
                   </div>
                   <div>
-                    <h2 className="text-base font-bold text-[#112D4E]">
+                    <h2 className="text-base font-bold text-ui-primary">
                       Personal Information
                     </h2>
-                    <p className="mt-0.5 text-xs text-gray-500">
+                    <p className="mt-0.5 text-xs text-ui-muted">
                       Authoritative legal identity and verified contact channels
                     </p>
                   </div>
@@ -638,7 +645,7 @@ export default function UnifiedProfileView({ role }: UnifiedProfileProps) {
                       clearMessages();
                       setIsEditing(true);
                     }}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#112D4E] px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#1D4168]"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-ui-btn px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-ui-btn-hover"
                   >
                     Edit Information
                   </button>
@@ -651,7 +658,7 @@ export default function UnifiedProfileView({ role }: UnifiedProfileProps) {
                       setPhone(profile?.phone || "");
                       setAddress(profile?.address || "");
                     }}
-                    className="cursor-pointer rounded-xl border border-gray-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-gray-600 transition hover:bg-gray-50"
+                    className="cursor-pointer rounded-xl border border-ui-border bg-ui-card px-3.5 py-1.5 text-xs font-semibold text-ui-secondary transition hover:bg-ui-subtle"
                   >
                     Cancel
                   </button>
@@ -663,8 +670,8 @@ export default function UnifiedProfileView({ role }: UnifiedProfileProps) {
                   
                   {/* Full Name */}
                   <div className="space-y-1.5">
-                    <label className="flex items-center gap-1.5 text-xs font-semibold text-[#112D4E]">
-                      <UserRound size={13} className="text-[#3F72AF]" />
+                    <label className="flex items-center gap-1.5 text-xs font-semibold text-ui-primary">
+                      <UserRound size={13} className="text-ui-brand" />
                       Legal Full Name
                     </label>
                     <input
@@ -673,23 +680,23 @@ export default function UnifiedProfileView({ role }: UnifiedProfileProps) {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="e.g. John Doe"
-                      className={`w-full rounded-xl border px-3.5 py-2.5 text-sm transition outline-none ${
+                      className={`w-full rounded-xl border px-3.5 py-2.5 text-sm transition outline-none placeholder:text-ui-placeholder ${
                         isEditing
-                          ? "border-[#3F72AF] bg-white text-[#112D4E] focus:ring-2 focus:ring-[#3F72AF]/20"
-                          : "border-gray-200 bg-gray-50 text-gray-700 cursor-not-allowed"
+                          ? "border-ui-brand bg-ui-input text-ui-primary focus:ring-2 focus:ring-[#3F72AF]/25"
+                          : "border-ui-border-subtle bg-ui-disabled-bg text-ui-disabled-fg cursor-not-allowed"
                       }`}
                     />
-                    <p className="text-[11px] text-gray-400">Must match government-issued identification</p>
+                    <p className="text-[11px] text-ui-muted">Must match government-issued identification</p>
                   </div>
 
                   {/* Registered Email (read-only) */}
                   <div className="space-y-1.5">
-                    <label className="flex items-center justify-between text-xs font-semibold text-[#112D4E]">
+                    <label className="flex items-center justify-between text-xs font-semibold text-ui-primary">
                       <span className="flex items-center gap-1.5">
-                        <Mail size={13} className="text-[#3F72AF]" />
+                        <Mail size={13} className="text-ui-brand" />
                         Registered Email Address
                       </span>
-                      <span className="flex items-center gap-1 text-[10px] text-gray-400 font-normal">
+                      <span className="flex items-center gap-1 text-[10px] font-normal text-ui-muted">
                         <Lock size={10} /> Read-only
                       </span>
                     </label>
@@ -697,17 +704,17 @@ export default function UnifiedProfileView({ role }: UnifiedProfileProps) {
                       type="email"
                       disabled
                       value={profile?.email || ""}
-                      className="w-full rounded-xl border border-gray-200 bg-gray-50/80 px-3.5 py-2.5 text-sm font-medium text-gray-500 cursor-not-allowed"
+                      className="w-full cursor-not-allowed rounded-xl border border-ui-border-subtle bg-ui-disabled-bg px-3.5 py-2.5 text-sm font-medium text-ui-disabled-fg"
                     />
-                    <p className="text-[11px] text-gray-400">
+                    <p className="text-[11px] text-ui-muted">
                       Primary login identifier (protected by security policy)
                     </p>
                   </div>
 
                   {/* Phone */}
                   <div className="space-y-1.5">
-                    <label className="flex items-center gap-1.5 text-xs font-semibold text-[#112D4E]">
-                      <Phone size={13} className="text-[#3F72AF]" />
+                    <label className="flex items-center gap-1.5 text-xs font-semibold text-ui-primary">
+                      <Phone size={13} className="text-ui-brand" />
                       Phone Number
                     </label>
                     <input
@@ -716,19 +723,19 @@ export default function UnifiedProfileView({ role }: UnifiedProfileProps) {
                       placeholder="+880 1XXX-XXXXXX"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className={`w-full rounded-xl border px-3.5 py-2.5 text-sm transition outline-none ${
+                      className={`w-full rounded-xl border px-3.5 py-2.5 text-sm transition outline-none placeholder:text-ui-placeholder ${
                         isEditing
-                          ? "border-[#3F72AF] bg-white text-[#112D4E] focus:ring-2 focus:ring-[#3F72AF]/20"
-                          : "border-gray-200 bg-gray-50 text-gray-700 cursor-not-allowed"
+                          ? "border-ui-brand bg-ui-input text-ui-primary focus:ring-2 focus:ring-[#3F72AF]/25"
+                          : "border-ui-border-subtle bg-ui-disabled-bg text-ui-disabled-fg cursor-not-allowed"
                       }`}
                     />
-                    <p className="text-[11px] text-gray-400">Used for transactional notices & security verification</p>
+                    <p className="text-[11px] text-ui-muted">Used for transactional notices & security verification</p>
                   </div>
 
                   {/* Address */}
                   <div className="space-y-1.5">
-                    <label className="flex items-center gap-1.5 text-xs font-semibold text-[#112D4E]">
-                      <MapPin size={13} className="text-[#3F72AF]" />
+                    <label className="flex items-center gap-1.5 text-xs font-semibold text-ui-primary">
+                      <MapPin size={13} className="text-ui-brand" />
                       {role === "customer" ? "Residential Address" : "Registered Office / Address"}
                     </label>
                     <input
@@ -737,19 +744,19 @@ export default function UnifiedProfileView({ role }: UnifiedProfileProps) {
                       placeholder="Street, City, Postal Code"
                       value={address}
                       onChange={(e) => setAddress(e.target.value)}
-                      className={`w-full rounded-xl border px-3.5 py-2.5 text-sm transition outline-none ${
+                      className={`w-full rounded-xl border px-3.5 py-2.5 text-sm transition outline-none placeholder:text-ui-placeholder ${
                         isEditing
-                          ? "border-[#3F72AF] bg-white text-[#112D4E] focus:ring-2 focus:ring-[#3F72AF]/20"
-                          : "border-gray-200 bg-gray-50 text-gray-700 cursor-not-allowed"
+                          ? "border-ui-brand bg-ui-input text-ui-primary focus:ring-2 focus:ring-[#3F72AF]/25"
+                          : "border-ui-border-subtle bg-ui-disabled-bg text-ui-disabled-fg cursor-not-allowed"
                       }`}
                     />
-                    <p className="text-[11px] text-gray-400">Official statement mailing & billing address</p>
+                    <p className="text-[11px] text-ui-muted">Official statement mailing & billing address</p>
                   </div>
                 </div>
 
                 {/* Save button toolbar */}
                 {isEditing && (
-                  <div className="flex items-center justify-end gap-3 pt-3 border-t border-gray-100">
+                  <div className="flex items-center justify-end gap-3 border-t border-ui-border-subtle pt-3">
                     <button
                       type="button"
                       onClick={() => {
@@ -758,14 +765,14 @@ export default function UnifiedProfileView({ role }: UnifiedProfileProps) {
                         setPhone(profile?.phone || "");
                         setAddress(profile?.address || "");
                       }}
-                      className="cursor-pointer rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-xs font-semibold text-gray-600 transition hover:bg-gray-50"
+                      className="cursor-pointer rounded-xl border border-ui-border bg-ui-card px-4 py-2.5 text-xs font-semibold text-ui-secondary transition hover:bg-ui-subtle"
                     >
                       Discard Changes
                     </button>
                     <button
                       type="submit"
                       disabled={isSaving}
-                      className="flex cursor-pointer items-center gap-2 rounded-xl bg-[#112D4E] px-6 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#1D4168] disabled:opacity-50"
+                      className="flex cursor-pointer items-center gap-2 rounded-xl bg-ui-btn px-6 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-ui-btn-hover disabled:opacity-50"
                     >
                       {isSaving ? (
                         <Loader2 className="animate-spin" size={14} />
@@ -786,64 +793,64 @@ export default function UnifiedProfileView({ role }: UnifiedProfileProps) {
 
             {/* Banking Staff: Operational Authority & Governance */}
             {role === "banking-staff" && (
-              <section className="rounded-3xl border border-teal-200/80 bg-gradient-to-br from-white to-teal-50/20 p-6 sm:p-7 shadow-xs">
-                <div className="flex items-center gap-3 border-b border-teal-100 pb-5">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-teal-50 text-teal-700 shadow-xs">
+              <section className="rounded-3xl border border-ui-teal-border bg-ui-card p-6 sm:p-7 shadow-xs">
+                <div className="flex items-center gap-3 border-b border-ui-border-subtle pb-5">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-ui-teal-bg text-ui-teal-fg shadow-xs">
                     <Building2 size={20} />
                   </div>
                   <div>
-                    <h2 className="text-base font-bold text-[#112D4E]">
+                    <h2 className="text-base font-bold text-ui-primary">
                       Banking Staff Authority & Clearance
                     </h2>
-                    <p className="mt-0.5 text-xs text-gray-500">
+                    <p className="mt-0.5 text-xs text-ui-muted">
                       Operational assignments, compliance boundaries, and authorized workflows
                     </p>
                   </div>
                 </div>
 
                 <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-                  <div className="rounded-2xl border border-teal-100 bg-white p-4 shadow-xs">
-                    <div className="flex items-center gap-2 text-xs font-medium text-teal-700">
+                  <div className="rounded-2xl border border-ui-border bg-ui-subtle p-4 shadow-xs">
+                    <div className="flex items-center gap-2 text-xs font-medium text-ui-teal-fg">
                       <ShieldCheck size={16} />
                       <span>Staff Clearance</span>
                     </div>
-                    <p className="mt-2 text-sm font-bold text-[#112D4E]">Level 2 Verification</p>
-                    <p className="mt-1 text-[11px] text-gray-500">Deposit & Withdrawal Queue Approval</p>
+                    <p className="mt-2 text-sm font-bold text-ui-primary">Level 2 Verification</p>
+                    <p className="mt-1 text-[11px] text-ui-muted">Deposit & Withdrawal Queue Approval</p>
                   </div>
 
-                  <div className="rounded-2xl border border-teal-100 bg-white p-4 shadow-xs">
-                    <div className="flex items-center gap-2 text-xs font-medium text-teal-700">
+                  <div className="rounded-2xl border border-ui-border bg-ui-subtle p-4 shadow-xs">
+                    <div className="flex items-center gap-2 text-xs font-medium text-ui-teal-fg">
                       <FileText size={16} />
                       <span>Loan Processing</span>
                     </div>
-                    <p className="mt-2 text-sm font-bold text-[#112D4E]">Review & Forward</p>
-                    <p className="mt-1 text-[11px] text-gray-500">Escalate credit checks to Admin</p>
+                    <p className="mt-2 text-sm font-bold text-ui-primary">Review & Forward</p>
+                    <p className="mt-1 text-[11px] text-ui-muted">Escalate credit checks to Admin</p>
                   </div>
 
-                  <div className="rounded-2xl border border-teal-100 bg-white p-4 shadow-xs">
-                    <div className="flex items-center gap-2 text-xs font-medium text-teal-700">
+                  <div className="rounded-2xl border border-ui-border bg-ui-subtle p-4 shadow-xs">
+                    <div className="flex items-center gap-2 text-xs font-medium text-ui-teal-fg">
                       <Award size={16} />
                       <span>Branch Operations</span>
                     </div>
-                    <p className="mt-2 text-sm font-bold text-[#112D4E]">Trustora Central Operations</p>
-                    <p className="mt-1 text-[11px] text-gray-500">Active Workstation Assigned</p>
+                    <p className="mt-2 text-sm font-bold text-ui-primary">Trustora Central Operations</p>
+                    <p className="mt-1 text-[11px] text-ui-muted">Active Workstation Assigned</p>
                   </div>
                 </div>
 
                 {/* Staff Invariants */}
-                <div className="mt-5 rounded-2xl border border-gray-100 bg-gray-50/70 p-4">
-                  <h4 className="text-xs font-bold text-[#112D4E]">Operational Compliance Invariants</h4>
-                  <ul className="mt-2.5 space-y-2 text-xs text-gray-600">
+                <div className="mt-5 rounded-2xl border border-ui-border-subtle bg-ui-subtle p-4">
+                  <h4 className="text-xs font-bold text-ui-primary">Operational Compliance Invariants</h4>
+                  <ul className="mt-2.5 space-y-2 text-xs text-ui-secondary">
                     <li className="flex items-center gap-2">
-                      <CheckCircle2 size={14} className="text-teal-600 shrink-0" />
+                      <CheckCircle2 size={14} className="shrink-0 text-ui-teal-fg" />
                       <span><strong>Self-Review Restriction:</strong> Staff members are strictly prohibited from approving their own financial requests.</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <CheckCircle2 size={14} className="text-teal-600 shrink-0" />
+                      <CheckCircle2 size={14} className="shrink-0 text-ui-teal-fg" />
                       <span><strong>Dual-Control Integrity:</strong> High-value transactions and credit requests require multi-stage admin endorsement.</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <CheckCircle2 size={14} className="text-teal-600 shrink-0" />
+                      <CheckCircle2 size={14} className="shrink-0 text-ui-teal-fg" />
                       <span><strong>Audit Logging:</strong> Every request processing decision is immutably logged with timestamp and officer ID.</span>
                     </li>
                   </ul>
@@ -853,64 +860,64 @@ export default function UnifiedProfileView({ role }: UnifiedProfileProps) {
 
             {/* Admin: Executive Governance & Platform Invariants */}
             {role === "admin" && (
-              <section className="rounded-3xl border border-indigo-200/80 bg-gradient-to-br from-white to-indigo-50/20 p-6 sm:p-7 shadow-xs">
-                <div className="flex items-center gap-3 border-b border-indigo-100 pb-5">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-700 shadow-xs">
+              <section className="rounded-3xl border border-ui-indigo-border bg-ui-card p-6 sm:p-7 shadow-xs">
+                <div className="flex items-center gap-3 border-b border-ui-border-subtle pb-5">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-ui-indigo-bg text-ui-indigo-fg shadow-xs">
                     <UserCog size={20} />
                   </div>
                   <div>
-                    <h2 className="text-base font-bold text-[#112D4E]">
+                    <h2 className="text-base font-bold text-ui-primary">
                       Executive Platform Governance
                     </h2>
-                    <p className="mt-0.5 text-xs text-gray-500">
+                    <p className="mt-0.5 text-xs text-ui-muted">
                       Root privileges, ledger auditing, and systemic risk controls
                     </p>
                   </div>
                 </div>
 
                 <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-                  <div className="rounded-2xl border border-indigo-100 bg-white p-4 shadow-xs">
-                    <div className="flex items-center gap-2 text-xs font-medium text-indigo-700">
+                  <div className="rounded-2xl border border-ui-border bg-ui-subtle p-4 shadow-xs">
+                    <div className="flex items-center gap-2 text-xs font-medium text-ui-indigo-fg">
                       <Shield size={16} />
                       <span>Administrative Scope</span>
                     </div>
-                    <p className="mt-2 text-sm font-bold text-[#112D4E]">Platform Superadmin</p>
-                    <p className="mt-1 text-[11px] text-gray-500">Full read/write policy execution</p>
+                    <p className="mt-2 text-sm font-bold text-ui-primary">Platform Superadmin</p>
+                    <p className="mt-1 text-[11px] text-ui-muted">Full read/write policy execution</p>
                   </div>
 
-                  <div className="rounded-2xl border border-indigo-100 bg-white p-4 shadow-xs">
-                    <div className="flex items-center gap-2 text-xs font-medium text-indigo-700">
+                  <div className="rounded-2xl border border-ui-border bg-ui-subtle p-4 shadow-xs">
+                    <div className="flex items-center gap-2 text-xs font-medium text-ui-indigo-fg">
                       <Sparkles size={16} />
                       <span>Credit Authority</span>
                     </div>
-                    <p className="mt-2 text-sm font-bold text-[#112D4E]">Final Loan Approvals</p>
-                    <p className="mt-1 text-[11px] text-gray-500">Disbursement & ledger commitments</p>
+                    <p className="mt-2 text-sm font-bold text-ui-primary">Final Loan Approvals</p>
+                    <p className="mt-1 text-[11px] text-ui-muted">Disbursement & ledger commitments</p>
                   </div>
 
-                  <div className="rounded-2xl border border-indigo-100 bg-white p-4 shadow-xs">
-                    <div className="flex items-center gap-2 text-xs font-medium text-indigo-700">
+                  <div className="rounded-2xl border border-ui-border bg-ui-subtle p-4 shadow-xs">
+                    <div className="flex items-center gap-2 text-xs font-medium text-ui-indigo-fg">
                       <Lock size={16} />
                       <span>Security Guard</span>
                     </div>
-                    <p className="mt-2 text-sm font-bold text-[#112D4E]">Elevated Protection</p>
-                    <p className="mt-1 text-[11px] text-gray-500">Session isolation active</p>
+                    <p className="mt-2 text-sm font-bold text-ui-primary">Elevated Protection</p>
+                    <p className="mt-1 text-[11px] text-ui-muted">Session isolation active</p>
                   </div>
                 </div>
 
                 {/* Admin Safeguards */}
-                <div className="mt-5 rounded-2xl border border-gray-100 bg-gray-50/70 p-4">
-                  <h4 className="text-xs font-bold text-[#112D4E]">Platform Governance Invariants</h4>
-                  <ul className="mt-2.5 space-y-2 text-xs text-gray-600">
+                <div className="mt-5 rounded-2xl border border-ui-border-subtle bg-ui-subtle p-4">
+                  <h4 className="text-xs font-bold text-ui-primary">Platform Governance Invariants</h4>
+                  <ul className="mt-2.5 space-y-2 text-xs text-ui-secondary">
                     <li className="flex items-center gap-2">
-                      <CheckCircle2 size={14} className="text-indigo-600 shrink-0" />
+                      <CheckCircle2 size={14} className="shrink-0 text-ui-indigo-fg" />
                       <span><strong>Immutable Ledger:</strong> All balance updates execute with strict transactional consistency and database ACID compliance.</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <CheckCircle2 size={14} className="text-indigo-600 shrink-0" />
+                      <CheckCircle2 size={14} className="shrink-0 text-ui-indigo-fg" />
                       <span><strong>Role-Based Access Enforcement:</strong> Route-level proxy and API middleware enforce strict session claims.</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <CheckCircle2 size={14} className="text-indigo-600 shrink-0" />
+                      <CheckCircle2 size={14} className="shrink-0 text-ui-indigo-fg" />
                       <span><strong>Financial Integrity:</strong> Negative balance prevention and double-entry reconciliation running continuously.</span>
                     </li>
                   </ul>
@@ -919,16 +926,16 @@ export default function UnifiedProfileView({ role }: UnifiedProfileProps) {
             )}
 
             {/* 3. Communication & Notification Matrix */}
-            <section className="rounded-3xl border border-[#DBE2EF]/80 bg-white p-6 sm:p-7 shadow-xs">
-              <div className="flex items-center gap-3 border-b border-gray-100 pb-5">
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-purple-50 text-purple-600 shadow-xs">
+            <section className="rounded-3xl border border-ui-border bg-ui-card p-6 sm:p-7 shadow-xs">
+              <div className="flex items-center gap-3 border-b border-ui-border-subtle pb-5">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-ui-purple-bg text-ui-purple-fg shadow-xs">
                   <Bell size={20} />
                 </div>
                 <div>
-                  <h2 className="text-base font-bold text-[#112D4E]">
+                  <h2 className="text-base font-bold text-ui-primary">
                     Notification & Alert Preferences
                   </h2>
-                  <p className="mt-0.5 text-xs text-gray-500">
+                  <p className="mt-0.5 text-xs text-ui-muted">
                     Control which real-time notices and email advisories are delivered to you
                   </p>
                 </div>
@@ -975,18 +982,18 @@ export default function UnifiedProfileView({ role }: UnifiedProfileProps) {
                 ].map((item) => (
                   <div
                     key={item.key}
-                    className="flex items-center justify-between gap-4 rounded-2xl border border-gray-100 p-4 transition hover:bg-gray-50/70"
+                    className="flex items-center justify-between gap-4 rounded-2xl border border-ui-border-subtle p-4 transition hover:bg-ui-subtle"
                   >
                     <div className="space-y-0.5">
                       <div className="flex items-center gap-2">
-                        <span className="text-xs sm:text-sm font-semibold text-[#112D4E]">
+                        <span className="text-xs sm:text-sm font-semibold text-ui-primary">
                           {item.title}
                         </span>
-                        <span className="rounded-md bg-gray-100 px-2 py-0.5 text-[10px] font-medium text-gray-600">
+                        <span className="rounded-md bg-ui-subtle px-2 py-0.5 text-[10px] font-medium text-ui-secondary">
                           {item.badge}
                         </span>
                       </div>
-                      <p className="text-xs text-gray-500">{item.desc}</p>
+                      <p className="text-xs text-ui-muted">{item.desc}</p>
                     </div>
 
                     <label className="relative inline-flex cursor-pointer items-center shrink-0">
@@ -996,7 +1003,7 @@ export default function UnifiedProfileView({ role }: UnifiedProfileProps) {
                         onChange={() => toggleNotification(item.key)}
                         className="peer sr-only"
                       />
-                      <div className="peer h-6 w-11 rounded-full bg-gray-200 after:absolute after:left-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-[#3F72AF] peer-checked:after:translate-x-full peer-checked:after:border-white"></div>
+                      <div className="peer h-6 w-11 rounded-full bg-gray-300 dark:bg-[#233E66] after:absolute after:left-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-[#3F72AF] peer-checked:after:translate-x-full peer-checked:after:border-white"></div>
                     </label>
                   </div>
                 ))}
@@ -1008,12 +1015,12 @@ export default function UnifiedProfileView({ role }: UnifiedProfileProps) {
           <div className="space-y-8">
             
             {/* Theme Preference */}
-            <section className="rounded-3xl border border-[#DBE2EF]/80 bg-white p-6 shadow-xs">
+            <section className="rounded-3xl border border-ui-border bg-ui-card p-6 shadow-xs">
               <div className="flex items-center gap-2.5">
-                <Sun size={18} className="text-[#3F72AF]" />
-                <h3 className="font-bold text-[#112D4E] text-sm">Interface Appearance</h3>
+                <Sun size={18} className="text-ui-brand" />
+                <h3 className="text-sm font-bold text-ui-primary">Interface Appearance</h3>
               </div>
-              <p className="mt-1 text-xs text-gray-500">
+              <p className="mt-1 text-xs text-ui-muted">
                 Choose how Trustora Bank renders on your device
               </p>
 
@@ -1032,8 +1039,8 @@ export default function UnifiedProfileView({ role }: UnifiedProfileProps) {
                       onClick={() => selectTheme(item.id)}
                       className={`flex cursor-pointer flex-col items-center gap-2 rounded-2xl border p-3.5 text-xs font-semibold transition ${
                         isSelected
-                          ? "border-[#3F72AF] bg-blue-50/70 text-[#3F72AF] shadow-xs"
-                          : "border-gray-200 text-gray-600 hover:bg-gray-50"
+                          ? "border-ui-brand bg-ui-info-bg text-ui-info-fg shadow-xs"
+                          : "border-ui-border text-ui-secondary hover:bg-ui-subtle"
                       }`}
                     >
                       <Icon size={18} />
@@ -1045,54 +1052,54 @@ export default function UnifiedProfileView({ role }: UnifiedProfileProps) {
             </section>
 
             {/* Account Credentials & Authority Summary */}
-            <section className="rounded-3xl border border-[#DBE2EF]/80 bg-white p-6 shadow-xs">
+            <section className="rounded-3xl border border-ui-border bg-ui-card p-6 shadow-xs">
               <div className="flex items-center gap-2.5">
-                <ShieldCheck size={18} className="text-emerald-600" />
-                <h3 className="font-bold text-[#112D4E] text-sm">Account & Authority</h3>
+                <ShieldCheck size={18} className="text-ui-success-fg" />
+                <h3 className="text-sm font-bold text-ui-primary">Account & Authority</h3>
               </div>
-              <p className="mt-1 text-xs text-gray-500">
+              <p className="mt-1 text-xs text-ui-muted">
                 Verified security status and identity tokens
               </p>
 
               <div className="mt-5 space-y-3.5 text-xs">
-                <div className="flex items-center justify-between border-b border-gray-100 pb-3">
-                  <span className="text-gray-500">System Role</span>
-                  <span className="font-semibold uppercase tracking-wider text-[#112D4E]">
+                <div className="flex items-center justify-between border-b border-ui-border-subtle pb-3">
+                  <span className="text-ui-muted">System Role</span>
+                  <span className="font-semibold uppercase tracking-wider text-ui-primary">
                     {profile?.role}
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between border-b border-gray-100 pb-3">
-                  <span className="text-gray-500">Account Standing</span>
-                  <span className="inline-flex items-center gap-1 font-semibold text-emerald-600">
+                <div className="flex items-center justify-between border-b border-ui-border-subtle pb-3">
+                  <span className="text-ui-muted">Account Standing</span>
+                  <span className="inline-flex items-center gap-1 font-semibold text-ui-success-fg">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                     {profile?.status || "ACTIVE"}
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between border-b border-gray-100 pb-3">
-                  <span className="text-gray-500">Session Security</span>
-                  <span className="font-medium text-gray-700">Encrypted (TLS 1.3)</span>
+                <div className="flex items-center justify-between border-b border-ui-border-subtle pb-3">
+                  <span className="text-ui-muted">Session Security</span>
+                  <span className="font-medium text-ui-secondary">Encrypted (TLS 1.3)</span>
                 </div>
 
-                <div className="flex items-center justify-between border-b border-gray-100 pb-3">
-                  <span className="text-gray-500">System Clearance</span>
-                  <span className="font-medium text-[#3F72AF]">{roleConfig.authorityLevel}</span>
+                <div className="flex items-center justify-between border-b border-ui-border-subtle pb-3">
+                  <span className="text-ui-muted">System Clearance</span>
+                  <span className="font-medium text-ui-brand">{roleConfig.authorityLevel}</span>
                 </div>
 
                 <div className="flex items-center justify-between pt-1">
-                  <span className="text-gray-500">Unique Identity</span>
+                  <span className="text-ui-muted">Unique Identity</span>
                   <div className="flex items-center gap-1.5">
-                    <span className="font-mono text-gray-700 text-[11px]">
+                    <span className="font-mono text-[11px] text-ui-secondary">
                       {profile?.id?.slice(0, 10)}...
                     </span>
                     <button
                       type="button"
                       onClick={copyIdToClipboard}
-                      className="text-gray-400 hover:text-[#3F72AF] cursor-pointer"
+                      className="cursor-pointer text-ui-muted hover:text-ui-brand"
                       title="Copy full ID"
                     >
-                      {copiedId ? <Check size={12} className="text-emerald-600" /> : <Copy size={12} />}
+                      {copiedId ? <Check size={12} className="text-ui-success-fg" /> : <Copy size={12} />}
                     </button>
                   </div>
                 </div>
@@ -1100,12 +1107,12 @@ export default function UnifiedProfileView({ role }: UnifiedProfileProps) {
             </section>
 
             {/* Quick Security Tips */}
-            <section className="rounded-3xl border border-blue-100 bg-gradient-to-br from-blue-50/60 to-white p-6 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#112D4E]">
-                <ShieldCheck size={16} className="text-[#3F72AF]" />
+            <section className="rounded-3xl border border-ui-info-border bg-ui-info-bg p-6 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-bold text-ui-primary">
+                <ShieldCheck size={16} className="text-ui-brand" />
                 <span>Trustora Security Commitment</span>
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-gray-600">
+              <p className="mt-2 text-xs leading-relaxed text-ui-secondary">
                 Trustora Bank uses industry-grade encryption, role-level proxies, and isolated transactional ledgers to safeguard your digital banking operations. Never share your credentials or PIN with anyone.
               </p>
             </section>

@@ -105,39 +105,39 @@ export default function CreateBankAccountPage() {
 
   if (success) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F9F7F7] px-4 py-10">
-        <div className="w-full max-w-md rounded-3xl border border-[#DBE2EF] bg-white p-8 text-center shadow-sm">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-50 text-green-600">
+      <div className="flex min-h-screen items-center justify-center bg-ui-page px-4 py-10">
+        <div className="w-full max-w-md rounded-3xl border border-ui-border bg-ui-card p-8 text-center shadow-sm">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-ui-success-bg text-ui-success-fg">
             <CheckCircle2 size={34} />
           </div>
 
-          <h1 className="mt-5 text-2xl font-bold text-[#112D4E]">
+          <h1 className="mt-5 text-2xl font-bold text-ui-primary">
             Account Form Submitted!
           </h1>
 
-          <p className="mt-3 text-sm leading-6 text-gray-500">
+          <p className="mt-3 text-sm leading-6 text-ui-muted">
             Your demo account creation form has been completed.
             No real bank account has been created.
           </p>
 
-          <div className="mt-6 rounded-2xl bg-[#F9F7F7] p-4 text-left">
-            <p className="text-xs text-gray-500">Selected Customer</p>
-            <p className="mt-1 font-semibold text-[#112D4E]">
+          <div className="mt-6 rounded-2xl bg-ui-subtle p-4 text-left">
+            <p className="text-xs text-ui-muted">Selected Customer</p>
+            <p className="mt-1 font-semibold text-ui-primary">
               {customer?.name}
             </p>
 
-            <p className="mt-3 text-xs text-gray-500">Customer ID</p>
-            <p className="mt-1 font-semibold text-[#112D4E]">
+            <p className="mt-3 text-xs text-ui-muted">Customer ID</p>
+            <p className="mt-1 font-semibold text-ui-primary">
               {customer?.id}
             </p>
 
-            <p className="mt-3 text-xs text-gray-500">Account Type</p>
-            <p className="mt-1 font-semibold text-[#112D4E]">
+            <p className="mt-3 text-xs text-ui-muted">Account Type</p>
+            <p className="mt-1 font-semibold text-ui-primary">
               {accountType}
             </p>
 
-            <p className="mt-3 text-xs text-gray-500">Initial Deposit</p>
-            <p className="mt-1 font-semibold text-[#112D4E]">
+            <p className="mt-3 text-xs text-ui-muted">Initial Deposit</p>
+            <p className="mt-1 font-semibold text-ui-primary">
               {currency} {Number(deposit || 0).toLocaleString()}
             </p>
           </div>
@@ -145,7 +145,7 @@ export default function CreateBankAccountPage() {
           <div className="mt-7 flex flex-col gap-3">
             <Link
               href="/dashboard/bankStaff/accounts"
-              className="rounded-xl bg-[#172554] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#112D4E]"
+              className="rounded-xl bg-ui-btn-navy px-5 py-3 text-sm font-semibold text-white transition hover:bg-ui-btn-navy-hover"
             >
               Back to Bank Accounts
             </Link>
@@ -160,7 +160,7 @@ export default function CreateBankAccountPage() {
                 setDeposit("");
                 setBranch("");
               }}
-              className="rounded-xl border border-gray-200 px-5 py-3 text-sm font-semibold text-[#112D4E] hover:bg-gray-50"
+              className="rounded-xl border border-ui-border px-5 py-3 text-sm font-semibold text-ui-primary hover:bg-ui-subtle"
             >
               Create Another Account
             </button>
@@ -171,28 +171,28 @@ export default function CreateBankAccountPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F9F7F7] px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-ui-page px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-4xl space-y-7">
 
         {/* HEADER */}
         <div>
           <Link
             href="/dashboard/bankStaff/accounts"
-            className="mb-5 inline-flex items-center gap-2 text-sm font-medium text-[#3F72AF] hover:text-[#112D4E]"
+            className="mb-5 inline-flex items-center gap-2 text-sm font-medium text-ui-brand hover:text-ui-primary"
           >
             <ArrowLeft size={17} />
             Back to Bank Accounts
           </Link>
 
-          <p className="text-sm font-medium text-[#3F72AF]">
+          <p className="text-sm font-medium text-ui-brand">
             BANKING STAFF / ACCOUNTS / NEW
           </p>
 
-          <h1 className="mt-2 text-2xl font-bold text-[#112D4E] sm:text-3xl">
+          <h1 className="mt-2 text-2xl font-bold text-ui-primary sm:text-3xl">
             Create Bank Account
           </h1>
 
-          <p className="mt-2 text-sm text-gray-500">
+          <p className="mt-2 text-sm text-ui-muted">
             Create a new bank account for an existing or newly registered customer.
           </p>
         </div>
@@ -200,17 +200,17 @@ export default function CreateBankAccountPage() {
         <form onSubmit={handleSubmit} className="space-y-6">
 
           {/* CUSTOMER INFORMATION */}
-          <section className="rounded-2xl border border-[#DBE2EF] bg-white p-5 shadow-sm sm:p-7">
+          <section className="rounded-2xl border border-ui-border bg-ui-card p-5 shadow-sm sm:p-7">
             <div className="mb-6 flex items-center gap-3">
-              <div className="rounded-xl bg-[#DBE2EF]/50 p-2.5 text-[#3F72AF]">
+              <div className="rounded-xl bg-ui-info-bg p-2.5 text-ui-info-fg">
                 <UserRound size={21} />
               </div>
 
               <div>
-                <h2 className="font-bold text-[#112D4E]">
+                <h2 className="font-bold text-ui-primary">
                   Customer Information
                 </h2>
-                <p className="mt-1 text-xs text-gray-500">
+                <p className="mt-1 text-xs text-ui-muted">
                   Select an existing customer or register a new one
                 </p>
               </div>
@@ -237,7 +237,7 @@ export default function CreateBankAccountPage() {
 
                 <ChevronDown
                   size={17}
-                  className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-gray-400"
+                  className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-ui-ink-subtle"
                 />
               </div>
             </FormField>
@@ -245,7 +245,7 @@ export default function CreateBankAccountPage() {
             <button
               type="button"
               onClick={() => setShowNewCustomerForm((previous) => !previous)}
-              className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#3F72AF] hover:text-[#112D4E]"
+              className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-ui-brand hover:text-ui-primary"
             >
               {showNewCustomerForm ? <X size={17} /> : <UserPlus size={17} />}
               {showNewCustomerForm ? "Cancel Registration" : "Register New Customer"}
@@ -253,12 +253,12 @@ export default function CreateBankAccountPage() {
 
             {/* NEW CUSTOMER FORM */}
             {showNewCustomerForm && (
-              <div className="mt-5 rounded-xl border border-[#DBE2EF] bg-[#F9F7F7] p-5">
-                <h3 className="font-semibold text-[#112D4E]">
+              <div className="mt-5 rounded-xl border border-ui-border bg-ui-subtle p-5">
+                <h3 className="font-semibold text-ui-primary">
                   New Customer Details
                 </h3>
 
-                <p className="mt-1 text-xs text-gray-500">
+                <p className="mt-1 text-xs text-ui-muted">
                   Enter the customer's basic information to add them to the customer list.
                 </p>
 
@@ -300,7 +300,7 @@ export default function CreateBankAccountPage() {
                 <button
                   type="button"
                   onClick={() => setShowNewCustomerForm(false)}
-                  className="mt-5 rounded-xl border border-gray-200 bg-white px-5 py-2.5 text-sm font-semibold text-gray-600 hover:bg-gray-50"
+                  className="mt-5 rounded-xl border border-ui-border bg-ui-card px-5 py-2.5 text-sm font-semibold text-ui-secondary hover:bg-ui-subtle"
                 >
                   Cancel
                 </button>
@@ -311,7 +311,7 @@ export default function CreateBankAccountPage() {
                     const form = document.getElementById("new-customer-form") as HTMLFormElement | null;
                     form?.requestSubmit();
                   }}
-                  className="ml-3 rounded-xl bg-[#172554] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#112D4E]"
+                  className="ml-3 rounded-xl bg-ui-btn-navy px-5 py-2.5 text-sm font-semibold text-white hover:bg-ui-btn-navy-hover"
                 >
                   Add Customer
                 </button>
@@ -330,31 +330,31 @@ export default function CreateBankAccountPage() {
 
             {/* SELECTED CUSTOMER DETAILS */}
             {customer && (
-              <div className="mt-5 grid gap-4 rounded-xl border border-[#DBE2EF] bg-[#F9F7F7] p-4 sm:grid-cols-2">
+              <div className="mt-5 grid gap-4 rounded-xl border border-ui-border bg-ui-subtle p-4 sm:grid-cols-2">
                 <div>
-                  <p className="text-xs text-gray-500">Customer ID</p>
-                  <p className="mt-1 text-sm font-semibold text-[#112D4E]">
+                  <p className="text-xs text-ui-muted">Customer ID</p>
+                  <p className="mt-1 text-sm font-semibold text-ui-primary">
                     {customer.id}
                   </p>
                 </div>
 
                 <div>
-                  <p className="text-xs text-gray-500">Full Name</p>
-                  <p className="mt-1 text-sm font-semibold text-[#112D4E]">
+                  <p className="text-xs text-ui-muted">Full Name</p>
+                  <p className="mt-1 text-sm font-semibold text-ui-primary">
                     {customer.name}
                   </p>
                 </div>
 
                 <div>
-                  <p className="text-xs text-gray-500">Email Address</p>
-                  <p className="mt-1 break-all text-sm text-gray-700">
+                  <p className="text-xs text-ui-muted">Email Address</p>
+                  <p className="mt-1 break-all text-sm text-ui-secondary">
                     {customer.email}
                   </p>
                 </div>
 
                 <div>
-                  <p className="text-xs text-gray-500">Phone Number</p>
-                  <p className="mt-1 text-sm text-gray-700">
+                  <p className="text-xs text-ui-muted">Phone Number</p>
+                  <p className="mt-1 text-sm text-ui-secondary">
                     {customer.phone}
                   </p>
                 </div>
@@ -363,17 +363,17 @@ export default function CreateBankAccountPage() {
           </section>
 
           {/* ACCOUNT DETAILS */}
-          <section className="rounded-2xl border border-[#DBE2EF] bg-white p-5 shadow-sm sm:p-7">
+          <section className="rounded-2xl border border-ui-border bg-ui-card p-5 shadow-sm sm:p-7">
             <div className="mb-6 flex items-center gap-3">
-              <div className="rounded-xl bg-[#DBE2EF]/50 p-2.5 text-[#3F72AF]">
+              <div className="rounded-xl bg-ui-info-bg p-2.5 text-ui-info-fg">
                 <Wallet size={21} />
               </div>
 
               <div>
-                <h2 className="font-bold text-[#112D4E]">
+                <h2 className="font-bold text-ui-primary">
                   Account Details
                 </h2>
-                <p className="mt-1 text-xs text-gray-500">
+                <p className="mt-1 text-xs text-ui-muted">
                   Configure the new bank account
                 </p>
               </div>
@@ -443,15 +443,15 @@ export default function CreateBankAccountPage() {
           </section>
 
           {/* ACCOUNT INFORMATION NOTICE */}
-          <div className="flex gap-3 rounded-2xl border border-blue-100 bg-blue-50 p-4">
-            <ShieldCheck size={22} className="shrink-0 text-[#3F72AF]" />
+          <div className="flex gap-3 rounded-2xl border border-ui-info-border bg-ui-info-bg p-4">
+            <ShieldCheck size={22} className="shrink-0 text-ui-brand" />
 
             <div>
-              <h3 className="text-sm font-semibold text-[#112D4E]">
+              <h3 className="text-sm font-semibold text-ui-primary">
                 Account Creation Notice
               </h3>
 
-              <p className="mt-1 text-xs leading-5 text-gray-600">
+              <p className="mt-1 text-xs leading-5 text-ui-secondary">
                 Verify the customer's identity and eligibility before creating an account.
                 Account numbers and activation should be handled by the bank's authorized process.
               </p>
@@ -462,21 +462,21 @@ export default function CreateBankAccountPage() {
           <div className="flex flex-col-reverse justify-end gap-3 sm:flex-row">
             <Link
               href="/dashboard/bankStaff/accounts"
-              className="rounded-xl border border-gray-200 bg-white px-6 py-3 text-center text-sm font-semibold text-gray-600 hover:bg-gray-50"
+              className="rounded-xl border border-ui-border bg-ui-card px-6 py-3 text-center text-sm font-semibold text-ui-secondary hover:bg-ui-subtle"
             >
               Cancel
             </Link>
 
             <button
               type="submit"
-              className="rounded-xl bg-[#172554] px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#112D4E]"
+              className="rounded-xl bg-ui-btn-navy px-7 py-3 text-sm font-semibold text-white transition hover:bg-ui-btn-navy-hover"
             >
               Submit Account Form
             </button>
           </div>
         </form>
 
-        <p className="text-xs text-gray-400">
+        <p className="text-xs text-ui-ink-subtle">
           Prototype interface — customer records and account details are illustrative mock data.
         </p>
       </div>
@@ -495,9 +495,9 @@ function FormField({
 }) {
   return (
     <div>
-      <label className="mb-2 block text-sm font-medium text-[#112D4E]">
+      <label className="mb-2 block text-sm font-medium text-ui-primary">
         {label}
-        {required && <span className="ml-1 text-red-500">*</span>}
+        {required && <span className="ml-1 text-ui-error-fg">*</span>}
       </label>
       {children}
     </div>

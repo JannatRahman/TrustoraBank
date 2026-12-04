@@ -100,9 +100,9 @@ const accounts: BankAccount[] = [
 ];
 
 const statusStyles: Record<AccountStatus, string> = {
-  Active: "bg-green-50 text-green-700",
-  Pending: "bg-amber-50 text-amber-700",
-  Closed: "bg-gray-100 text-gray-600",
+  Active: "bg-ui-success-bg text-ui-success-fg",
+  Pending: "bg-ui-warning-bg text-ui-warning-fg",
+  Closed: "bg-ui-subtle text-ui-secondary",
 };
 
 export default function BankAccountsPage() {
@@ -142,28 +142,28 @@ export default function BankAccountsPage() {
   ).length;
 
   return (
-    <div className="min-h-screen bg-[#F9F7F7] px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-ui-page px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl space-y-7">
 
         {/* HEADER */}
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <p className="text-sm font-medium text-[#3F72AF]">
+            <p className="text-sm font-medium text-ui-brand">
               BANKING STAFF / ACCOUNTS
             </p>
 
-            <h1 className="mt-2 text-2xl font-bold text-[#112D4E] sm:text-3xl">
+            <h1 className="mt-2 text-2xl font-bold text-ui-primary sm:text-3xl">
               Bank Accounts
             </h1>
 
-            <p className="mt-2 text-sm text-gray-500">
+            <p className="mt-2 text-sm text-ui-muted">
               View and manage customer bank account information.
             </p>
           </div>
 
           <Link
             href="/dashboard/bankStaff/accounts/new"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#172554] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#112D4E]"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-ui-btn-navy px-5 py-3 text-sm font-semibold text-white transition hover:bg-ui-btn-navy-hover"
           >
             <Plus size={18} />
             Create Bank Account
@@ -202,16 +202,16 @@ export default function BankAccountsPage() {
         </div>
 
         {/* ACCOUNTS TABLE */}
-        <div className="overflow-hidden rounded-2xl border border-[#DBE2EF] bg-white shadow-sm">
+        <div className="overflow-hidden rounded-2xl border border-ui-border bg-ui-card shadow-sm">
 
           {/* TABLE HEADER */}
-          <div className="flex flex-col gap-4 border-b border-gray-100 p-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-4 border-b border-ui-border-subtle p-5 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <h2 className="text-lg font-bold text-[#112D4E]">
+              <h2 className="text-lg font-bold text-ui-primary">
                 All Bank Accounts
               </h2>
 
-              <p className="mt-1 text-sm text-gray-500">
+              <p className="mt-1 text-sm text-ui-muted">
                 Search and review customer account records.
               </p>
             </div>
@@ -222,7 +222,7 @@ export default function BankAccountsPage() {
               <div className="relative">
                 <Search
                   size={18}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-ui-ink-subtle"
                 />
 
                 <input
@@ -230,7 +230,7 @@ export default function BankAccountsPage() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search accounts..."
-                  className="w-full rounded-xl border border-gray-200 py-2.5 pl-10 pr-4 text-sm outline-none transition focus:border-[#3F72AF] sm:w-64"
+                  className="w-full rounded-xl border bg-ui-input text-ui-primary placeholder:text-ui-placeholder border-ui-border py-2.5 pl-10 pr-4 text-sm outline-none transition focus:border-ui-input-focus sm:w-64"
                 />
               </div>
 
@@ -239,7 +239,7 @@ export default function BankAccountsPage() {
                 <select
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value)}
-                  className="w-full appearance-none rounded-xl border border-gray-200 bg-white py-2.5 pl-4 pr-10 text-sm text-gray-600 outline-none focus:border-[#3F72AF] sm:w-40"
+                  className="w-full appearance-none rounded-xl border border-ui-border bg-ui-input py-2.5 pl-4 pr-10 text-sm text-ui-secondary outline-none focus:border-ui-input-focus sm:w-40"
                 >
                   <option value="All">All Status</option>
                   <option value="Active">Active</option>
@@ -249,7 +249,7 @@ export default function BankAccountsPage() {
 
                 <ChevronDown
                   size={16}
-                  className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"
+                  className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-ui-ink-subtle"
                 />
               </div>
 
@@ -258,7 +258,7 @@ export default function BankAccountsPage() {
                 <select
                   value={typeFilter}
                   onChange={(e) => setTypeFilter(e.target.value)}
-                  className="w-full appearance-none rounded-xl border border-gray-200 bg-white py-2.5 pl-4 pr-10 text-sm text-gray-600 outline-none focus:border-[#3F72AF] sm:w-44"
+                  className="w-full appearance-none rounded-xl border border-ui-border bg-ui-input py-2.5 pl-4 pr-10 text-sm text-ui-secondary outline-none focus:border-ui-input-focus sm:w-44"
                 >
                   <option value="All">All Types</option>
                   <option value="Savings">Savings</option>
@@ -268,7 +268,7 @@ export default function BankAccountsPage() {
 
                 <ChevronDown
                   size={16}
-                  className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"
+                  className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-ui-ink-subtle"
                 />
               </div>
             </div>
@@ -277,7 +277,7 @@ export default function BankAccountsPage() {
           {/* TABLE */}
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1000px] text-left">
-              <thead className="bg-[#F9F7F7] text-xs uppercase tracking-wider text-gray-500">
+              <thead className="bg-ui-subtle text-xs uppercase tracking-wider text-ui-muted">
                 <tr>
                   <th className="px-5 py-4 font-semibold">Account Number</th>
                   <th className="px-5 py-4 font-semibold">Customer</th>
@@ -289,41 +289,41 @@ export default function BankAccountsPage() {
                 </tr>
               </thead>
 
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-ui-border-subtle">
                 {filteredAccounts.map((account) => (
                   <tr
                     key={account.id}
-                    className="transition hover:bg-[#F9F7F7]/70"
+                    className="transition hover:bg-ui-subtle"
                   >
                     <td className="px-5 py-4">
-                      <p className="font-semibold text-[#112D4E]">
+                      <p className="font-semibold text-ui-primary">
                         {account.accountNumber}
                       </p>
-                      <p className="mt-1 text-xs text-gray-400">
+                      <p className="mt-1 text-xs text-ui-ink-subtle">
                         {account.id}
                       </p>
                     </td>
 
                     <td className="px-5 py-4">
-                      <p className="font-semibold text-[#112D4E]">
+                      <p className="font-semibold text-ui-primary">
                         {account.customerName}
                       </p>
-                      <p className="mt-1 text-xs text-gray-400">
+                      <p className="mt-1 text-xs text-ui-ink-subtle">
                         {account.customerId}
                       </p>
                     </td>
 
-                    <td className="px-5 py-4 text-sm text-gray-600">
+                    <td className="px-5 py-4 text-sm text-ui-secondary">
                       {account.accountType}
                     </td>
 
                     <td className="px-5 py-4">
-                      <p className="font-semibold text-[#112D4E]">
+                      <p className="font-semibold text-ui-primary">
                         {account.currency} {account.balance}
                       </p>
                     </td>
 
-                    <td className="px-5 py-4 text-sm text-gray-600">
+                    <td className="px-5 py-4 text-sm text-ui-secondary">
                       {account.openedDate}
                     </td>
 
@@ -339,7 +339,7 @@ export default function BankAccountsPage() {
                       <button
                         type="button"
                         title="View account"
-                        className="rounded-lg border border-gray-200 p-2 text-[#3F72AF] transition hover:bg-[#DBE2EF]/50"
+                        className="rounded-lg border border-ui-border p-2 text-ui-info-fg transition hover:bg-ui-elevated"
                       >
                         <Eye size={17} />
                       </button>
@@ -351,7 +351,7 @@ export default function BankAccountsPage() {
                   <tr>
                     <td
                       colSpan={7}
-                      className="px-5 py-12 text-center text-sm text-gray-500"
+                      className="px-5 py-12 text-center text-sm text-ui-muted"
                     >
                       No accounts found. Try another search or filter.
                     </td>
@@ -362,19 +362,19 @@ export default function BankAccountsPage() {
           </div>
 
           {/* FOOTER */}
-          <div className="flex flex-col gap-2 border-t border-gray-100 px-5 py-4 text-sm text-gray-500 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-2 border-t border-ui-border-subtle px-5 py-4 text-sm text-ui-muted sm:flex-row sm:items-center sm:justify-between">
             <p>
               Showing {filteredAccounts.length} of {accounts.length} accounts
             </p>
 
-            <div className="flex items-center gap-2 text-xs text-[#3F72AF]">
+            <div className="flex items-center gap-2 text-xs text-ui-brand">
               <ArrowUpRight size={15} />
               Account records overview
             </div>
           </div>
         </div>
 
-        <p className="text-xs text-gray-400">
+        <p className="text-xs text-ui-ink-subtle">
           Prototype interface — all account records and balances shown are illustrative mock data.
         </p>
       </div>
@@ -394,20 +394,20 @@ function StatCard({
   icon: React.ReactNode;
 }) {
   return (
-    <div className="rounded-2xl border border-[#DBE2EF] bg-white p-5 shadow-sm">
+    <div className="rounded-2xl border border-ui-border bg-ui-card p-5 shadow-sm">
       <div className="flex items-center justify-between">
-        <p className="text-sm font-medium text-gray-500">{title}</p>
+        <p className="text-sm font-medium text-ui-muted">{title}</p>
 
-        <div className="rounded-xl bg-[#DBE2EF]/50 p-2.5 text-[#3F72AF]">
+        <div className="rounded-xl bg-ui-info-bg p-2.5 text-ui-info-fg">
           {icon}
         </div>
       </div>
 
-      <h3 className="mt-4 text-3xl font-bold text-[#112D4E]">
+      <h3 className="mt-4 text-3xl font-bold text-ui-primary">
         {value}
       </h3>
 
-      <p className="mt-1 text-xs text-gray-400">{description}</p>
+      <p className="mt-1 text-xs text-ui-ink-subtle">{description}</p>
     </div>
   );
 }
