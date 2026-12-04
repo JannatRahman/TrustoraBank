@@ -26,22 +26,22 @@ export default function BankLoading({
         <div className="absolute h-20 w-20 rounded-full bg-[#3F72AF]/15 animate-ping" style={{ animationDuration: "2s" }} />
         
         {/* Outer rotating ring */}
-        <div className="h-16 w-16 rounded-full border-3 border-[#DBE2EF] border-t-[#3F72AF] animate-spin" />
+        <div className="h-16 w-16 rounded-full border-3 border-ui-border border-t-ui-brand animate-spin" />
         
         {/* Inner Trustora Bank landmark icon */}
-        <div className="absolute inset-0 flex items-center justify-center text-[#112D4E]">
-          <Landmark className="h-7 w-7 text-[#112D4E]" />
+        <div className="absolute inset-0 flex items-center justify-center text-ui-primary">
+          <Landmark className="h-7 w-7 text-ui-primary" />
         </div>
       </div>
 
       {label && (
-        <h3 className="font-semibold text-[#112D4E] tracking-tight">
+        <h3 className="font-semibold text-ui-primary tracking-tight">
           {label}
         </h3>
       )}
 
       {subtext && (
-        <p className="mt-1 text-xs text-[#4F647E]">
+        <p className="mt-1 text-xs text-ui-muted">
           {subtext}
         </p>
       )}
@@ -50,8 +50,8 @@ export default function BankLoading({
 
   if (fullScreen) {
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#F9F7F7]/90 backdrop-blur-xs">
-        <div className="rounded-2xl border border-[#DBE2EF] bg-white/90 p-8 shadow-xl">
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-ui-page/90 backdrop-blur-xs">
+        <div className="rounded-2xl border border-ui-border bg-ui-card/95 p-8 shadow-xl">
           {content}
         </div>
       </div>

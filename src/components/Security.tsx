@@ -191,12 +191,12 @@ export default function Security() {
   return (
     <section
       id="security"
-      className="w-full scroll-mt-24 bg-[#F9F7F7] py-20 text-[#112D4E] sm:py-24 lg:py-28"
+      className="w-full scroll-mt-24 bg-ui-page py-20 text-ui-primary sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         {/* HERO */}
         <Reveal>
-          <div className="relative overflow-hidden rounded-[2rem] bg-[#112D4E] px-6 py-12 text-white sm:px-10 sm:py-16 lg:px-14 lg:py-20">
+          <div className="relative overflow-hidden rounded-[2rem] border border-transparent bg-[#112D4E] px-6 py-12 text-white dark:border-ui-border dark:bg-[#0D1E35] sm:px-10 sm:py-16 lg:px-14 lg:py-20">
             <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full border border-white/10" />
             <div className="pointer-events-none absolute -right-10 -top-10 h-52 w-52 rounded-full border border-white/10" />
             <div className="pointer-events-none absolute -bottom-32 left-1/3 h-72 w-72 rounded-full bg-[#3F72AF]/20 blur-3xl" />
@@ -305,15 +305,15 @@ export default function Security() {
         {/* SECTION INTRO */}
         <Reveal>
           <div className="mx-auto mt-24 max-w-2xl text-center sm:mt-28">
-            <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#3F72AF]">
+            <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-ui-brand">
               Built around protection
             </span>
 
-            <h3 className="mt-4 text-2xl font-semibold tracking-tight text-[#112D4E] sm:text-3xl lg:text-4xl">
+            <h3 className="mt-4 text-2xl font-semibold tracking-tight text-ui-primary sm:text-3xl lg:text-4xl">
               Four important layers of security
             </h3>
 
-            <p className="mt-4 text-sm leading-7 text-[#6B7280] sm:text-base">
+            <p className="mt-4 text-sm leading-7 text-ui-muted sm:text-base">
               Explore the principles behind protecting account access,
               personal information, and financial activity.
             </p>
@@ -329,42 +329,42 @@ export default function Security() {
             return (
               <Reveal key={pillar.id} delay={index * 90}>
                 <article
-                  className={`h-full rounded-3xl border bg-white p-6 transition-all duration-300 sm:p-8 ${
+                  className={`h-full rounded-3xl border bg-ui-card p-6 transition-all duration-300 sm:p-8 ${
                     isSelected
-                      ? "border-[#3F72AF] shadow-[0_16px_45px_-30px_rgba(17,45,78,0.4)]"
-                      : "border-[#DBE2EF] hover:-translate-y-1 hover:border-[#A9BEDA] hover:shadow-lg"
+                      ? "border-ui-brand shadow-[0_16px_45px_-30px_rgba(17,45,78,0.4)]"
+                      : "border-ui-border hover:-translate-y-1 hover:border-ui-brand/60 hover:shadow-lg"
                   }`}
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div
                       className={`flex h-12 w-12 items-center justify-center rounded-2xl transition-colors duration-300 ${
                         isSelected
-                          ? "bg-[#172554] text-white"
-                          : "bg-[#EDF3FA] text-[#3F72AF]"
+                          ? "bg-ui-btn-navy text-white"
+                          : "bg-ui-elevated text-ui-brand"
                       }`}
                     >
                       <Icon className="h-6 w-6" />
                     </div>
 
-                    <span className="rounded-full bg-[#F3F6FA] px-3 py-1.5 text-[10px] font-semibold tracking-wide text-[#526782]">
+                    <span className="rounded-full bg-ui-subtle px-3 py-1.5 text-[10px] font-semibold tracking-wide text-ui-secondary">
                       {pillar.badge}
                     </span>
                   </div>
 
-                  <h4 className="mt-6 text-xl font-semibold tracking-tight text-[#112D4E]">
+                  <h4 className="mt-6 text-xl font-semibold tracking-tight text-ui-primary">
                     {pillar.title}
                   </h4>
 
-                  <p className="mt-3 text-sm leading-7 text-[#6B7280]">
+                  <p className="mt-3 text-sm leading-7 text-ui-muted">
                     {pillar.summary}
                   </p>
 
-                  <div className="mt-6 border-t border-[#E8EDF4] pt-5">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#3F72AF]">
+                  <div className="mt-6 border-t border-ui-border-subtle pt-5">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-ui-brand">
                       Security focus
                     </p>
 
-                    <p className="mt-2 text-sm font-medium text-[#112D4E]">
+                    <p className="mt-2 text-sm font-medium text-ui-primary">
                       {pillar.technicalHighlight}
                     </p>
                   </div>
@@ -373,10 +373,10 @@ export default function Security() {
                     type="button"
                     onClick={() => setActivePillarId(pillar.id)}
                     aria-pressed={isSelected}
-                    className={`group mt-6 inline-flex cursor-pointer items-center gap-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3F72AF] focus-visible:ring-offset-4 ${
+                    className={`group mt-6 inline-flex cursor-pointer items-center gap-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-brand focus-visible:ring-offset-4 ${
                       isSelected
-                        ? "text-[#3F72AF]"
-                        : "text-[#112D4E] hover:text-[#3F72AF]"
+                        ? "text-ui-brand"
+                        : "text-ui-primary hover:text-ui-brand"
                     }`}
                   >
                     {isSelected
@@ -394,7 +394,7 @@ export default function Security() {
         {/* SELECTED SECURITY DETAIL */}
         <Reveal>
           <div
-            className="mt-8 overflow-hidden rounded-3xl bg-[#172554] text-white"
+            className="mt-8 overflow-hidden rounded-3xl border border-transparent bg-[#172554] text-white dark:border-ui-border dark:bg-[#0D1E35]"
             aria-live="polite"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12">
@@ -457,15 +457,15 @@ export default function Security() {
         <Reveal>
           <div className="mt-24 sm:mt-28">
             <div className="mx-auto max-w-2xl text-center">
-              <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#3F72AF]">
+              <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-ui-brand">
                 Our approach
               </span>
 
-              <h3 className="mt-4 text-2xl font-semibold tracking-tight text-[#112D4E] sm:text-3xl">
+              <h3 className="mt-4 text-2xl font-semibold tracking-tight text-ui-primary sm:text-3xl">
                 Security is more than a feature
               </h3>
 
-              <p className="mt-4 text-sm leading-7 text-[#6B7280]">
+              <p className="mt-4 text-sm leading-7 text-ui-muted">
                 A thoughtful banking experience considers security at every
                 stage, from signing in to completing a transaction.
               </p>
@@ -478,18 +478,18 @@ export default function Security() {
                 return (
                   <div
                     key={principle.title}
-                    className="rounded-2xl border border-[#DBE2EF] bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
+                    className="rounded-2xl border border-ui-border bg-ui-card p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
                     style={{ transitionDelay: `${index * 40}ms` }}
                   >
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EDF3FA] text-[#3F72AF]">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-ui-elevated text-ui-brand">
                       <Icon className="h-5 w-5" />
                     </div>
 
-                    <h4 className="mt-5 text-sm font-semibold text-[#112D4E]">
+                    <h4 className="mt-5 text-sm font-semibold text-ui-primary">
                       {principle.title}
                     </h4>
 
-                    <p className="mt-2 text-xs leading-6 text-[#7B8798]">
+                    <p className="mt-2 text-xs leading-6 text-ui-muted">
                       {principle.description}
                     </p>
                   </div>
@@ -501,18 +501,18 @@ export default function Security() {
 
         {/* CUSTOMER SAFETY NOTE */}
         <Reveal>
-          <div className="mt-16 flex flex-col gap-6 rounded-3xl border border-[#DBE2EF] bg-[#FCF8E8] p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+          <div className="mt-16 flex flex-col gap-6 rounded-3xl border border-ui-border bg-ui-cream p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex items-start gap-4">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#172554] text-white">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-ui-btn-navy text-white">
                 <TriangleExclamation className="h-5 w-5" />
               </div>
 
               <div>
-                <h4 className="text-base font-semibold text-[#112D4E]">
+                <h4 className="text-base font-semibold text-ui-primary">
                   Keep your banking information private
                 </h4>
 
-                <p className="mt-2 max-w-2xl text-sm leading-6 text-[#6B7280]">
+                <p className="mt-2 max-w-2xl text-sm leading-6 text-ui-muted">
                   Never share your password, transaction PIN, or one-time
                   verification code with anyone. Be cautious with unexpected
                   links and messages asking for your financial information.
@@ -522,7 +522,7 @@ export default function Security() {
 
             <Link
               href="/contact"
-              className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-[#3F72AF] no-underline transition-colors hover:text-[#172554]"
+              className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-ui-brand no-underline transition-colors hover:text-ui-brand-strong"
             >
               Need assistance?
               <ArrowRight className="h-4 w-4" />
@@ -531,7 +531,7 @@ export default function Security() {
         </Reveal>
 
         {/* IMPLEMENTATION DISCLAIMER */}
-        <p className="mx-auto mt-8 max-w-3xl text-center text-[11px] leading-5 text-[#929CAB]">
+        <p className="mx-auto mt-8 max-w-3xl text-center text-[11px] leading-5 text-ui-ink-subtle">
           Security features described on this page represent the platform&apos;s
           intended design and illustrative security approach. Actual
           protections depend on implementation, configuration, and independent

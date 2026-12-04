@@ -62,7 +62,7 @@ const metrics = [
 
 export default function AboutUs() {
   return (
-    <main className="w-full overflow-hidden bg-[#F9F7F7] text-[#112D4E]">
+    <main className="w-full overflow-hidden bg-ui-page text-ui-primary">
       <style jsx global>{`
         html {
           scroll-behavior: smooth;
@@ -115,13 +115,13 @@ export default function AboutUs() {
 
       {/* HERO / ABOUT INTRO */}
       <section id="about"  className="relative scroll mt-24 px-5 pb-20 pt-20 sm:pb-24 sm:pt-24 lg:px-8 lg:pb-32 lg:pt-28">
-        <div className="pointer-events-none absolute -right-40 -top-40 h-[420px] w-[420px] rounded-full bg-[#DBE2EF]/60 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-32 -left-40 h-[350px] w-[350px] rounded-full bg-[#FCF8E8]/80 blur-3xl" />
+        <div className="pointer-events-none absolute -right-40 -top-40 h-[420px] w-[420px] rounded-full bg-[#DBE2EF]/60 blur-3xl dark:bg-[#3F72AF]/15" />
+        <div className="pointer-events-none absolute -bottom-32 -left-40 h-[350px] w-[350px] rounded-full bg-[#FCF8E8]/80 blur-3xl dark:bg-[#1E3A5F]/25" />
 
         <div className="relative mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-20">
           {/* IMAGE */}
           <div className="about-reveal relative" style={{ animationDelay: "100ms" }}>
-            <div className="relative overflow-hidden rounded-[2rem] border border-[#DBE2EF] bg-white p-2 shadow-[0_25px_70px_rgba(17,45,78,0.10)]">
+            <div className="relative overflow-hidden rounded-[2rem] border border-ui-border bg-ui-card p-2 shadow-[0_25px_70px_rgba(17,45,78,0.10)]">
               <div
                 role="img"
                 aria-label="Professionals discussing modern digital banking"
@@ -132,7 +132,7 @@ export default function AboutUs() {
                 }}
               />
 
-              <div className="pointer-events-none absolute inset-2 rounded-[1.5rem] bg-gradient-to-t from-[#112D4E]/60 via-transparent to-transparent" />
+              <div className="pointer-events-none absolute inset-2 rounded-[1.5rem] bg-gradient-to-t from-[#112D4E]/70 via-transparent to-transparent" />
 
               <div className="absolute bottom-7 left-7 right-7 text-white sm:bottom-9 sm:left-9">
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#DBE2EF]">
@@ -145,16 +145,16 @@ export default function AboutUs() {
             </div>
 
             {/* FLOATING CARD */}
-            <div className="about-float relative mx-4 -mt-5 rounded-2xl border border-[#DBE2EF] bg-white p-5 shadow-xl sm:absolute sm:-bottom-8 sm:-right-5 sm:mx-0 sm:mt-0 sm:max-w-[290px]">
+            <div className="about-float relative mx-4 -mt-5 rounded-2xl border border-ui-border bg-ui-card p-5 shadow-xl sm:absolute sm:-bottom-8 sm:-right-5 sm:mx-0 sm:mt-0 sm:max-w-[290px]">
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#172554] text-white">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-ui-btn-navy text-white">
                   <ShieldCheck className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-sm font-bold text-[#112D4E]">
+                  <p className="text-sm font-bold text-ui-primary">
                     Security-focused banking
                   </p>
-                  <p className="mt-1 text-xs leading-relaxed text-[#6B7280]">
+                  <p className="mt-1 text-xs leading-relaxed text-ui-muted">
                     Designed with customer protection in mind.
                   </p>
                 </div>
@@ -164,23 +164,23 @@ export default function AboutUs() {
 
           {/* INTRO TEXT */}
           <div className="about-reveal lg:pl-2" style={{ animationDelay: "250ms" }}>
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#DBE2EF] bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#3F72AF]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#3F72AF]" />
+            <span className="inline-flex items-center gap-2 rounded-full border border-ui-border bg-ui-card px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-ui-brand">
+              <span className="h-1.5 w-1.5 rounded-full bg-ui-brand" />
               About Trustora
             </span>
 
-            <h1 className="mt-7 max-w-xl text-4xl font-bold leading-[1.13] tracking-tight text-[#112D4E] sm:text-5xl lg:text-[3.6rem]">
+            <h1 className="mt-7 max-w-xl text-4xl font-bold leading-[1.13] tracking-tight text-ui-primary sm:text-5xl lg:text-[3.6rem]">
               Banking that puts{" "}
-              <span className="text-[#3F72AF]">you</span> first.
+              <span className="text-ui-brand">you</span> first.
             </h1>
 
-            <p className="mt-7 max-w-xl text-base leading-8 text-[#4B5563] sm:text-lg">
+            <p className="mt-7 max-w-xl text-base leading-8 text-ui-secondary sm:text-lg">
               We believe managing money should feel clear, convenient, and
               empowering. Trustora brings essential banking experiences
               together in one thoughtfully designed digital platform.
             </p>
 
-            <p className="mt-4 max-w-xl text-sm leading-7 text-[#6B7280]">
+            <p className="mt-4 max-w-xl text-sm leading-7 text-ui-muted">
               From everyday account management to transfers and loan
               applications, our goal is to make financial tools easier to
               understand and more comfortable to use.
@@ -189,8 +189,8 @@ export default function AboutUs() {
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               {principles.map((item) => (
                 <div key={item} className="flex items-start gap-3">
-                  <CircleCheckFill className="mt-0.5 h-4 w-4 shrink-0 text-[#3F72AF]" />
-                  <span className="text-sm font-medium leading-6 text-[#112D4E]">
+                  <CircleCheckFill className="mt-0.5 h-4 w-4 shrink-0 text-ui-brand" />
+                  <span className="text-sm font-medium leading-6 text-ui-primary">
                     {item}
                   </span>
                 </div>
@@ -200,7 +200,7 @@ export default function AboutUs() {
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <Link
                 href="/register"
-                className="group inline-flex cursor-pointer items-center gap-3 rounded-xl bg-[#172554] px-6 py-3.5 text-sm font-semibold text-white no-underline shadow-lg shadow-[#172554]/15 transition-all duration-300 hover:-translate-y-1 hover:bg-[#112D4E] hover:shadow-xl"
+                className="group inline-flex cursor-pointer items-center gap-3 rounded-xl bg-ui-btn-navy px-6 py-3.5 text-sm font-semibold text-white no-underline shadow-lg shadow-[#172554]/15 transition-all duration-300 hover:-translate-y-1 hover:bg-ui-btn-navy-hover hover:shadow-xl"
               >
                 Get Started
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -208,7 +208,7 @@ export default function AboutUs() {
 
               <Link
                 href="/#security"
-                className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#DBE2EF] bg-white px-6 py-3.5 text-sm font-semibold text-[#112D4E] no-underline transition-all duration-300 hover:-translate-y-1 hover:border-[#3F72AF] hover:text-[#3F72AF]"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-ui-border bg-ui-card px-6 py-3.5 text-sm font-semibold text-ui-primary no-underline transition-all duration-300 hover:-translate-y-1 hover:border-ui-brand hover:text-ui-brand"
               >
                 Explore Security
               </Link>
@@ -219,23 +219,23 @@ export default function AboutUs() {
 
       {/* HIGHLIGHT STRIP */}
       <section className="px-5 py-5 lg:px-8">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-7 rounded-3xl border border-[#DBE2EF] bg-white px-6 py-9 shadow-sm sm:grid-cols-4 sm:px-10">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-7 rounded-3xl border border-ui-border bg-ui-card px-6 py-9 shadow-sm sm:grid-cols-4 sm:px-10">
           {metrics.map((metric, index) => (
             <div
               key={metric.label}
               className="about-reveal text-center sm:text-left"
               style={{ animationDelay: `${index * 100}ms` }}
             >
-              <p className="text-2xl font-bold tracking-tight text-[#112D4E] sm:text-3xl">
+              <p className="text-2xl font-bold tracking-tight text-ui-primary sm:text-3xl">
                 {metric.value}
               </p>
-              <p className="mt-2 text-xs font-medium leading-5 text-[#6B7280] sm:text-sm">
+              <p className="mt-2 text-xs font-medium leading-5 text-ui-muted sm:text-sm">
                 {metric.label}
               </p>
             </div>
           ))}
         </div>
-        <p className="mx-auto mt-3 max-w-7xl text-right text-[10px] text-[#9CA3AF]">
+        <p className="mx-auto mt-3 max-w-7xl text-right text-[10px] text-ui-ink-subtle">
           Illustrative platform highlights
         </p>
       </section>
@@ -244,47 +244,47 @@ export default function AboutUs() {
       <section className="px-5 py-24 lg:px-8 lg:py-32">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-2xl text-center">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#3F72AF]">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-ui-brand">
               Our Purpose
             </span>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#112D4E] sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-ui-primary sm:text-4xl">
               What drives Trustora
             </h2>
-            <p className="mt-4 text-sm leading-7 text-[#6B7280] sm:text-base">
+            <p className="mt-4 text-sm leading-7 text-ui-muted sm:text-base">
               Everything we build starts with a simple idea: financial
               technology should work for people.
             </p>
           </div>
 
           <div className="mt-14 grid gap-6 md:grid-cols-2">
-            <div className="group rounded-3xl border border-[#DBE2EF] bg-white p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#112D4E]/5 sm:p-10">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#DBE2EF]/70 text-[#172554] transition-colors duration-300 group-hover:bg-[#172554] group-hover:text-white">
+            <div className="group rounded-3xl border border-ui-border bg-ui-card p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#112D4E]/5 sm:p-10">
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-ui-elevated text-ui-brand transition-colors duration-300 group-hover:bg-ui-btn-navy group-hover:text-white">
                 <Target className="h-6 w-6" />
               </div>
-              <p className="mt-8 text-xs font-bold uppercase tracking-[0.18em] text-[#3F72AF]">
+              <p className="mt-8 text-xs font-bold uppercase tracking-[0.18em] text-ui-brand">
                 Our Mission
               </p>
-              <h3 className="mt-3 text-2xl font-bold text-[#112D4E]">
+              <h3 className="mt-3 text-2xl font-bold text-ui-primary">
                 Make banking simpler.
               </h3>
-              <p className="mt-4 max-w-lg text-sm leading-7 text-[#6B7280]">
+              <p className="mt-4 max-w-lg text-sm leading-7 text-ui-muted">
                 To create accessible, transparent, and intuitive digital
                 banking experiences that help people manage their finances
                 with greater confidence.
               </p>
             </div>
 
-            <div className="group rounded-3xl border border-[#E8E0C9] bg-[#FCF8E8]/70 p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#112D4E]/5 sm:p-10">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#172554] text-white transition-transform duration-300 group-hover:rotate-6">
+            <div className="group rounded-3xl border border-[#E8E0C9] bg-[#FCF8E8]/70 p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#112D4E]/5 dark:border-ui-border dark:bg-ui-elevated/70 sm:p-10">
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-ui-btn-navy text-white transition-transform duration-300 group-hover:rotate-6">
                 <Eye className="h-6 w-6" />
               </div>
-              <p className="mt-8 text-xs font-bold uppercase tracking-[0.18em] text-[#3F72AF]">
+              <p className="mt-8 text-xs font-bold uppercase tracking-[0.18em] text-ui-brand">
                 Our Vision
               </p>
-              <h3 className="mt-3 text-2xl font-bold text-[#112D4E]">
+              <h3 className="mt-3 text-2xl font-bold text-ui-primary">
                 Build trust through technology.
               </h3>
-              <p className="mt-4 max-w-lg text-sm leading-7 text-[#6B7280]">
+              <p className="mt-4 max-w-lg text-sm leading-7 text-ui-muted">
                 To shape a more approachable digital banking experience where
                 thoughtful innovation, customer protection, and human needs
                 come together.
@@ -295,18 +295,18 @@ export default function AboutUs() {
       </section>
 
       {/* CORE VALUES */}
-      <section className="border-y border-[#DBE2EF] bg-white px-5 py-24 lg:px-8 lg:py-28">
+      <section className="border-y border-ui-border bg-ui-card px-5 py-24 lg:px-8 lg:py-28">
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <div className="max-w-xl">
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#3F72AF]">
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-ui-brand">
                 What Matters to Us
               </span>
-              <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#112D4E] sm:text-4xl">
+              <h2 className="mt-4 text-3xl font-bold tracking-tight text-ui-primary sm:text-4xl">
                 Our values shape every experience.
               </h2>
             </div>
-            <p className="max-w-md text-sm leading-7 text-[#6B7280]">
+            <p className="max-w-md text-sm leading-7 text-ui-muted">
               The principles behind the way we think, design, and build our
               digital banking platform.
             </p>
@@ -316,16 +316,16 @@ export default function AboutUs() {
             {coreValues.map(({ title, description, icon: Icon }, index) => (
               <article
                 key={title}
-                className="about-reveal group rounded-2xl border border-[#DBE2EF] bg-[#F9F7F7] p-6 transition-all duration-300 hover:-translate-y-2 hover:border-[#3F72AF]/60 hover:bg-white hover:shadow-xl hover:shadow-[#112D4E]/5"
+                className="about-reveal group rounded-2xl border border-ui-border bg-ui-page p-6 transition-all duration-300 hover:-translate-y-2 hover:border-ui-brand/60 hover:bg-ui-elevated hover:shadow-xl hover:shadow-[#112D4E]/5"
                 style={{ animationDelay: `${index * 100}ms` }}
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-[#3F72AF] shadow-sm transition-all duration-300 group-hover:bg-[#172554] group-hover:text-white">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-ui-card text-ui-brand shadow-sm transition-all duration-300 group-hover:bg-ui-btn-navy group-hover:text-white">
                   <Icon className="h-5 w-5" />
                 </div>
-                <h3 className="mt-7 text-lg font-bold text-[#112D4E]">
+                <h3 className="mt-7 text-lg font-bold text-ui-primary">
                   {title}
                 </h3>
-                <p className="mt-3 text-sm leading-7 text-[#6B7280]">
+                <p className="mt-3 text-sm leading-7 text-ui-muted">
                   {description}
                 </p>
               </article>
@@ -336,7 +336,7 @@ export default function AboutUs() {
 
       {/* CLOSING CTA */}
       <section className="px-5 py-24 lg:px-8 lg:py-28">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-[#172554] px-7 py-16 text-center sm:px-12 sm:py-20">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-transparent bg-[#172554] px-7 py-16 text-center dark:border-ui-border dark:bg-[#0D1E35] sm:px-12 sm:py-20">
           <div className="pointer-events-none absolute -right-20 -top-32 h-80 w-80 rounded-full border border-white/10" />
           <div className="pointer-events-none absolute -bottom-40 -left-20 h-96 w-96 rounded-full border border-white/10" />
           <div className="pointer-events-none absolute right-20 top-10 h-40 w-40 rounded-full bg-[#3F72AF]/20 blur-3xl" />

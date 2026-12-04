@@ -13,7 +13,7 @@ export default function AboutPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-[#F9F7F7] pt-6">
+      <main className="min-h-screen bg-ui-page pt-6">
         <AboutUs />
       </main>
       <Footer />

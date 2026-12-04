@@ -50,7 +50,7 @@ const socialLinks = [
 
 function Footer() {
   return (
-    <footer className="relative w-full overflow-hidden bg-white text-[#112D4E]">
+    <footer className="relative w-full overflow-hidden bg-ui-card text-ui-primary">
       <style jsx global>{`
         @keyframes footerFadeUp {
           from {
@@ -76,7 +76,7 @@ function Footer() {
 
       {/* TOP CALL TO ACTION */}
       <section className="px-5 pb-16 pt-20 sm:px-7 sm:pb-20 lg:px-8 lg:pt-24">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-[#172554] px-7 py-12 sm:px-12 sm:py-16 lg:px-16">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-transparent bg-[#172554] px-7 py-12 dark:border-ui-border dark:bg-[#0D1E35] sm:px-12 sm:py-16 lg:px-16">
           {/* Background decoration */}
           <div className="pointer-events-none absolute -right-20 -top-36 h-80 w-80 rounded-full border border-white/10" />
           <div className="pointer-events-none absolute -right-5 -top-20 h-60 w-60 rounded-full border border-white/10" />
@@ -124,7 +124,7 @@ function Footer() {
       </section>
 
       {/* MAIN FOOTER */}
-      <div className="border-t border-[#DBE2EF] bg-[#F9F7F7] px-5 pb-8 pt-16 sm:px-7 lg:px-8">
+      <div className="border-t border-ui-border bg-ui-page px-5 pb-8 pt-16 sm:px-7 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-12 pb-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10">
 
@@ -136,9 +136,9 @@ function Footer() {
               <Link
                 href="/"
                 aria-label="Trustora Bank homepage"
-                className="group inline-flex cursor-pointer items-center gap-3 text-[#112D4E] no-underline"
+                className="group inline-flex cursor-pointer items-center gap-3 text-ui-primary no-underline"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#172554] text-white shadow-md transition-transform duration-300 group-hover:-translate-y-1">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-ui-btn-navy text-white shadow-md transition-transform duration-300 group-hover:-translate-y-1">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="27"
@@ -161,16 +161,16 @@ function Footer() {
                 </div>
 
                 <div className="flex flex-col">
-                  <span className="text-xl font-bold tracking-tight">
+                  <span className="text-xl font-bold tracking-tight text-ui-primary">
                     Trustora
                   </span>
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#6B7280]">
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-ui-muted">
                     Bank
                   </span>
                 </div>
               </Link>
 
-              <p className="max-w-sm text-sm leading-7 text-[#6B7280]">
+              <p className="max-w-sm text-sm leading-7 text-ui-muted">
                 A modern digital banking experience designed to make everyday
                 financial activities simpler, clearer, and more convenient.
               </p>
@@ -183,7 +183,7 @@ function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Visit Trustora on ${name}`}
-                    className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#DBE2EF] bg-white text-[#112D4E] transition-all duration-300 hover:-translate-y-1 hover:border-[#172554] hover:bg-[#172554] hover:text-white"
+                    className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-ui-border bg-ui-card text-ui-primary transition-all duration-300 hover:-translate-y-1 hover:border-ui-brand hover:bg-ui-btn hover:text-white"
                   >
                     <Icon className="h-4 w-4" />
                   </a>
@@ -196,7 +196,7 @@ function Footer() {
               className="footer-fade-up lg:col-span-2"
               style={{ animationDelay: "120ms" }}
             >
-              <h3 className="text-sm font-bold text-[#112D4E]">
+              <h3 className="text-sm font-bold text-ui-primary">
                 Company
               </h3>
 
@@ -205,7 +205,7 @@ function Footer() {
                   <li key={item.name}>
                     <Link
                       href={item.href}
-                      className="group inline-flex cursor-pointer items-center gap-1 text-sm text-[#6B7280] no-underline transition-colors duration-200 hover:text-[#3F72AF]"
+                      className="group inline-flex cursor-pointer items-center gap-1 text-sm text-ui-muted no-underline transition-colors duration-200 hover:text-ui-brand"
                     >
                       {item.name}
                       <ArrowUpRight className="h-3 w-3 opacity-0 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100" />
@@ -220,7 +220,7 @@ function Footer() {
               className="footer-fade-up lg:col-span-3"
               style={{ animationDelay: "190ms" }}
             >
-              <h3 className="text-sm font-bold text-[#112D4E]">
+              <h3 className="text-sm font-bold text-ui-primary">
                 Quick Links
               </h3>
 
@@ -229,7 +229,7 @@ function Footer() {
                   <li key={item.name}>
                     <Link
                       href={item.href}
-                      className="group inline-flex cursor-pointer items-center gap-1 text-sm text-[#6B7280] no-underline transition-colors duration-200 hover:text-[#3F72AF]"
+                      className="group inline-flex cursor-pointer items-center gap-1 text-sm text-ui-muted no-underline transition-colors duration-200 hover:text-ui-brand"
                     >
                       {item.name}
                       <ArrowUpRight className="h-3 w-3 opacity-0 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100" />
@@ -244,26 +244,26 @@ function Footer() {
               className="footer-fade-up lg:col-span-3"
               style={{ animationDelay: "260ms" }}
             >
-              <h3 className="text-sm font-bold text-[#112D4E]">
+              <h3 className="text-sm font-bold text-ui-primary">
                 Get in Touch
               </h3>
 
-              <p className="mt-5 max-w-xs text-sm leading-6 text-[#6B7280]">
+              <p className="mt-5 max-w-xs text-sm leading-6 text-ui-muted">
                 Have a question about Trustora? Get in touch with our team.
               </p>
 
               <ul className="mt-6 space-y-5">
                 <li className="flex items-start gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-[#3F72AF]">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-ui-border-subtle bg-ui-card text-ui-brand">
                     <Envelope className="h-4 w-4" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#9CA3AF]">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-ui-ink-subtle">
                       Email
                     </p>
                     <a
                       href="mailto:support@trustorabank.com"
-                      className="mt-1 block break-all text-sm font-medium text-[#112D4E] transition-colors hover:text-[#3F72AF]"
+                      className="mt-1 block break-all text-sm font-medium text-ui-primary transition-colors hover:text-ui-brand"
                     >
                       support@trustorabank.com
                     </a>
@@ -271,16 +271,16 @@ function Footer() {
                 </li>
 
                 <li className="flex items-start gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-[#3F72AF]">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-ui-border-subtle bg-ui-card text-ui-brand">
                     <Handset className="h-4 w-4" />
                   </div>
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#9CA3AF]">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-ui-ink-subtle">
                       Phone
                     </p>
                     <a
                       href="tel:+18004567890"
-                      className="mt-1 block text-sm font-medium text-[#112D4E] transition-colors hover:text-[#3F72AF]"
+                      className="mt-1 block text-sm font-medium text-ui-primary transition-colors hover:text-ui-brand"
                     >
                       +1 (800) 456-7890
                     </a>
@@ -288,14 +288,14 @@ function Footer() {
                 </li>
 
                 <li className="flex items-start gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-[#3F72AF]">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-ui-border-subtle bg-ui-card text-ui-brand">
                     <MapPin className="h-4 w-4" />
                   </div>
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#9CA3AF]">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-ui-ink-subtle">
                       Location
                     </p>
-                    <p className="mt-1 text-sm leading-6 text-[#6B7280]">
+                    <p className="mt-1 text-sm leading-6 text-ui-muted">
                       Digital banking platform
                     </p>
                   </div>
@@ -305,8 +305,8 @@ function Footer() {
           </div>
 
           {/* BOTTOM BAR */}
-          <div className="flex flex-col gap-5 border-t border-[#DBE2EF] pt-7 md:flex-row md:items-center md:justify-between">
-            <p className="text-xs text-[#9CA3AF]">
+          <div className="flex flex-col gap-5 border-t border-ui-border pt-7 md:flex-row md:items-center md:justify-between">
+            <p className="text-xs text-ui-ink-subtle">
               © 2026 Trustora Bank. All rights reserved.
             </p>
 
@@ -315,7 +315,7 @@ function Footer() {
                 <Link
                   key={item.name}
                   href={item.href}
-                  className="cursor-pointer text-xs font-medium text-[#6B7280] no-underline transition-colors hover:text-[#3F72AF]"
+                  className="cursor-pointer text-xs font-medium text-ui-muted no-underline transition-colors hover:text-ui-brand"
                 >
                   {item.name}
                 </Link>
@@ -324,7 +324,7 @@ function Footer() {
 
             <Link
               href="/"
-              className="group inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-[#3F72AF] no-underline transition-colors hover:text-[#172554]"
+              className="group inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-ui-brand no-underline transition-colors hover:text-ui-brand-strong"
             >
               Back to top
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

@@ -27,6 +27,20 @@ function getSystemTheme(): ResolvedTheme {
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
+function applyThemeToDocument(resolved: ResolvedTheme) {
+  if (typeof document === "undefined") return;
+  const root = document.documentElement;
+  if (resolved === "dark") {
+    root.classList.add("dark");
+    root.setAttribute("data-theme", "dark");
+    root.style.colorScheme = "dark";
+  } else {
+    root.classList.remove("dark");
+    root.setAttribute("data-theme", "light");
+    root.style.colorScheme = "light";
+  }
+}
+
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>("system");
   const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>("light");
@@ -46,12 +60,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       const resolved =
         initialTheme === "system" ? getSystemTheme() : initialTheme;
       setResolvedTheme(resolved);
-
-      if (resolved === "dark") {
-        document.documentElement.classList.add("dark");
-      } else {
-        document.documentElement.classList.remove("dark");
-      }
+      applyThemeToDocument(resolved);
     } catch {
       // Fallback in environments without localStorage
     } finally {
@@ -69,11 +78,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       if (theme === "system") {
         const newResolved = mediaQuery.matches ? "dark" : "light";
         setResolvedTheme(newResolved);
-        if (newResolved === "dark") {
-          document.documentElement.classList.add("dark");
-        } else {
-          document.documentElement.classList.remove("dark");
-        }
+        applyThemeToDocument(newResolved);
       }
     };
 
@@ -93,12 +98,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     const resolved =
       newTheme === "system" ? getSystemTheme() : (newTheme as ResolvedTheme);
     setResolvedTheme(resolved);
-
-    if (resolved === "dark") {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
+    applyThemeToDocument(resolved);
   };
 
   const toggleTheme = () => {

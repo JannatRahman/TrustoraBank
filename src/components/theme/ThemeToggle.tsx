@@ -42,7 +42,7 @@ export default function ThemeToggle({
           ? `Current theme: Dark (mode: ${theme}). Click to switch to Light.`
           : `Current theme: Light (mode: ${theme}). Click to switch to Dark.`
       }
-      className={`group relative inline-flex items-center gap-2 rounded-xl border border-gray-200/80 bg-white/80 p-2 text-gray-700 shadow-xs backdrop-blur-md transition-all duration-200 hover:border-[#3F72AF] hover:bg-white hover:text-[#3F72AF] hover:shadow-sm dark:border-white/10 dark:bg-white/5 dark:text-gray-200 dark:hover:border-white/20 dark:hover:bg-white/10 dark:hover:text-white ${className}`}
+      className={`group relative inline-flex items-center gap-2 rounded-xl border border-ui-border-strong bg-ui-card/90 p-2 text-ui-primary shadow-xs backdrop-blur-md transition-all duration-200 hover:border-ui-brand hover:bg-ui-subtle hover:text-ui-brand hover:shadow-sm ${className}`}
     >
       <div className="relative flex h-5 w-5 items-center justify-center">
         {/* Sun Icon */}

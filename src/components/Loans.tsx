@@ -201,25 +201,25 @@ export default function Loans() {
   return (
     <section
       id="loans"
-      className="w-full scroll-mt-24 bg-[#F9F7F7] py-20 text-[#112D4E] sm:py-24 lg:py-28"
+      className="w-full scroll-mt-24 bg-ui-page py-20 text-ui-primary sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         {/* INTRODUCTION */}
         <Reveal>
           <div className="mx-auto max-w-3xl text-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#DBE2EF] bg-white px-4 py-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#3F72AF]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#3F72AF]" />
+            <span className="inline-flex items-center gap-2 rounded-full border border-ui-border bg-ui-card px-4 py-2 text-[11px] font-bold uppercase tracking-[0.16em] text-ui-brand">
+              <span className="h-1.5 w-1.5 rounded-full bg-ui-brand" />
               Financing made clearer
             </span>
 
-            <h2 className="mt-6 text-3xl font-semibold leading-[1.15] tracking-tight text-[#112D4E] sm:text-4xl lg:text-5xl">
+            <h2 className="mt-6 text-3xl font-semibold leading-[1.15] tracking-tight text-ui-primary sm:text-4xl lg:text-5xl">
               The right financing.
-              <span className="block text-[#3F72AF]">
+              <span className="block text-ui-brand">
                 A clearer way forward.
               </span>
             </h2>
 
-            <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-[#6B7280] sm:text-base">
+            <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-ui-muted sm:text-base">
               Whether you are planning something personal, buying a home, or
               growing a business, explore financing options designed around
               your goals.
@@ -236,60 +236,60 @@ export default function Loans() {
             return (
               <Reveal key={loan.id} delay={index * 100}>
                 <article
-                  className={`group flex h-full flex-col rounded-3xl border p-6 transition-all duration-300 sm:p-7 ${
+                  className={`group flex h-full flex-col rounded-3xl border bg-ui-card p-6 transition-all duration-300 sm:p-7 ${
                     isSelected
-                      ? "border-[#3F72AF] bg-white shadow-[0_18px_50px_-28px_rgba(17,45,78,0.35)]"
-                      : "border-[#DBE2EF] bg-white hover:-translate-y-1 hover:border-[#9BB6D8] hover:shadow-lg"
+                      ? "border-ui-brand shadow-[0_18px_50px_-28px_rgba(17,45,78,0.35)]"
+                      : "border-ui-border hover:-translate-y-1 hover:border-ui-brand/60 hover:shadow-lg"
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div
                       className={`flex h-12 w-12 items-center justify-center rounded-2xl transition-colors duration-300 ${
                         isSelected
-                          ? "bg-[#172554] text-white"
-                          : "bg-[#DBE2EF]/70 text-[#172554] group-hover:bg-[#172554] group-hover:text-white"
+                          ? "bg-ui-btn-navy text-white"
+                          : "bg-ui-elevated text-ui-brand group-hover:bg-ui-btn-navy group-hover:text-white"
                       }`}
                     >
                       <Icon className="h-6 w-6" />
                     </div>
 
-                    <span className="rounded-full bg-[#F3F6FA] px-3 py-1.5 text-[10px] font-semibold tracking-wide text-[#526782]">
+                    <span className="rounded-full bg-ui-subtle px-3 py-1.5 text-[10px] font-semibold tracking-wide text-ui-secondary">
                       {loan.badge}
                     </span>
                   </div>
 
-                  <h3 className="mt-7 text-xl font-semibold tracking-tight text-[#112D4E]">
+                  <h3 className="mt-7 text-xl font-semibold tracking-tight text-ui-primary">
                     {loan.name}
                   </h3>
 
-                  <p className="mt-3 min-h-[66px] text-sm leading-6 text-[#6B7280]">
+                  <p className="mt-3 min-h-[66px] text-sm leading-6 text-ui-muted">
                     {loan.description}
                   </p>
 
-                  <div className="mt-6 space-y-4 border-y border-[#E8EDF4] py-5">
+                  <div className="mt-6 space-y-4 border-y border-ui-border-subtle py-5">
                     <div className="flex items-center justify-between gap-3">
-                      <span className="text-xs text-[#7B8798]">
+                      <span className="text-xs text-ui-muted">
                         Financing limit
                       </span>
-                      <span className="text-sm font-semibold text-[#112D4E]">
+                      <span className="text-sm font-semibold text-ui-primary">
                         {loan.maxAmount}
                       </span>
                     </div>
 
                     <div className="flex items-center justify-between gap-3">
-                      <span className="text-xs text-[#7B8798]">
+                      <span className="text-xs text-ui-muted">
                         Indicative APR
                       </span>
-                      <span className="text-sm font-semibold text-[#3F72AF]">
+                      <span className="text-sm font-semibold text-ui-brand">
                         {loan.aprRange}
                       </span>
                     </div>
 
                     <div className="flex items-center justify-between gap-3">
-                      <span className="text-xs text-[#7B8798]">
+                      <span className="text-xs text-ui-muted">
                         Repayment period
                       </span>
-                      <span className="text-sm font-semibold text-[#112D4E]">
+                      <span className="text-sm font-semibold text-ui-primary">
                         {loan.tenureRange}
                       </span>
                     </div>
@@ -301,8 +301,8 @@ export default function Loans() {
                         key={highlight}
                         className="flex items-start gap-2.5"
                       >
-                        <CircleCheckFill className="mt-0.5 h-4 w-4 shrink-0 text-[#3F72AF]" />
-                        <span className="text-xs leading-5 text-[#526174]">
+                        <CircleCheckFill className="mt-0.5 h-4 w-4 shrink-0 text-ui-brand" />
+                        <span className="text-xs leading-5 text-ui-secondary">
                           {highlight}
                         </span>
                       </li>
@@ -313,10 +313,10 @@ export default function Loans() {
                     type="button"
                     onClick={() => handleSelectLoanType(loan)}
                     aria-pressed={isSelected}
-                    className={`mt-7 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3F72AF] focus-visible:ring-offset-2 ${
+                    className={`mt-7 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-brand focus-visible:ring-offset-2 ${
                       isSelected
-                        ? "bg-[#172554] text-white hover:bg-[#263D70]"
-                        : "border border-[#DBE2EF] bg-white text-[#172554] hover:border-[#3F72AF] hover:bg-[#F5F8FC]"
+                        ? "bg-ui-btn-navy text-white hover:bg-ui-btn-navy-hover"
+                        : "border border-ui-border bg-ui-card text-ui-primary hover:border-ui-brand hover:bg-ui-elevated"
                     }`}
                   >
                     {isSelected ? "Selected for estimate" : "Explore this loan"}
@@ -332,23 +332,23 @@ export default function Loans() {
         <Reveal>
           <div
             id="emi-calculator"
-            className="mt-20 scroll-mt-28 overflow-hidden rounded-3xl border border-[#DBE2EF] bg-white shadow-[0_20px_60px_-40px_rgba(17,45,78,0.35)] sm:mt-24"
+            className="mt-20 scroll-mt-28 overflow-hidden rounded-3xl border border-ui-border bg-ui-card shadow-[0_20px_60px_-40px_rgba(17,45,78,0.35)] sm:mt-24"
           >
-            <div className="border-b border-[#E8EDF4] px-6 py-7 sm:px-9 sm:py-8">
+            <div className="border-b border-ui-border-subtle px-6 py-7 sm:px-9 sm:py-8">
               <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-start gap-4">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#172554] text-white">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-ui-btn-navy text-white">
                     <Calculator className="h-6 w-6" />
                   </div>
 
                   <div>
-                    <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#3F72AF]">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-ui-brand">
                       Plan with confidence
                     </span>
-                    <h3 className="mt-1 text-xl font-semibold tracking-tight text-[#112D4E] sm:text-2xl">
+                    <h3 className="mt-1 text-xl font-semibold tracking-tight text-ui-primary sm:text-2xl">
                       Loan repayment calculator
                     </h3>
-                    <p className="mt-1 text-sm leading-6 text-[#7B8798]">
+                    <p className="mt-1 text-sm leading-6 text-ui-muted">
                       Adjust the figures to estimate your monthly repayment.
                     </p>
                   </div>
@@ -357,7 +357,7 @@ export default function Loans() {
                 <button
                   type="button"
                   onClick={() => handleSelectLoanType(activeLoan)}
-                  className="inline-flex w-fit cursor-pointer items-center gap-2 rounded-lg border border-[#DBE2EF] px-4 py-2.5 text-xs font-semibold text-[#526174] transition-colors hover:border-[#3F72AF] hover:text-[#172554] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3F72AF]"
+                  className="inline-flex w-fit cursor-pointer items-center gap-2 rounded-lg border border-ui-border px-4 py-2.5 text-xs font-semibold text-ui-secondary transition-colors hover:border-ui-brand hover:text-ui-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-brand"
                 >
                   Reset to preset
                 </button>
@@ -368,10 +368,10 @@ export default function Loans() {
               {/* INPUTS */}
               <div className="space-y-8 px-6 py-8 sm:px-9 lg:col-span-7 lg:py-10">
                 <div className="flex items-center justify-between gap-3">
-                  <p className="text-xs font-semibold uppercase tracking-[0.13em] text-[#7B8798]">
+                  <p className="text-xs font-semibold uppercase tracking-[0.13em] text-ui-muted">
                     Selected financing
                   </p>
-                  <span className="rounded-full bg-[#EDF3FA] px-3 py-1.5 text-xs font-semibold text-[#3F72AF]">
+                  <span className="rounded-full bg-ui-elevated px-3 py-1.5 text-xs font-semibold text-ui-brand">
                     {activeLoan.name}
                   </span>
                 </div>
@@ -381,12 +381,12 @@ export default function Loans() {
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <label
                       htmlFor="loan-principal"
-                      className="text-sm font-semibold text-[#112D4E]"
+                      className="text-sm font-semibold text-ui-primary"
                     >
                       Loan amount
                     </label>
-                    <div className="flex items-center rounded-lg border border-[#DBE2EF] bg-[#F9FAFC] px-3">
-                      <span className="text-sm text-[#7B8798]">$</span>
+                    <div className="flex items-center rounded-lg border border-ui-input-border bg-ui-input-subtle px-3">
+                      <span className="text-sm text-ui-muted">$</span>
                       <input
                         id="loan-principal"
                         type="number"
@@ -402,7 +402,7 @@ export default function Loans() {
                             ),
                           )
                         }
-                        className="w-28 bg-transparent py-2.5 pl-1 text-right text-sm font-bold text-[#112D4E] outline-none"
+                        className="w-28 bg-transparent py-2.5 pl-1 text-right text-sm font-bold text-ui-primary outline-none"
                       />
                     </div>
                   </div>
@@ -418,7 +418,7 @@ export default function Loans() {
                     className="mt-5 h-1.5 w-full cursor-pointer accent-[#3F72AF]"
                   />
 
-                  <div className="mt-2 flex justify-between text-[11px] text-[#9AA5B4]">
+                  <div className="mt-2 flex justify-between text-[11px] text-ui-ink-subtle">
                     <span>$1,000</span>
                     <span>$1,000,000</span>
                   </div>
@@ -429,11 +429,11 @@ export default function Loans() {
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <label
                       htmlFor="loan-rate"
-                      className="text-sm font-semibold text-[#112D4E]"
+                      className="text-sm font-semibold text-ui-primary"
                     >
                       Annual interest rate
                     </label>
-                    <div className="flex items-center rounded-lg border border-[#DBE2EF] bg-[#F9FAFC] px-3">
+                    <div className="flex items-center rounded-lg border border-ui-input-border bg-ui-input-subtle px-3">
                       <input
                         id="loan-rate"
                         type="number"
@@ -449,9 +449,9 @@ export default function Loans() {
                             ),
                           )
                         }
-                        className="w-20 bg-transparent py-2.5 text-right text-sm font-bold text-[#112D4E] outline-none"
+                        className="w-20 bg-transparent py-2.5 text-right text-sm font-bold text-ui-primary outline-none"
                       />
-                      <span className="pl-1 text-sm text-[#7B8798]">%</span>
+                      <span className="pl-1 text-sm text-ui-muted">%</span>
                     </div>
                   </div>
 
@@ -466,7 +466,7 @@ export default function Loans() {
                     className="mt-5 h-1.5 w-full cursor-pointer accent-[#3F72AF]"
                   />
 
-                  <div className="mt-2 flex justify-between text-[11px] text-[#9AA5B4]">
+                  <div className="mt-2 flex justify-between text-[11px] text-ui-ink-subtle">
                     <span>0%</span>
                     <span>30%</span>
                   </div>
@@ -477,11 +477,11 @@ export default function Loans() {
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <label
                       htmlFor="loan-tenure"
-                      className="text-sm font-semibold text-[#112D4E]"
+                      className="text-sm font-semibold text-ui-primary"
                     >
                       Repayment period
                     </label>
-                    <div className="flex items-center rounded-lg border border-[#DBE2EF] bg-[#F9FAFC] px-3">
+                    <div className="flex items-center rounded-lg border border-ui-input-border bg-ui-input-subtle px-3">
                       <input
                         id="loan-tenure"
                         type="number"
@@ -497,9 +497,9 @@ export default function Loans() {
                             ),
                           )
                         }
-                        className="w-16 bg-transparent py-2.5 text-right text-sm font-bold text-[#112D4E] outline-none"
+                        className="w-16 bg-transparent py-2.5 text-right text-sm font-bold text-ui-primary outline-none"
                       />
-                      <span className="pl-2 text-xs text-[#7B8798]">
+                      <span className="pl-2 text-xs text-ui-muted">
                         months
                       </span>
                     </div>
@@ -516,7 +516,7 @@ export default function Loans() {
                     className="mt-5 h-1.5 w-full cursor-pointer accent-[#3F72AF]"
                   />
 
-                  <div className="mt-2 flex justify-between text-[11px] text-[#9AA5B4]">
+                  <div className="mt-2 flex justify-between text-[11px] text-ui-ink-subtle">
                     <span>3 months</span>
                     <span>30 years</span>
                   </div>
@@ -524,69 +524,69 @@ export default function Loans() {
               </div>
 
               {/* RESULTS */}
-              <div className="flex flex-col justify-between bg-[#F5F8FC] px-6 py-8 sm:px-9 lg:col-span-5 lg:border-l lg:border-[#E8EDF4] lg:py-10">
+              <div className="flex flex-col justify-between bg-ui-subtle px-6 py-8 sm:px-9 lg:col-span-5 lg:border-l lg:border-ui-border-subtle lg:py-10">
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#3F72AF]">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-ui-brand">
                     Your estimated monthly payment
                   </span>
 
                   <div className="mt-3 flex flex-wrap items-baseline gap-2">
-                    <p className="text-4xl font-semibold tracking-tight text-[#112D4E] sm:text-[42px]">
+                    <p className="text-4xl font-semibold tracking-tight text-ui-primary sm:text-[42px]">
                       {formatCurrency(emi)}
                     </p>
-                    <span className="text-xs text-[#7B8798]">/ month</span>
+                    <span className="text-xs text-ui-muted">/ month</span>
                   </div>
 
                   <div className="mt-8">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-medium text-[#526174]">
+                      <span className="font-medium text-ui-secondary">
                         Principal
                       </span>
-                      <span className="font-semibold text-[#112D4E]">
+                      <span className="font-semibold text-ui-primary">
                         {principalShare.toFixed(1)}%
                       </span>
                     </div>
 
-                    <div className="mt-2 flex h-2 overflow-hidden rounded-full bg-[#DBE2EF]">
+                    <div className="mt-2 flex h-2 overflow-hidden rounded-full bg-ui-track">
                       <div
-                        className="rounded-full bg-[#172554] transition-all duration-500"
+                        className="rounded-full bg-[#172554] transition-all duration-500 dark:bg-[#3F72AF]"
                         style={{ width: `${principalShare}%` }}
                       />
-                      <div className="flex-1 bg-[#7FA4D0] transition-all duration-500" />
+                      <div className="flex-1 bg-[#7FA4D0] transition-all duration-500 dark:bg-[#93C5FD]/40" />
                     </div>
 
-                    <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[11px] text-[#7B8798]">
+                    <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[11px] text-ui-muted">
                       <span className="flex items-center gap-2">
-                        <span className="h-2 w-2 rounded-full bg-[#172554]" />
+                        <span className="h-2 w-2 rounded-full bg-[#172554] dark:bg-[#3F72AF]" />
                         Principal
                       </span>
                       <span className="flex items-center gap-2">
-                        <span className="h-2 w-2 rounded-full bg-[#7FA4D0]" />
+                        <span className="h-2 w-2 rounded-full bg-[#7FA4D0] dark:bg-[#93C5FD]/60" />
                         Interest
                       </span>
                     </div>
                   </div>
 
-                  <div className="mt-7 space-y-4 border-t border-[#DBE2EF] pt-6">
+                  <div className="mt-7 space-y-4 border-t border-ui-border pt-6">
                     <div className="flex items-center justify-between gap-3 text-sm">
-                      <span className="text-[#7B8798]">Loan amount</span>
-                      <span className="font-semibold text-[#112D4E]">
+                      <span className="text-ui-muted">Loan amount</span>
+                      <span className="font-semibold text-ui-primary">
                         {formatCurrency(principal)}
                       </span>
                     </div>
 
                     <div className="flex items-center justify-between gap-3 text-sm">
-                      <span className="text-[#7B8798]">Total interest</span>
-                      <span className="font-semibold text-[#3F72AF]">
+                      <span className="text-ui-muted">Total interest</span>
+                      <span className="font-semibold text-ui-brand">
                         {formatCurrency(totalInterest)}
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between gap-3 border-t border-[#DBE2EF] pt-4 text-sm">
-                      <span className="font-semibold text-[#112D4E]">
+                    <div className="flex items-center justify-between gap-3 border-t border-ui-border pt-4 text-sm">
+                      <span className="font-semibold text-ui-primary">
                         Total repayment
                       </span>
-                      <span className="text-base font-bold text-[#112D4E]">
+                      <span className="text-base font-bold text-ui-primary">
                         {formatCurrency(totalPayable)}
                       </span>
                     </div>
@@ -596,14 +596,14 @@ export default function Loans() {
                 <div className="mt-8">
                   <Link
                     href={`/open-account?loan=${activeLoan.id}`}
-                    className="group flex w-full items-center justify-center gap-2 rounded-xl bg-[#172554] px-5 py-3.5 text-sm font-semibold text-white no-underline transition-all duration-200 hover:bg-[#263D70] hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3F72AF] focus-visible:ring-offset-2"
+                    className="group flex w-full items-center justify-center gap-2 rounded-xl bg-ui-btn-navy px-5 py-3.5 text-sm font-semibold text-white no-underline transition-all duration-200 hover:bg-ui-btn-navy-hover hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-brand focus-visible:ring-offset-2"
                   >
                     Continue to application
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </Link>
 
-                  <p className="mt-4 flex items-start justify-center gap-2 text-center text-[11px] leading-5 text-[#8A96A6]">
-                    <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#3F72AF]" />
+                  <p className="mt-4 flex items-start justify-center gap-2 text-center text-[11px] leading-5 text-ui-ink-subtle">
+                    <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ui-brand" />
                     <span>
                       This is an illustrative estimate, not a loan offer.
                       Actual terms depend on eligibility and approval.
@@ -617,19 +617,19 @@ export default function Loans() {
 
         {/* CLOSING NOTE */}
         <Reveal>
-          <div className="mt-12 flex flex-col items-center justify-between gap-4 rounded-2xl border border-[#DBE2EF] bg-white px-6 py-6 text-center sm:flex-row sm:text-left">
+          <div className="mt-12 flex flex-col items-center justify-between gap-4 rounded-2xl border border-ui-border bg-ui-card px-6 py-6 text-center sm:flex-row sm:text-left">
             <div>
-              <p className="text-sm font-semibold text-[#112D4E]">
+              <p className="text-sm font-semibold text-ui-primary">
                 Have questions about your financing options?
               </p>
-              <p className="mt-1 text-xs leading-5 text-[#7B8798]">
+              <p className="mt-1 text-xs leading-5 text-ui-muted">
                 Explore our services or get in touch with our support team.
               </p>
             </div>
 
             <Link
               href="/contact"
-              className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-[#3F72AF] no-underline transition-colors hover:text-[#172554]"
+              className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-ui-brand no-underline transition-colors hover:text-ui-brand-strong"
             >
               Talk to our team
               <ArrowRight className="h-4 w-4" />

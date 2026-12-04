@@ -5,238 +5,351 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* -------------------------------------------------------------------------- */
-/* Theme Variables & Tokens                                                   */
+/* Centralized Trustora Theme Tokens (Light & Dark)                           */
 /* -------------------------------------------------------------------------- */
 :root {
-  --background: #f8fafd;
+  color-scheme: light;
+
+  /* HeroUI / Base compatibility tokens */
+  --background: #f9f7f7;
   --foreground: #112d4e;
-  --card-bg: #ffffff;
-  --card-border: #dbe2ef;
-  --text-primary: #112d4e;
-  --text-secondary: #4b5563;
-  --text-muted: #6b7280;
-  --input-bg: #ffffff;
-  --input-border: #e5e7eb;
+
+  /* Page & Surface hierarchy */
+  --ui-page: #f9f7f7;
+  --ui-page-alt: #f8fafd;
+  --ui-card: #ffffff;
+  --ui-subtle: #f9fafb;
+  --ui-elevated: #edf3fa;
+  --ui-cream: #fcf8e8;
+  --ui-glass: rgba(255, 255, 255, 0.95);
+  --ui-glass-soft: rgba(255, 255, 255, 0.78);
+  --ui-backdrop: rgba(17, 45, 78, 0.45);
+
+  /* Typography */
+  --ui-ink-primary: #112d4e;
+  --ui-ink-secondary: #4b5563;
+  --ui-ink-muted: #6b7280;
+  --ui-ink-subtle: #9ca3af;
+  --ui-ink-brand: #3f72af;
+  --ui-ink-brand-strong: #172554;
+
+  /* Borders & Dividers */
+  --ui-border-default: #dbe2ef;
+  --ui-border-subtle: #e5e7eb;
+  --ui-border-strong: #cbd5e1;
+
+  /* Interactive Controls & Buttons */
+  --ui-btn-bg: #112d4e;
+  --ui-btn-hover: #1d4168;
+  --ui-btn-navy: #172554;
+  --ui-btn-navy-hover: #112d4e;
+  --ui-btn-fg: #ffffff;
+  --ui-btn-secondary-bg: #ffffff;
+  --ui-btn-secondary-hover: #f3f6fa;
+
+  /* Form Inputs */
+  --ui-input-bg: #ffffff;
+  --ui-input-subtle: #f9f7f7;
+  --ui-input-border: #dbe2ef;
+  --ui-input-focus: #3f72af;
+  --ui-input-placeholder: #9ca3af;
+  --ui-input-disabled-bg: #f3f4f6;
+  --ui-input-disabled-fg: #6b7280;
+
+  /* Semantic Status States */
+  --ui-success-bg: #ecfdf5;
+  --ui-success-fg: #047857;
+  --ui-success-border: #a7f3d0;
+
+  --ui-warning-bg: #fffbeb;
+  --ui-warning-fg: #b45309;
+  --ui-warning-border: #fde68a;
+
+  --ui-error-bg: #fef2f2;
+  --ui-error-fg: #b91c1c;
+  --ui-error-border: #fecaca;
+
+  --ui-info-bg: #eff6ff;
+  --ui-info-fg: #3f72af;
+  --ui-info-border: #bfdbfe;
+
+  --ui-purple-bg: #faf5ff;
+  --ui-purple-fg: #7e22ce;
+  --ui-indigo-bg: #eef2ff;
+  --ui-indigo-fg: #4338ca;
+  --ui-indigo-border: #c7d2fe;
+  --ui-teal-bg: #f0fdfa;
+  --ui-teal-fg: #0f766e;
+  --ui-teal-border: #99f6e4;
+  --ui-orange-bg: #fff7ed;
+  --ui-orange-fg: #c2410c;
+  --ui-orange-border: #fed7aa;
+
+  /* Charts & Progress */
+  --ui-chart-bar: #dbe2ef;
+  --ui-track: #f3f4f6;
+  --ui-grid: #e5e7eb;
+
+  /* Legacy alias variables */
+  --card-bg: var(--ui-card);
+  --card-border: var(--ui-border-default);
+  --text-primary: var(--ui-ink-primary);
+  --text-secondary: var(--ui-ink-secondary);
+  --text-muted: var(--ui-ink-muted);
+  --input-bg: var(--ui-input-bg);
+  --input-border: var(--ui-input-border);
 }
 
 html.dark {
+  color-scheme: dark;
+
+  /* HeroUI dark tokens aligned to Trustora Banking Navy */
   --background: #091424;
   --foreground: #f8fafc;
-  --card-bg: #112338;
-  --card-border: #1e3a5f;
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-  --input-bg: #0f1f33;
-  --input-border: #233e66;
-  color-scheme: dark;
+  --surface: #112338;
+  --surface-foreground: #f8fafc;
+  --surface-secondary: #152a44;
+  --surface-secondary-foreground: #f8fafc;
+  --surface-tertiary: #1a3556;
+  --surface-tertiary-foreground: #f8fafc;
+  --overlay: #112338;
+  --overlay-foreground: #f8fafc;
+  --default: #18314f;
+  --default-foreground: #f8fafc;
+  --default-hover: #214168;
+  --accent: #3f72af;
+  --accent-foreground: #ffffff;
+  --accent-soft: rgba(63, 114, 175, 0.22);
+  --accent-soft-foreground: #e2e8f0;
+  --border: #1e3a5f;
+  --separator: #1e3a5f;
+  --muted: #94a3b8;
+  --link: #f8fafc;
+  --field-background: #0d1b2e;
+  --field-foreground: #f8fafc;
+  --field-placeholder: #8ea3bc;
+
+  /* Page & Surface hierarchy */
+  --ui-page: #091424;
+  --ui-page-alt: #0b182b;
+  --ui-card: #112338;
+  --ui-subtle: #152a44;
+  --ui-elevated: #1a3556;
+  --ui-cream: #162c46;
+  --ui-glass: rgba(13, 27, 46, 0.92);
+  --ui-glass-soft: rgba(17, 35, 56, 0.85);
+  --ui-backdrop: rgba(4, 10, 20, 0.72);
+
+  /* Typography (WCAG AA compliant on dark surfaces) */
+  --ui-ink-primary: #f8fafc;
+  --ui-ink-secondary: #cbd5e1;
+  --ui-ink-muted: #94a3b8;
+  --ui-ink-subtle: #94a3b8;
+  --ui-ink-brand: #7ab0ee;
+  --ui-ink-brand-strong: #e2e8f0;
+
+  /* Borders & Dividers */
+  --ui-border-default: #1e3a5f;
+  --ui-border-subtle: #1a3150;
+  --ui-border-strong: #2d5180;
+
+  /* Interactive Controls & Buttons */
+  --ui-btn-bg: #2b62a3;
+  --ui-btn-hover: #3a75ba;
+  --ui-btn-navy: #2b62a3;
+  --ui-btn-navy-hover: #3a75ba;
+  --ui-btn-fg: #ffffff;
+  --ui-btn-secondary-bg: #162b45;
+  --ui-btn-secondary-hover: #1f3b5e;
+
+  /* Form Inputs */
+  --ui-input-bg: #0d1b2e;
+  --ui-input-subtle: #0f1f33;
+  --ui-input-border: #284973;
+  --ui-input-focus: #60a5fa;
+  --ui-input-placeholder: #8ea3bc;
+  --ui-input-disabled-bg: #0a1525;
+  --ui-input-disabled-fg: #8a9bb0;
+
+  /* Semantic Status States */
+  --ui-success-bg: rgba(16, 185, 129, 0.16);
+  --ui-success-fg: #6ee7b7;
+  --ui-success-border: rgba(16, 185, 129, 0.35);
+
+  --ui-warning-bg: rgba(245, 158, 11, 0.16);
+  --ui-warning-fg: #fcd34d;
+  --ui-warning-border: rgba(245, 158, 11, 0.35);
+
+  --ui-error-bg: rgba(239, 68, 68, 0.16);
+  --ui-error-fg: #fca5a5;
+  --ui-error-border: rgba(239, 68, 68, 0.35);
+
+  --ui-info-bg: rgba(59, 130, 246, 0.16);
+  --ui-info-fg: #93c5fd;
+  --ui-info-border: rgba(59, 130, 246, 0.35);
+
+  --ui-purple-bg: rgba(168, 85, 247, 0.18);
+  --ui-purple-fg: #d8b4fe;
+  --ui-indigo-bg: rgba(99, 102, 241, 0.18);
+  --ui-indigo-fg: #a5b4fc;
+  --ui-indigo-border: rgba(99, 102, 241, 0.35);
+  --ui-teal-bg: rgba(20, 184, 166, 0.18);
+  --ui-teal-fg: #5eead4;
+  --ui-teal-border: rgba(20, 184, 166, 0.35);
+  --ui-orange-bg: rgba(249, 115, 22, 0.18);
+  --ui-orange-fg: #fdba74;
+  --ui-orange-border: rgba(249, 115, 22, 0.35);
+
+  /* Charts & Progress */
+  --ui-chart-bar: #5285c4;
+  --ui-track: #1b3554;
+  --ui-grid: #234168;
+
+  /* Legacy alias variables */
+  --card-bg: var(--ui-card);
+  --card-border: var(--ui-border-default);
+  --text-primary: var(--ui-ink-primary);
+  --text-secondary: var(--ui-ink-secondary);
+  --text-muted: var(--ui-ink-muted);
+  --input-bg: var(--ui-input-bg);
+  --input-border: var(--ui-input-border);
+}
+
+/* Expose Trustora semantic tokens as Tailwind v4 utilities */
+@theme inline {
+  --color-ui-page: var(--ui-page);
+  --color-ui-page-alt: var(--ui-page-alt);
+  --color-ui-card: var(--ui-card);
+  --color-ui-subtle: var(--ui-subtle);
+  --color-ui-elevated: var(--ui-elevated);
+  --color-ui-cream: var(--ui-cream);
+  --color-ui-glass: var(--ui-glass);
+  --color-ui-glass-soft: var(--ui-glass-soft);
+  --color-ui-backdrop: var(--ui-backdrop);
+
+  --color-ui-primary: var(--ui-ink-primary);
+  --color-ui-secondary: var(--ui-ink-secondary);
+  --color-ui-muted: var(--ui-ink-muted);
+  --color-ui-ink-subtle: var(--ui-ink-subtle);
+  --color-ui-brand: var(--ui-ink-brand);
+  --color-ui-brand-strong: var(--ui-ink-brand-strong);
+
+  --color-ui-border: var(--ui-border-default);
+  --color-ui-border-subtle: var(--ui-border-subtle);
+  --color-ui-border-strong: var(--ui-border-strong);
+
+  --color-ui-btn: var(--ui-btn-bg);
+  --color-ui-btn-hover: var(--ui-btn-hover);
+  --color-ui-btn-navy: var(--ui-btn-navy);
+  --color-ui-btn-navy-hover: var(--ui-btn-navy-hover);
+  --color-ui-btn-fg: var(--ui-btn-fg);
+  --color-ui-btn-secondary: var(--ui-btn-secondary-bg);
+  --color-ui-btn-secondary-hover: var(--ui-btn-secondary-hover);
+
+  --color-ui-input: var(--ui-input-bg);
+  --color-ui-input-subtle: var(--ui-input-subtle);
+  --color-ui-input-border: var(--ui-input-border);
+  --color-ui-input-focus: var(--ui-input-focus);
+  --color-ui-placeholder: var(--ui-input-placeholder);
+  --color-ui-disabled-bg: var(--ui-input-disabled-bg);
+  --color-ui-disabled-fg: var(--ui-input-disabled-fg);
+
+  --color-ui-success-bg: var(--ui-success-bg);
+  --color-ui-success-fg: var(--ui-success-fg);
+  --color-ui-success-border: var(--ui-success-border);
+
+  --color-ui-warning-bg: var(--ui-warning-bg);
+  --color-ui-warning-fg: var(--ui-warning-fg);
+  --color-ui-warning-border: var(--ui-warning-border);
+
+  --color-ui-error-bg: var(--ui-error-bg);
+  --color-ui-error-fg: var(--ui-error-fg);
+  --color-ui-error-border: var(--ui-error-border);
+
+  --color-ui-info-bg: var(--ui-info-bg);
+  --color-ui-info-fg: var(--ui-info-fg);
+  --color-ui-info-border: var(--ui-info-border);
+
+  --color-ui-purple-bg: var(--ui-purple-bg);
+  --color-ui-purple-fg: var(--ui-purple-fg);
+  --color-ui-indigo-bg: var(--ui-indigo-bg);
+  --color-ui-indigo-fg: var(--ui-indigo-fg);
+  --color-ui-indigo-border: var(--ui-indigo-border);
+  --color-ui-teal-bg: var(--ui-teal-bg);
+  --color-ui-teal-fg: var(--ui-teal-fg);
+  --color-ui-teal-border: var(--ui-teal-border);
+  --color-ui-orange-bg: var(--ui-orange-bg);
+  --color-ui-orange-fg: var(--ui-orange-fg);
+  --color-ui-orange-border: var(--ui-orange-border);
+
+  --color-ui-chart-bar: var(--ui-chart-bar);
+  --color-ui-track: var(--ui-track);
+  --color-ui-grid: var(--ui-grid);
 }
 
 /* -------------------------------------------------------------------------- */
-/* Dark Mode Comprehensive Banking Aesthetic                                  */
+/* Base Document & Form Defaults                                              */
 /* -------------------------------------------------------------------------- */
-
-html.dark body {
-  background-color: #091424;
-  color: #f1f5f9;
-}
-
-/* Base page backgrounds */
-html.dark .bg-\[\#F9F7F7\],
-html.dark .bg-\[\#F8FAFD\],
-html.dark .bg-gray-50,
-html.dark .bg-slate-50,
-html.dark .bg-zinc-50 {
-  background-color: #0a1728 !important;
-}
-
-/* White card surfaces in dark mode become deep banking navy */
-html.dark .bg-white {
-  background-color: #112338 !important;
-}
-
-/* Slightly elevated surfaces / secondary containers */
-html.dark .bg-gray-100,
-html.dark .bg-slate-100,
-html.dark .bg-zinc-100 {
-  background-color: #162c46 !important;
-}
-
-/* Primary text headings & labels */
-html.dark .text-\[\#112D4E\],
-html.dark .text-gray-900,
-html.dark .text-slate-900 {
-  color: #f8fafc !important;
-}
-
-/* Secondary & muted body text */
-html.dark .text-\[\#6B7280\],
-html.dark .text-gray-600,
-html.dark .text-gray-500,
-html.dark .text-slate-600,
-html.dark .text-slate-500 {
-  color: #94a3b8 !important;
-}
-
-html.dark .text-gray-700,
-html.dark .text-slate-700 {
-  color: #cbd5e1 !important;
-}
-
-html.dark .text-gray-400,
-html.dark .text-slate-400 {
-  color: #64748b !important;
-}
-
-/* Borders across cards, rows, dividers */
-html.dark .border-\[\#DBE2EF\],
-html.dark .border-gray-200,
-html.dark .border-gray-100,
-html.dark .border-slate-200,
-html.dark .border-slate-100 {
-  border-color: #1e3a5f !important;
-}
-
-/* Inputs, textareas, selects */
-html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
-html.dark textarea,
-html.dark select {
-  background-color: #0f1f33 !important;
-  color: #f8fafc !important;
-  border-color: #233e66 !important;
-}
-
-html.dark input:focus,
-html.dark textarea:focus,
-html.dark select:focus {
-  border-color: #3f72af !important;
-}
-
-html.dark input::placeholder,
-html.dark textarea::placeholder {
-  color: #64748b !important;
-}
-
-html.dark input:disabled,
-html.dark textarea:disabled,
-html.dark select:disabled {
-  background-color: #0c1827 !important;
-  color: #64748b !important;
-  border-color: #1a2f4c !important;
+body {
+  background-color: var(--ui-page);
+  color: var(--ui-ink-primary);
 }
 
 /* Standardized form-input utility */
 .form-input {
   width: 100%;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--ui-input-border);
   border-radius: 0.75rem;
   padding: 0.75rem 1rem;
   font-size: 0.875rem;
-  color: #112d4e;
-  background-color: white;
+  color: var(--ui-ink-primary);
+  background-color: var(--ui-input-bg);
   outline: none;
-  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
   cursor: text;
 }
 
 .form-input:focus {
-  border-color: #3f72af;
+  border-color: var(--ui-input-focus);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ui-input-focus) 20%, transparent);
 }
 
 .form-input::placeholder {
-  color: #9ca3af;
+  color: var(--ui-input-placeholder);
 }
 
 .form-input:disabled {
   cursor: not-allowed !important;
-  background-color: #f3f4f6;
+  background-color: var(--ui-input-disabled-bg);
+  color: var(--ui-input-disabled-fg);
 }
 
-html.dark .form-input {
-  border-color: #233e66;
+/* Native form controls in dark mode */
+html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="range"]),
+html.dark textarea,
+html.dark select {
+  color-scheme: dark;
+}
+
+html.dark select option {
+  background-color: #0d1b2e;
   color: #f8fafc;
-  background-color: #0f1f33;
 }
 
-html.dark .form-input:focus {
-  border-color: #3f72af;
-}
-
-html.dark .form-input::placeholder {
-  color: #64748b;
-}
-
-html.dark .form-input:disabled {
-  background-color: #0c1827;
-  color: #64748b;
-}
-
-/* Tables in dark mode */
+/* Tables in dark mode baseline */
 html.dark table {
-  color: #f8fafc !important;
+  color: var(--ui-ink-primary);
 }
 
 html.dark thead,
 html.dark th {
-  background-color: #0d1e33 !important;
-  color: #cbd5e1 !important;
-  border-color: #1e3a5f !important;
+  background-color: #0d1e33;
+  color: #cbd5e1;
+  border-color: var(--ui-border-default);
 }
 
 html.dark td {
-  border-color: #1e3a5f !important;
-}
-
-html.dark tbody tr:hover td {
-  background-color: #152b45 !important;
-}
-
-/* Soft badges and status chips in dark mode */
-html.dark .bg-blue-50 {
-  background-color: rgba(63, 114, 175, 0.15) !important;
-  color: #93c5fd !important;
-}
-
-html.dark .bg-emerald-50 {
-  background-color: rgba(16, 185, 129, 0.15) !important;
-  color: #6ee7b7 !important;
-}
-
-html.dark .bg-amber-50 {
-  background-color: rgba(245, 158, 11, 0.15) !important;
-  color: #fcd34d !important;
-}
-
-html.dark .bg-purple-50 {
-  background-color: rgba(168, 85, 247, 0.15) !important;
-  color: #d8b4fe !important;
-}
-
-html.dark .bg-rose-50,
-html.dark .bg-red-50 {
-  background-color: rgba(239, 68, 68, 0.15) !important;
-  color: #fca5a5 !important;
-}
-
-html.dark .bg-indigo-50 {
-  background-color: rgba(99, 102, 241, 0.15) !important;
-  color: #a5b4fc !important;
-}
-
-html.dark .bg-teal-50 {
-  background-color: rgba(20, 184, 166, 0.15) !important;
-  color: #5eead4 !important;
-}
-
-/* Mobile sidebar header in dark mode */
-html.dark .bg-\[\#F9F7F7\].sticky {
-  background-color: #0d1e33 !important;
-  border-color: #1e3a5f !important;
-}
-
-/* Chart bars and secondary elements in dark mode */
-html.dark .bg-\[\#DBE2EF\] {
-  background-color: #234975 !important;
+  border-color: var(--ui-border-subtle);
 }
 
 /* -------------------------------------------------------------------------- */

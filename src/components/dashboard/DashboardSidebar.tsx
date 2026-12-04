@@ -297,7 +297,7 @@ export function StaffDashboardSidebar() {
   return (
     <>
       {/* DESKTOP SIDEBAR */}
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col overflow-y-auto bg-[#112D4E] text-[#F9F7F7] lg:flex">
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col overflow-y-auto bg-[#112D4E] text-[#F9F7F7] dark:border-r dark:border-ui-border dark:bg-[#0B192C] lg:flex">
         {sidebarHeader}
 
         <div className="flex-1 px-4 py-6">
@@ -314,17 +314,17 @@ export function StaffDashboardSidebar() {
       </aside>
 
       {/* MOBILE SIDEBAR */}
-      <div className="sticky top-0 z-40 flex items-center justify-between border-b border-default bg-[#F9F7F7] px-4 py-3 lg:hidden">
+      <div className="sticky top-0 z-40 flex items-center justify-between border-b border-ui-border bg-ui-page px-4 py-3 lg:hidden">
         <div className="flex items-center gap-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#112D4E] text-white">
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-ui-btn text-white">
             <Landmark size={19} />
           </div>
 
           <div>
-            <p className="text-sm font-bold text-[#112D4E]">
+            <p className="text-sm font-bold text-ui-primary">
               Trustora Bank
             </p>
-            <p className="text-[9px] font-semibold tracking-widest text-[#3F72AF]">
+            <p className="text-[9px] font-semibold tracking-widest text-ui-brand">
               {portalLabel}
             </p>
           </div>
@@ -333,15 +333,19 @@ export function StaffDashboardSidebar() {
         <div className="flex items-center gap-2">
           <ThemeToggle />
           <Drawer>
-            <Button variant="secondary" isIconOnly={false}>
+            <Button
+              variant="secondary"
+              isIconOnly={false}
+              className="border border-ui-border bg-ui-card text-ui-primary hover:bg-ui-subtle"
+            >
               <LayoutSideContentLeft />
               Menu
             </Button>
 
             <Drawer.Backdrop>
               <Drawer.Content placement="left">
-                <Drawer.Dialog className="bg-[#112D4E] text-[#F9F7F7]">
-                  <Drawer.CloseTrigger />
+                <Drawer.Dialog className="bg-[#112D4E] text-[#F9F7F7] dark:bg-[#0B192C]">
+                  <Drawer.CloseTrigger className="text-[#DBE2EF] hover:bg-white/10 hover:text-white" />
 
                   <Drawer.Header className="border-b border-white/10">
                     <Drawer.Heading>
